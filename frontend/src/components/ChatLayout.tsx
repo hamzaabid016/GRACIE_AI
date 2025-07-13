@@ -5,7 +5,7 @@ import { ScrollArea } from './ui/scroll-area';
 import { FeedbackDialog } from './FeedbackDialog';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Badge } from './ui/badge';
-import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
+import gracieImage from '../assets/react.svg';
 import { 
   Menu, 
   X, 

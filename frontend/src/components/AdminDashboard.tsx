@@ -8,7 +8,7 @@ import { ActivityLogs } from './admin/ActivityLogs';
 import { DocumentManagement } from './admin/DocumentManagement';
 import { SystemSettings } from './admin/SystemSettings';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
+import gracieImage from '../assets/react.svg';
 import { 
   Settings, 
   Users, 

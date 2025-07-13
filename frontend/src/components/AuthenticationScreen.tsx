@@ -6,7 +6,7 @@ import { Card } from './ui/card';
 import { Alert, AlertDescription } from './ui/alert';
 import { Mail, CheckCircle, AlertCircle, Sparkles, Lock, Shield } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
+import gracieImage from '../assets/react.svg';
 
 interface AuthenticationScreenProps {
   onAuthenticate: (email: string) => void;
