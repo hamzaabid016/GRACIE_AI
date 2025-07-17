@@ -1,93 +1,134 @@
-import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Badge } from '../ui/badge';
-import { Separator } from '../ui/separator';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { Textarea } from '../ui/textarea';
-import { Switch } from '../ui/switch';
-import { UserPlus, Users, Mail, Shield, Edit3, Trash2, Crown, User, CheckCircle, XCircle } from 'lucide-react';
-import { toast } from 'sonner';
+"use client"
+import React, { useState } from "react"
+import { Button } from "../ui/button"
+import { Input } from "../ui/input"
+import { Label } from "../ui/label"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from "../ui/card"
+import { Badge } from "../ui/badge"
+import { Separator } from "../ui/separator"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "../ui/table"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
+} from "../ui/dialog"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "../ui/select"
+import { Textarea } from "../ui/textarea"
+import { Switch } from "../ui/switch"
+import {
+  UserPlus,
+  Users,
+  Mail,
+  Shield,
+  Edit3,
+  Trash2,
+  Crown,
+  User,
+  CheckCircle,
+  XCircle
+} from "lucide-react"
+import { toast } from "sonner"
 
 interface TeamMember {
-  id: string;
-  email: string;
-  name: string;
-  role: 'admin' | 'user' | 'viewer';
-  status: 'active' | 'pending' | 'suspended';
-  lastActive: string;
-  department: string;
-  invitedBy: string;
-  invitedAt: string;
+  id: string
+  email: string
+  name: string
+  role: "admin" | "user" | "viewer"
+  status: "active" | "pending" | "suspended"
+  lastActive: string
+  department: string
+  invitedBy: string
+  invitedAt: string
 }
 
+// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 export function TeamManagement() {
-  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
-  const [inviteEmail, setInviteEmail] = useState('');
-  const [inviteName, setInviteName] = useState('');
-  const [inviteRole, setInviteRole] = useState<'admin' | 'user' | 'viewer'>('user');
-  const [inviteDepartment, setInviteDepartment] = useState('');
-  const [inviteMessage, setInviteMessage] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterRole, setFilterRole] = useState<string>('all');
-  const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false)
+  const [inviteEmail, setInviteEmail] = useState("")
+  const [inviteName, setInviteName] = useState("")
+  const [inviteRole, setInviteRole] = useState<"admin" | "user" | "viewer">(
+    "user"
+  )
+  const [inviteDepartment, setInviteDepartment] = useState("")
+  const [inviteMessage, setInviteMessage] = useState("")
+  const [searchTerm, setSearchTerm] = useState("")
+  const [filterRole, setFilterRole] = useState<string>("all")
+  const [filterStatus, setFilterStatus] = useState<string>("all")
 
   // Mock team members data
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([
     {
-      id: '1',
-      email: 'sarah.connor@bcg.com',
-      name: 'Sarah Connor',
-      role: 'admin',
-      status: 'active',
-      lastActive: '2 minutes ago',
-      department: 'Operations',
-      invitedBy: 'system@endspace.com.au',
-      invitedAt: '2024-01-15'
+      id: "1",
+      email: "sarah.connor@bcg.com",
+      name: "Sarah Connor",
+      role: "admin",
+      status: "active",
+      lastActive: "2 minutes ago",
+      department: "Operations",
+      invitedBy: "system@endspace.com.au",
+      invitedAt: "2024-01-15"
     },
     {
-      id: '2',
-      email: 'john.smith@bcg.com',
-      name: 'John Smith',
-      role: 'user',
-      status: 'active',
-      lastActive: '1 hour ago',
-      department: 'Marketing',
-      invitedBy: 'admin@borncreators.com',
-      invitedAt: '2024-01-20'
+      id: "2",
+      email: "john.smith@bcg.com",
+      name: "John Smith",
+      role: "user",
+      status: "active",
+      lastActive: "1 hour ago",
+      department: "Marketing",
+      invitedBy: "admin@borncreators.com",
+      invitedAt: "2024-01-20"
     },
     {
-      id: '3',
-      email: 'emily.davis@bcg.com',
-      name: 'Emily Davis',
-      role: 'user',
-      status: 'pending',
-      lastActive: 'Never',
-      department: 'HR',
-      invitedBy: 'sarah.connor@bcg.com',
-      invitedAt: '2024-07-10'
+      id: "3",
+      email: "emily.davis@bcg.com",
+      name: "Emily Davis",
+      role: "user",
+      status: "pending",
+      lastActive: "Never",
+      department: "HR",
+      invitedBy: "sarah.connor@bcg.com",
+      invitedAt: "2024-07-10"
     },
     {
-      id: '4',
-      email: 'mike.wilson@bcg.com',
-      name: 'Mike Wilson',
-      role: 'viewer',
-      status: 'suspended',
-      lastActive: '5 days ago',
-      department: 'Finance',
-      invitedBy: 'admin@borncreators.com',
-      invitedAt: '2024-03-08'
+      id: "4",
+      email: "mike.wilson@bcg.com",
+      name: "Mike Wilson",
+      role: "viewer",
+      status: "suspended",
+      lastActive: "5 days ago",
+      department: "Finance",
+      invitedBy: "admin@borncreators.com",
+      invitedAt: "2024-03-08"
     }
-  ]);
+  ])
 
   const handleInviteMember = () => {
     if (!inviteEmail || !inviteName) {
-      toast.error('Please fill in all required fields');
-      return;
+      toast.error("Please fill in all required fields")
+      return
     }
 
     const newMember: TeamMember = {
@@ -95,78 +136,104 @@ export function TeamManagement() {
       email: inviteEmail,
       name: inviteName,
       role: inviteRole,
-      status: 'pending',
-      lastActive: 'Never',
+      status: "pending",
+      lastActive: "Never",
       department: inviteDepartment,
-      invitedBy: 'current-admin@bcg.com',
-      invitedAt: new Date().toISOString().split('T')[0]
-    };
+      invitedBy: "current-admin@bcg.com",
+      invitedAt: new Date().toISOString().split("T")[0]
+    }
 
-    setTeamMembers(prev => [...prev, newMember]);
-    setIsInviteDialogOpen(false);
-    
+    setTeamMembers((prev) => [...prev, newMember])
+    setIsInviteDialogOpen(false)
+
     // Reset form
-    setInviteEmail('');
-    setInviteName('');
-    setInviteRole('user');
-    setInviteDepartment('');
-    setInviteMessage('');
+    setInviteEmail("")
+    setInviteName("")
+    setInviteRole("user")
+    setInviteDepartment("")
+    setInviteMessage("")
 
-    toast.success(`Invitation sent to ${inviteEmail}`);
-  };
+    toast.success(`Invitation sent to ${inviteEmail}`)
+  }
 
   const handleToggleStatus = (id: string) => {
-    setTeamMembers(prev => prev.map(member => 
-      member.id === id 
-        ? { ...member, status: member.status === 'active' ? 'suspended' : 'active' }
-        : member
-    ));
-    toast.success('Member status updated');
-  };
+    setTeamMembers((prev) =>
+      prev.map((member) =>
+        member.id === id
+          ? {
+              ...member,
+              status: member.status === "active" ? "suspended" : "active"
+            }
+          : member
+      )
+    )
+    toast.success("Member status updated")
+  }
 
   const handleRemoveMember = (id: string) => {
-    setTeamMembers(prev => prev.filter(member => member.id !== id));
-    toast.success('Member removed from team');
-  };
+    setTeamMembers((prev) => prev.filter((member) => member.id !== id))
+    toast.success("Member removed from team")
+  }
 
   const getRoleIcon = (role: string) => {
     switch (role) {
-      case 'admin': return <Crown className="h-4 w-4 text-bcg-orange" />;
-      case 'user': return <User className="h-4 w-4 text-bcg-blue" />;
-      case 'viewer': return <Shield className="h-4 w-4 text-muted-foreground" />;
-      default: return <User className="h-4 w-4" />;
+      case "admin":
+        return <Crown className="h-4 w-4 text-bcg-orange" />
+      case "user":
+        return <User className="h-4 w-4 text-bcg-blue" />
+      case "viewer":
+        return <Shield className="h-4 w-4 text-muted-foreground" />
+      default:
+        return <User className="h-4 w-4" />
     }
-  };
+  }
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'active':
-        return <Badge className="bg-green-100 text-green-800 border-green-200"><CheckCircle className="h-3 w-3 mr-1" />Active</Badge>;
-      case 'pending':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200"><Mail className="h-3 w-3 mr-1" />Pending</Badge>;
-      case 'suspended':
-        return <Badge className="bg-red-100 text-red-800 border-red-200"><XCircle className="h-3 w-3 mr-1" />Suspended</Badge>;
+      case "active":
+        return (
+          <Badge className="bg-green-100 text-green-800 border-green-200">
+            <CheckCircle className="h-3 w-3 mr-1" />
+            Active
+          </Badge>
+        )
+      case "pending":
+        return (
+          <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">
+            <Mail className="h-3 w-3 mr-1" />
+            Pending
+          </Badge>
+        )
+      case "suspended":
+        return (
+          <Badge className="bg-red-100 text-red-800 border-red-200">
+            <XCircle className="h-3 w-3 mr-1" />
+            Suspended
+          </Badge>
+        )
       default:
-        return <Badge variant="secondary">{status}</Badge>;
+        return <Badge variant="secondary">{status}</Badge>
     }
-  };
+  }
 
-  const filteredMembers = teamMembers.filter(member => {
-    const matchesSearch = member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         member.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         member.department.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesRole = filterRole === 'all' || member.role === filterRole;
-    const matchesStatus = filterStatus === 'all' || member.status === filterStatus;
-    
-    return matchesSearch && matchesRole && matchesStatus;
-  });
+  const filteredMembers = teamMembers.filter((member) => {
+    const matchesSearch =
+      member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.department.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesRole = filterRole === "all" || member.role === filterRole
+    const matchesStatus =
+      filterStatus === "all" || member.status === filterStatus
+
+    return matchesSearch && matchesRole && matchesStatus
+  })
 
   const stats = {
     total: teamMembers.length,
-    active: teamMembers.filter(m => m.status === 'active').length,
-    pending: teamMembers.filter(m => m.status === 'pending').length,
-    admins: teamMembers.filter(m => m.role === 'admin').length
-  };
+    active: teamMembers.filter((m) => m.status === "active").length,
+    pending: teamMembers.filter((m) => m.status === "pending").length,
+    admins: teamMembers.filter((m) => m.role === "admin").length
+  }
 
   return (
     <div className="space-y-6">
@@ -190,7 +257,7 @@ export function TeamManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -202,7 +269,7 @@ export function TeamManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -214,7 +281,7 @@ export function TeamManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -236,7 +303,9 @@ export function TeamManagement() {
               <Input
                 placeholder="Search members..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value)
+                }}
                 className="w-full sm:w-64"
               />
               <Select value={filterRole} onValueChange={setFilterRole}>
@@ -262,8 +331,11 @@ export function TeamManagement() {
                 </SelectContent>
               </Select>
             </div>
-            
-            <Dialog open={isInviteDialogOpen} onOpenChange={setIsInviteDialogOpen}>
+
+            <Dialog
+              open={isInviteDialogOpen}
+              onOpenChange={setIsInviteDialogOpen}
+            >
               <DialogTrigger asChild>
                 <Button className="btn-auth">
                   <UserPlus className="h-4 w-4 mr-2" />
@@ -285,57 +357,83 @@ export function TeamManagement() {
                       type="email"
                       placeholder="colleague@bcg.com"
                       value={inviteEmail}
-                      onChange={(e) => setInviteEmail(e.target.value)}
+                      onChange={(e) => {
+                        setInviteEmail(e.target.value)
+                      }}
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="invite-name">Full Name *</Label>
                     <Input
                       id="invite-name"
                       placeholder="John Smith"
                       value={inviteName}
-                      onChange={(e) => setInviteName(e.target.value)}
+                      onChange={(e) => {
+                        setInviteName(e.target.value)
+                      }}
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="invite-role">Role</Label>
-                    <Select value={inviteRole} onValueChange={(value: 'admin' | 'user' | 'viewer') => setInviteRole(value)}>
+                    <Select
+                      value={inviteRole}
+                      onValueChange={(value: "admin" | "user" | "viewer") => {
+                        setInviteRole(value)
+                      }}
+                    >
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="viewer">Viewer - Read-only access</SelectItem>
-                        <SelectItem value="user">User - Full access to chat</SelectItem>
-                        <SelectItem value="admin">Admin - Full system access</SelectItem>
+                        <SelectItem value="viewer">
+                          Viewer - Read-only access
+                        </SelectItem>
+                        <SelectItem value="user">
+                          User - Full access to chat
+                        </SelectItem>
+                        <SelectItem value="admin">
+                          Admin - Full system access
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="invite-department">Department</Label>
                     <Input
                       id="invite-department"
                       placeholder="Marketing, HR, Operations..."
                       value={inviteDepartment}
-                      onChange={(e) => setInviteDepartment(e.target.value)}
+                      onChange={(e) => {
+                        setInviteDepartment(e.target.value)
+                      }}
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
-                    <Label htmlFor="invite-message">Personal Message (Optional)</Label>
+                    <Label htmlFor="invite-message">
+                      Personal Message (Optional)
+                    </Label>
                     <Textarea
                       id="invite-message"
                       placeholder="Welcome to the team! Looking forward to working with you..."
                       value={inviteMessage}
-                      onChange={(e) => setInviteMessage(e.target.value)}
+                      onChange={(e) => {
+                        setInviteMessage(e.target.value)
+                      }}
                       rows={3}
                     />
                   </div>
-                  
+
                   <div className="flex justify-end space-x-2 pt-4">
-                    <Button variant="outline" onClick={() => setIsInviteDialogOpen(false)}>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setIsInviteDialogOpen(false)
+                      }}
+                    >
                       Cancel
                     </Button>
                     <Button className="btn-auth" onClick={handleInviteMember}>
@@ -377,12 +475,17 @@ export function TeamManagement() {
                     <div className="flex items-center space-x-3">
                       <div className="h-8 w-8 bg-bcg-blue rounded-full flex items-center justify-center">
                         <span className="text-white text-sm font-medium">
-                          {member.name.split(' ').map(n => n[0]).join('')}
+                          {member.name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")}
                         </span>
                       </div>
                       <div>
                         <p className="font-medium">{member.name}</p>
-                        <p className="text-sm text-muted-foreground">{member.email}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {member.email}
+                        </p>
                       </div>
                     </div>
                   </TableCell>
@@ -394,11 +497,15 @@ export function TeamManagement() {
                   </TableCell>
                   <TableCell>{member.department}</TableCell>
                   <TableCell>{getStatusBadge(member.status)}</TableCell>
-                  <TableCell className="text-sm text-muted-foreground">{member.lastActive}</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    {member.lastActive}
+                  </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {member.invitedAt}
                     <br />
-                    <span className="text-xs">by {member.invitedBy.split('@')[0]}</span>
+                    <span className="text-xs">
+                      by {member.invitedBy.split("@")[0]}
+                    </span>
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end space-x-2">
@@ -406,14 +513,18 @@ export function TeamManagement() {
                         <Edit3 className="h-4 w-4" />
                       </Button>
                       <Switch
-                        checked={member.status === 'active'}
-                        onCheckedChange={() => handleToggleStatus(member.id)}
-                        disabled={member.status === 'pending'}
+                        checked={member.status === "active"}
+                        onCheckedChange={() => {
+                          handleToggleStatus(member.id)
+                        }}
+                        disabled={member.status === "pending"}
                       />
-                      <Button 
-                        variant="ghost" 
+                      <Button
+                        variant="ghost"
                         size="sm"
-                        onClick={() => handleRemoveMember(member.id)}
+                        onClick={() => {
+                          handleRemoveMember(member.id)
+                        }}
                         className="text-red-600 hover:text-red-700 hover:bg-red-50"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -427,5 +538,5 @@ export function TeamManagement() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

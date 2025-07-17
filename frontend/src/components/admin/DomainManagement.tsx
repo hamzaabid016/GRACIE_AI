@@ -1,217 +1,281 @@
-import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Badge } from '../ui/badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { Switch } from '../ui/switch';
-import { Shield, Plus, Trash2, AlertTriangle, CheckCircle, Clock, Globe, Building } from 'lucide-react';
-import { toast } from 'sonner';
+import React, { useState } from "react";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from "../ui/card"
+import { Badge } from "../ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "../ui/table"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
+} from "../ui/dialog"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "../ui/select"
+import { Switch } from "../ui/switch";
+import {
+  Shield,
+  Plus,
+  Trash2,
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  Globe,
+  Building
+} from "lucide-react"
+import { toast } from "sonner";
 
 interface Domain {
-  id: string;
-  domain: string;
-  status: 'active' | 'pending' | 'blocked';
-  type: 'corporate' | 'partner' | 'contractor';
-  userCount: number;
-  addedBy: string;
-  addedAt: string;
-  lastVerified: string;
-  autoApprove: boolean;
-  notes: string;
+  id: string
+  domain: string
+  status: "active" | "pending" | "blocked";
+  type: "corporate" | "partner" | "contractor";
+  userCount: number
+  addedBy: string
+  addedAt: string
+  lastVerified: string
+  autoApprove: boolean
+  notes: string
 }
 
 export function DomainManagement() {
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [newDomain, setNewDomain] = useState('');
-  const [newDomainType, setNewDomainType] = useState<'corporate' | 'partner' | 'contractor'>('corporate');
-  const [newDomainNotes, setNewDomainNotes] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState<string>('all');
-  const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
+  const [newDomain, setNewDomain] = useState("");
+  const [newDomainType, setNewDomainType] = useState<"corporate" | "partner" | "contractor">("corporate");
+  const [newDomainNotes, setNewDomainNotes] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterType, setFilterType] = useState<string>("all");
+  const [filterStatus, setFilterStatus] = useState<string>("all");
 
   // Mock domains data
   const [domains, setDomains] = useState<Domain[]>([
     {
-      id: '1',
-      domain: 'bcg.com',
-      status: 'active',
-      type: 'corporate',
+      id: "1",
+      domain: "bcg.com",
+      status: "active",
+      type: "corporate",
       userCount: 145,
-      addedBy: 'system@endspace.com.au',
-      addedAt: '2024-01-01',
-      lastVerified: '2024-07-13',
+      addedBy: "system@endspace.com.au",
+      addedAt: "2024-01-01",
+      lastVerified: "2024-07-13",
       autoApprove: true,
-      notes: 'Primary Born Creators Group domain'
+      notes: "Primary Born Creators Group domain"
     },
     {
-      id: '2',
-      domain: 'borncreators.com',
-      status: 'active',
-      type: 'corporate',
+      id: "2",
+      domain: "borncreators.com",
+      status: "active",
+      type: "corporate",
       userCount: 89,
-      addedBy: 'admin@borncreators.com',
-      addedAt: '2024-01-01',
-      lastVerified: '2024-07-13',
+      addedBy: "admin@borncreators.com",
+      addedAt: "2024-01-01",
+      lastVerified: "2024-07-13",
       autoApprove: true,
-      notes: 'Main corporate domain'
+      notes: "Main corporate domain"
     },
     {
-      id: '3',
-      domain: 'partner-agency.com',
-      status: 'active',
-      type: 'partner',
+      id: "3",
+      domain: "partner-agency.com",
+      status: "active",
+      type: "partner",
       userCount: 23,
-      addedBy: 'sarah.connor@bcg.com',
-      addedAt: '2024-03-15',
-      lastVerified: '2024-07-10',
+      addedBy: "sarah.connor@bcg.com",
+      addedAt: "2024-03-15",
+      lastVerified: "2024-07-10",
       autoApprove: false,
-      notes: 'Trusted partner agency'
+      notes: "Trusted partner agency"
     },
     {
-      id: '4',
-      domain: 'freelancer-collective.com',
-      status: 'pending',
-      type: 'contractor',
+      id: "4",
+      domain: "freelancer-collective.com",
+      status: "pending",
+      type: "contractor",
       userCount: 0,
-      addedBy: 'john.smith@bcg.com',
-      addedAt: '2024-07-12',
-      lastVerified: 'Never',
+      addedBy: "john.smith@bcg.com",
+      addedAt: "2024-07-12",
+      lastVerified: "Never",
       autoApprove: false,
-      notes: 'New contractor group - needs verification'
+      notes: "New contractor group - needs verification"
     },
     {
-      id: '5',
-      domain: 'suspicious-domain.com',
-      status: 'blocked',
-      type: 'contractor',
+      id: "5",
+      domain: "suspicious-domain.com",
+      status: "blocked",
+      type: "contractor",
       userCount: 0,
-      addedBy: 'system',
-      addedAt: '2024-07-11',
-      lastVerified: 'Never',
+      addedBy: "system",
+      addedAt: "2024-07-11",
+      lastVerified: "Never",
       autoApprove: false,
-      notes: 'Blocked due to security concerns'
+      notes: "Blocked due to security concerns"
     }
-  ]);
+  ])
 
   const handleAddDomain = () => {
     if (!newDomain) {
-      toast.error('Please enter a domain name');
-      return;
+      toast.error("Please enter a domain name");
+      return
     }
 
     // Basic domain validation
-    const domainRegex = /^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]\.[a-zA-Z]{2,}$/;
+    const domainRegex =
+      /^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]\.[a-zA-Z]{2,}$/
     if (!domainRegex.test(newDomain)) {
-      toast.error('Please enter a valid domain name');
-      return;
+      toast.error("Please enter a valid domain name");
+      return
     }
 
     // Check if domain already exists
-    if (domains.some(d => d.domain.toLowerCase() === newDomain.toLowerCase())) {
-      toast.error('This domain is already in the system');
-      return;
+    if (
+      domains.some((d) => d.domain.toLowerCase() === newDomain.toLowerCase())
+    ) {
+      toast.error("This domain is already in the system");
+      return
     }
 
     const domain: Domain = {
       id: Date.now().toString(),
       domain: newDomain.toLowerCase(),
-      status: 'pending',
+      status: "pending",
       type: newDomainType,
       userCount: 0,
-      addedBy: 'current-admin@bcg.com',
-      addedAt: new Date().toISOString().split('T')[0],
-      lastVerified: 'Never',
+      addedBy: "current-admin@bcg.com",
+      addedAt: new Date().toISOString().split("T")[0],
+      lastVerified: "Never",
       autoApprove: false,
       notes: newDomainNotes
-    };
+    }
 
-    setDomains(prev => [...prev, domain]);
-    setIsAddDialogOpen(false);
-    
+    setDomains(prev => [...prev, domain])
+    setIsAddDialogOpen(false)
+
     // Reset form
-    setNewDomain('');
-    setNewDomainType('corporate');
-    setNewDomainNotes('');
+    setNewDomain("");
+    setNewDomainType("corporate");
+    setNewDomainNotes("");
 
-    toast.success(`Domain ${newDomain} added successfully`);
+    toast.success(`Domain ${newDomain} added successfully`)
   };
 
   const handleToggleStatus = (id: string, currentStatus: string) => {
-    const newStatus = currentStatus === 'active' ? 'blocked' : 
-                     currentStatus === 'blocked' ? 'active' : 'active';
-    
-    setDomains(prev => prev.map(domain => 
-      domain.id === id 
-        ? { ...domain, status: newStatus as 'active' | 'pending' | 'blocked' }
-        : domain
-    ));
-    
-    toast.success(`Domain status updated to ${newStatus}`);
-  };
+    const newStatus =
+      currentStatus === "active"
+        ? "blocked"
+        : currentStatus === "blocked"
+        ? "active"
+        : "active"
+
+    setDomains((prev) =>
+      prev.map((domain) =>
+        domain.id === id
+          ? { ...domain, status: newStatus as "active" | "pending" | "blocked" }
+          : domain
+      ))
+
+    toast.success(`Domain status updated to ${newStatus}`)
+  }
 
   const handleToggleAutoApprove = (id: string) => {
-    setDomains(prev => prev.map(domain => 
-      domain.id === id 
-        ? { ...domain, autoApprove: !domain.autoApprove }
-        : domain
-    ));
-    toast.success('Auto-approval setting updated');
-  };
+    setDomains((prev) =>
+      prev.map((domain) =>
+        domain.id === id
+          ? { ...domain, autoApprove: !domain.autoApprove }
+          : domain
+      )
+    )
+    toast.success("Auto-approval setting updated");
+  }
 
   const handleRemoveDomain = (id: string) => {
-    setDomains(prev => prev.filter(domain => domain.id !== id));
-    toast.success('Domain removed from system');
-  };
+    setDomains((prev) => prev.filter((domain) => domain.id !== id))
+    toast.success("Domain removed from system");
+  }
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'active':
-        return <Badge className="bg-green-100 text-green-800 border-green-200"><CheckCircle className="h-3 w-3 mr-1" />Active</Badge>;
-      case 'pending':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
-      case 'blocked':
-        return <Badge className="bg-red-100 text-red-800 border-red-200"><AlertTriangle className="h-3 w-3 mr-1" />Blocked</Badge>;
+      case "active":
+        return (
+          <Badge className="bg-green-100 text-green-800 border-green-200">
+            <CheckCircle className="h-3 w-3 mr-1" />
+            Active
+          </Badge>
+        )
+      case "pending":
+        return (
+          <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">
+            <Clock className="h-3 w-3 mr-1" />
+            Pending
+          </Badge>
+        )
+      case "blocked":
+        return (
+          <Badge className="bg-red-100 text-red-800 border-red-200">
+            <AlertTriangle className="h-3 w-3 mr-1" />
+            Blocked
+          </Badge>
+        )
       default:
-        return <Badge variant="secondary">{status}</Badge>;
+        return <Badge variant="secondary">{status}</Badge>
     }
-  };
+  }
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'corporate': return <Building className="h-4 w-4 text-bcg-blue" />;
-      case 'partner': return <Globe className="h-4 w-4 text-bcg-orange" />;
-      case 'contractor': return <Shield className="h-4 w-4 text-muted-foreground" />;
-      default: return <Globe className="h-4 w-4" />;
+      case "corporate": return <Building className="h-4 w-4 text-bcg-blue" />
+      case "partner": return <Globe className="h-4 w-4 text-bcg-orange" />
+      case "contractor": return <Shield className="h-4 w-4 text-muted-foreground" />
+      default:
+        return <Globe className="h-4 w-4" />
     }
-  };
+  }
 
-  const filteredDomains = domains.filter(domain => {
-    const matchesSearch = domain.domain.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         domain.notes.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesType = filterType === 'all' || domain.type === filterType;
-    const matchesStatus = filterStatus === 'all' || domain.status === filterStatus;
-    
-    return matchesSearch && matchesType && matchesStatus;
-  });
+  const filteredDomains = domains.filter((domain) => {
+    const matchesSearch =
+      domain.domain.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      domain.notes.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesType = filterType === "all" || domain.type === filterType
+    const matchesStatus =
+      filterStatus === "all" || domain.status === filterStatus
+
+    return matchesSearch && matchesType && matchesStatus
+  })
 
   const stats = {
     total: domains.length,
-    active: domains.filter(d => d.status === 'active').length,
-    pending: domains.filter(d => d.status === 'pending').length,
-    blocked: domains.filter(d => d.status === 'blocked').length,
+    active: domains.filter((d) => d.status === "active").length,
+    pending: domains.filter((d) => d.status === "pending").length,
+    blocked: domains.filter((d) => d.status === "blocked").length,
     totalUsers: domains.reduce((sum, d) => sum + d.userCount, 0)
-  };
+  }
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-semibold mb-2">Domain Management</h2>
         <p className="text-muted-foreground">
-          Manage authorized domains and control access to Gracie AI by organization.
+          Manage authorized domains and control access to Gracie AI by
+          organization.
         </p>
       </div>
 
@@ -228,7 +292,7 @@ export function DomainManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -240,7 +304,7 @@ export function DomainManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -252,7 +316,7 @@ export function DomainManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -264,7 +328,7 @@ export function DomainManagement() {
             </div>
           </CardContent>
         </Card>
-        
+
         <Card className="card-elevated">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
@@ -286,7 +350,7 @@ export function DomainManagement() {
               <Input
                 placeholder="Search domains..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => { setSearchTerm(e.target.value); }}
                 className="w-full sm:w-64"
               />
               <Select value={filterType} onValueChange={setFilterType}>
@@ -312,7 +376,7 @@ export function DomainManagement() {
                 </SelectContent>
               </Select>
             </div>
-            
+
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="btn-auth">
@@ -324,7 +388,8 @@ export function DomainManagement() {
                 <DialogHeader>
                   <DialogTitle>Add Authorized Domain</DialogTitle>
                   <DialogDescription>
-                    Add a new domain to allow user registration from that organization.
+                    Add a new domain to allow user registration from that
+                    organization.
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
@@ -334,39 +399,54 @@ export function DomainManagement() {
                       id="new-domain"
                       placeholder="example.com"
                       value={newDomain}
-                      onChange={(e) => setNewDomain(e.target.value)}
+                      onChange={(e) => { setNewDomain(e.target.value); }}
                     />
                     <p className="text-xs text-muted-foreground">
-                      Enter domain without protocol (e.g., 'company.com' not 'https://company.com')
+                      Enter domain without protocol (e.g., 'company.com' not
+                      'https://company.com')
                     </p>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="domain-type">Organization Type</Label>
-                    <Select value={newDomainType} onValueChange={(value: 'corporate' | 'partner' | 'contractor') => setNewDomainType(value)}>
+                    <Select
+                      value={newDomainType}
+                      onValueChange={(
+                        value: "corporate" | "partner" | "contractor"
+                      ) => setNewDomainType(value)}
+                    >
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="corporate">Corporate - Internal BCG domain</SelectItem>
-                        <SelectItem value="partner">Partner - Trusted partner organization</SelectItem>
-                        <SelectItem value="contractor">Contractor - External contractor group</SelectItem>
+                        <SelectItem value="corporate">
+                          Corporate - Internal BCG domain
+                        </SelectItem>
+                        <SelectItem value="partner">
+                          Partner - Trusted partner organization
+                        </SelectItem>
+                        <SelectItem value="contractor">
+                          Contractor - External contractor group
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="domain-notes">Notes (Optional)</Label>
                     <Input
                       id="domain-notes"
                       placeholder="Brief description or notes about this domain..."
                       value={newDomainNotes}
-                      onChange={(e) => setNewDomainNotes(e.target.value)}
+                      onChange={(e) => { setNewDomainNotes(e.target.value); }}
                     />
                   </div>
-                  
+
                   <div className="flex justify-end space-x-2 pt-4">
-                    <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
+                    <Button
+                      variant="outline"
+                      onClick={() => setIsAddDialogOpen(false)}
+                    >
                       Cancel
                     </Button>
                     <Button className="btn-auth" onClick={handleAddDomain}>
@@ -408,7 +488,9 @@ export function DomainManagement() {
                     <div>
                       <p className="font-medium">{domain.domain}</p>
                       {domain.notes && (
-                        <p className="text-sm text-muted-foreground">{domain.notes}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {domain.notes}
+                        </p>
                       )}
                     </div>
                   </TableCell>
@@ -426,26 +508,30 @@ export function DomainManagement() {
                   <TableCell>
                     <Switch
                       checked={domain.autoApprove}
-                      onCheckedChange={() => handleToggleAutoApprove(domain.id)}
-                      disabled={domain.status !== 'active'}
+                      onCheckedChange={() => { handleToggleAutoApprove(domain.id); }}
+                      disabled={domain.status !== "active"}
                     />
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {domain.addedAt}
                     <br />
-                    <span className="text-xs">by {domain.addedBy.split('@')[0]}</span>
+                    <span className="text-xs">
+                      by {domain.addedBy.split("@")[0]}
+                    </span>
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end space-x-2">
                       <Switch
-                        checked={domain.status === 'active'}
-                        onCheckedChange={() => handleToggleStatus(domain.id, domain.status)}
-                        disabled={domain.status === 'pending'}
+                        checked={domain.status === "active"}
+                        onCheckedChange={() =>
+                          handleToggleStatus(domain.id, domain.status)
+                        }
+                        disabled={domain.status === "pending"}
                       />
-                      <Button 
-                        variant="ghost" 
+                      <Button
+                        variant="ghost"
                         size="sm"
-                        onClick={() => handleRemoveDomain(domain.id)}
+                        onClick={() => { handleRemoveDomain(domain.id); }}
                         className="text-red-600 hover:text-red-700 hover:bg-red-50"
                         disabled={domain.userCount > 0}
                       >
@@ -468,13 +554,15 @@ export function DomainManagement() {
             <div>
               <h4 className="font-medium text-yellow-800">Security Notice</h4>
               <p className="text-sm text-yellow-700 mt-1">
-                Only add domains that you trust. Users from authorized domains can register and access internal company information through Gracie AI. 
-                Regularly review and audit domain access to maintain security.
+                Only add domains that you trust. Users from authorized domains
+                can register and access internal company information through
+                Gracie AI. Regularly review and audit domain access to maintain
+                security.
               </p>
             </div>
           </div>
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

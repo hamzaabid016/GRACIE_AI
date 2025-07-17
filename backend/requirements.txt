@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langchain[google-genai]
+langchain-text-splitters 
+langchain-community 
+langgraph
+langchain-google-genai
+langchain-chroma
+pypdf

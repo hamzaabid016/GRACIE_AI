@@ -5,11 +5,11 @@ import { ScrollArea } from './ui/scroll-area';
 import { FeedbackDialog } from './FeedbackDialog';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Badge } from './ui/badge';
-import gracieImage from '../assets/react.svg';
-import { 
-  Menu, 
-  X, 
-  Moon, 
+// import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
+import {
+  Menu,
+  X,
+  Moon,
   Sun,
   Plus,
   LogOut,
@@ -33,13 +33,13 @@ interface ChatLayoutProps {
   onSwitchToAdmin?: () => void;
 }
 
-export function ChatLayout({ 
-  children, 
-  userEmail, 
-  onSignOut, 
-  onNewChat, 
-  isAdmin = false, 
-  onSwitchToAdmin 
+export function ChatLayout({
+  children,
+  userEmail,
+  onSignOut,
+  onNewChat,
+  isAdmin = false,
+  onSwitchToAdmin
 }: ChatLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -90,7 +90,7 @@ export function ChatLayout({
   const getInitials = (email: string) => {
     const name = email.split('@')[0];
     const parts = name.split('.');
-    return parts.length > 1 
+    return parts.length > 1
       ? (parts[0][0] + parts[1][0]).toUpperCase()
       : name.substring(0, 2).toUpperCase();
   };
@@ -113,7 +113,7 @@ export function ChatLayout({
                 <X className="h-5 w-5" />
               </Button>
             </div>
-            <Button 
+            <Button
               className="w-full text-base h-11 shadow-soft btn-new-chat"
               onClick={onNewChat}
             >
@@ -153,7 +153,7 @@ export function ChatLayout({
                 Admin Dashboard
               </Button>
             )}
-            
+
             <Button
               variant="outline"
               size="sm"
@@ -184,9 +184,9 @@ export function ChatLayout({
             )}
             <div className="flex items-center space-x-3">
               <div className="gracie-logo h-10 w-10 rounded-xl flex items-center justify-center">
-                <ImageWithFallback 
-                  src={gracieImage} 
-                  alt="Gracie AI" 
+                <ImageWithFallback
+                  src={"/"}
+                  alt="Gracie AI"
                   className="h-8 w-8 object-contain"
                 />
               </div>
@@ -222,9 +222,9 @@ export function ChatLayout({
             >
               {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
-            
+
             <Separator orientation="vertical" className="h-6" />
-            
+
             <div className="flex items-center space-x-3">
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
@@ -236,7 +236,7 @@ export function ChatLayout({
                   </div>
                 }
               />
-              
+
               {isAdmin && onSwitchToAdmin && (
                 <Button
                   variant="ghost"
@@ -248,7 +248,7 @@ export function ChatLayout({
                   <Crown className="h-4 w-4" />
                 </Button>
               )}
-              
+
               <Button
                 variant="ghost"
                 size="sm"

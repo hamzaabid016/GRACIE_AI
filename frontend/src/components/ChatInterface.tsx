@@ -5,7 +5,7 @@ import { ScrollArea } from './ui/scroll-area';
 import { FeedbackDialog } from './FeedbackDialog';
 import { Send, Bot, User, ThumbsDown, ThumbsUp, MoreHorizontal } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import gracieImage from '../assets/react.svg';
+// import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
 
 interface Message {
   id: string;
@@ -54,7 +54,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
 
   const scrollToBottom = (smooth = true) => {
     if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ 
+      messagesEndRef.current.scrollIntoView({
         behavior: smooth ? 'smooth' : 'auto',
         block: 'end'
       });
@@ -96,12 +96,12 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
     // Add user message with animation
     setMessages(prev => [...prev, userMessage]);
     setInputValue('');
-    
+
     // Remove animation flag after transition
     setTimeout(() => {
-      setMessages(prev => 
-        prev.map(msg => 
-          msg.id === userMessage.id 
+      setMessages(prev =>
+        prev.map(msg =>
+          msg.id === userMessage.id
             ? { ...msg, isAnimating: false }
             : msg
         )
@@ -123,15 +123,15 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
         timestamp: new Date().toLocaleTimeString(),
         isAnimating: true
       };
-      
+
       setIsTyping(false);
       setMessages(prev => [...prev, aiResponse]);
-      
+
       // Remove animation flag after transition
       setTimeout(() => {
-        setMessages(prev => 
-          prev.map(msg => 
-            msg.id === aiResponse.id 
+        setMessages(prev =>
+          prev.map(msg =>
+            msg.id === aiResponse.id
               ? { ...msg, isAnimating: false }
               : msg
           )
@@ -167,7 +167,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
 
   const generateGracieResponse = (userInput: string): string => {
     const lowerInput = userInput.toLowerCase();
-    
+
     // Policy-related responses
     if (lowerInput.includes('policy') || lowerInput.includes('remote work') || lowerInput.includes('pto') || lowerInput.includes('vacation')) {
       const policyResponses = [
@@ -177,7 +177,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return policyResponses[Math.floor(Math.random() * policyResponses.length)];
     }
-    
+
     // Access request responses
     if (lowerInput.includes('access') || lowerInput.includes('permission') || lowerInput.includes('system') || lowerInput.includes('application')) {
       const accessResponses = [
@@ -187,7 +187,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return accessResponses[Math.floor(Math.random() * accessResponses.length)];
     }
-    
+
     // Contact/directory responses
     if (lowerInput.includes('contact') || lowerInput.includes('who') || lowerInput.includes('department') || lowerInput.includes('phone') || lowerInput.includes('email')) {
       const contactResponses = [
@@ -197,7 +197,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return contactResponses[Math.floor(Math.random() * contactResponses.length)];
     }
-    
+
     // HR/Benefits responses
     if (lowerInput.includes('hr') || lowerInput.includes('benefits') || lowerInput.includes('payroll') || lowerInput.includes('health') || lowerInput.includes('insurance')) {
       const hrResponses = [
@@ -207,7 +207,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return hrResponses[Math.floor(Math.random() * hrResponses.length)];
     }
-    
+
     // Expense/Finance responses
     if (lowerInput.includes('expense') || lowerInput.includes('report') || lowerInput.includes('finance') || lowerInput.includes('receipt') || lowerInput.includes('reimbursement')) {
       const expenseResponses = [
@@ -217,7 +217,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return expenseResponses[Math.floor(Math.random() * expenseResponses.length)];
     }
-    
+
     // Office/Facilities responses
     if (lowerInput.includes('office') || lowerInput.includes('room') || lowerInput.includes('booking') || lowerInput.includes('meeting') || lowerInput.includes('facilities')) {
       const officeResponses = [
@@ -227,7 +227,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return officeResponses[Math.floor(Math.random() * officeResponses.length)];
     }
-    
+
     // IT/Technical responses
     if (lowerInput.includes('it') || lowerInput.includes('computer') || lowerInput.includes('software') || lowerInput.includes('password') || lowerInput.includes('technical')) {
       const itResponses = [
@@ -237,7 +237,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       ];
       return itResponses[Math.floor(Math.random() * itResponses.length)];
     }
-    
+
     // Default response
     const defaultResponses = [
       "I'm here to help with internal company questions! I can assist with policies, access requests, contact information, HR processes, and more. Could you provide more details about what you're looking for?",
@@ -245,7 +245,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       "I'd be happy to help! I specialize in internal company matters like HR policies, system access, contact directories, and process guidance. Could you tell me more about what you need assistance with?",
       "Great question! For the most accurate and up-to-date information, I recommend checking our internal wiki or contacting the relevant department directly. I can help you find the right resources or contacts. What specific information are you seeking?"
     ];
-    
+
     return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
   };
 
@@ -259,14 +259,14 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
   return (
     <div className="flex flex-col h-full bg-background chat-interface-enhanced">
       {/* Messages Area with Enhanced Transitions */}
-      <ScrollArea 
+      <ScrollArea
         ref={scrollAreaRef}
         className="flex-1 p-6 custom-scrollbar messages-area-enhanced"
       >
         <div className="max-w-4xl mx-auto space-y-6">
           {messages.map((message, index) => (
-            <div 
-              key={message.id} 
+            <div
+              key={message.id}
               className={`message-container ${
                 message.isAnimating ? 'message-entering' : 'message-stable'
               } ${message.sender === 'user' ? 'message-user' : 'message-assistant'}`}
@@ -280,9 +280,9 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
                   }`}>
                     {message.sender === 'assistant' ? (
                       <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
-                        <ImageWithFallback 
-                          src={gracieImage} 
-                          alt="Gracie AI" 
+                        <ImageWithFallback
+                          src={"/"}
+                          alt="Gracie AI"
                           className="h-6 w-6 object-contain"
                         />
                       </div>
@@ -307,7 +307,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
                       {message.content}
                     </p>
                   </div>
-                  
+
                   {/* Enhanced Feedback buttons for assistant messages (skip the first welcome message) */}
                   {message.sender === 'assistant' && index > 0 && (
                     <div className="flex items-center space-x-2 mt-4 feedback-buttons-container">
@@ -356,9 +356,9 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
                 <div className="flex-shrink-0">
                   <div className="avatar-container avatar-assistant">
                     <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
-                      <ImageWithFallback 
-                        src={gracieImage} 
-                        alt="Gracie AI" 
+                      <ImageWithFallback
+                        src={gracieImage}
+                        alt="Gracie AI"
                         className="h-6 w-6 object-contain"
                       />
                     </div>
@@ -380,7 +380,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
               </div>
             </div>
           )}
-          
+
           {/* Invisible div to scroll to */}
           <div ref={messagesEndRef} className="scroll-anchor" />
         </div>

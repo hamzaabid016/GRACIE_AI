@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Sparkles, HelpCircle } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import gracieImage from '../assets/react.svg';
+// import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
 
 interface WelcomeScreenProps {
   onPromptSelect: (prompt: string) => void;
@@ -48,9 +48,9 @@ export function WelcomeScreen({ onPromptSelect, userEmail }: WelcomeScreenProps)
             <div className="relative flex items-center shadow-strong rounded-[30px] overflow-hidden">
               <div className="absolute left-8 flex items-center justify-center">
                 <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
-                  <ImageWithFallback 
-                    src={gracieImage} 
-                    alt="Gracie AI" 
+                  <ImageWithFallback
+                    src={"/"}
+                    alt="Gracie AI"
                     className="h-6 w-6 object-contain"
                   />
                 </div>

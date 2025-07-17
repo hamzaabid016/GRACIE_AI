@@ -1,94 +1,97 @@
-import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
-import { Switch } from '../ui/switch';
-import { Textarea } from '../ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { Separator } from '../ui/separator';
-import { Badge } from '../ui/badge';
-import { 
-  Settings, 
-  Save, 
-  RefreshCw, 
-  Shield, 
-  MessageSquare, 
-  Database, 
-  Bell, 
-  Globe,
-  Lock,
-  Eye,
-  AlertTriangle,
-  CheckCircle,
-  Info
-} from 'lucide-react';
-import { toast } from 'sonner';
+"use client"
+import React, { useState } from "react"
+import { Button } from "../ui/button"
+import { Input } from "../ui/input"
+import { Label } from "../ui/label"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from "../ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs"
+import { Switch } from "../ui/switch"
+import { Textarea } from "../ui/textarea"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "../ui/select"
+import { Separator } from "../ui/separator"
+import {
+  Settings,
+  Save,
+  RefreshCw,
+  Shield,
+  MessageSquare,
+  Bell
+} from "lucide-react"
+import { toast } from "sonner"
 
+// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 export function SystemSettings() {
-  const [isSaving, setIsSaving] = useState(false);
-  
-  // System Settings State
+  const [isSaving, setIsSaving] = useState(false)
+
   const [systemSettings, setSystemSettings] = useState({
-    systemName: 'Gracie AI',
-    systemDescription: 'AI Assistant for Born Creators Group',
+    systemName: "Gracie AI",
+    systemDescription: "AI Assistant for Born Creators Group",
     maintenanceMode: false,
     maxConcurrentUsers: 500,
     sessionTimeout: 30,
     enableLogging: true,
     logRetentionDays: 90,
     enableBackups: true,
-    backupFrequency: 'daily'
-  });
+    backupFrequency: "daily"
+  })
 
-  // AI Settings State
   const [aiSettings, setAiSettings] = useState({
     responseTemperature: 0.7,
     maxTokens: 1000,
     enableSafetyFilter: true,
-    responseLanguage: 'en',
+    responseLanguage: "en",
     confidenceThreshold: 0.8,
     enableContextRetention: true,
     maxContextLength: 10,
     enablePersonalization: false
-  });
+  })
 
-  // Security Settings State
   const [securitySettings, setSecuritySettings] = useState({
     requireEmailVerification: true,
     enableTwoFactor: false,
-    sessionSecurity: 'standard',
+    sessionSecurity: "standard",
     ipRestrictions: false,
-    allowedIpRanges: '',
-    passwordPolicy: 'strong',
+    allowedIpRanges: "",
+    passwordPolicy: "strong",
     enableAuditLogging: true,
     dataRetentionDays: 365
-  });
+  })
 
-  // Notification Settings State
   const [notificationSettings, setNotificationSettings] = useState({
     enableSystemAlerts: true,
     enableSecurityAlerts: true,
     enableUserNotifications: true,
-    alertEmail: 'admin@bcg.com',
+    alertEmail: "admin@bcg.com",
     alertThresholds: {
       errorRate: 5,
       responseTime: 3000,
       concurrentUsers: 400
     }
-  });
+  })
 
   const handleSaveSettings = async (category: string) => {
-    setIsSaving(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsSaving(false);
-    toast.success(`${category} settings saved successfully`);
-  };
+    setIsSaving(true)
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    setIsSaving(false)
+    toast.success(`${category} settings saved successfully`)
+  }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
   const handleResetSettings = (category: string) => {
-    toast.info(`${category} settings reset to defaults`);
-  };
+    toast.info(`${category} settings reset to defaults`)
+  }
 
   return (
     <div className="space-y-6">
@@ -107,6 +110,7 @@ export function SystemSettings() {
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
         </TabsList>
 
+        {/* General Settings */}
         <TabsContent value="general" className="space-y-6">
           <Card className="card-elevated">
             <CardHeader>
@@ -126,37 +130,59 @@ export function SystemSettings() {
                     <Input
                       id="system-name"
                       value={systemSettings.systemName}
-                      onChange={(e) => setSystemSettings(prev => ({ ...prev, systemName: e.target.value }))}
+                      onChange={(e) => {
+                        setSystemSettings((prev) => ({
+                          ...prev,
+                          systemName: e.target.value
+                        }))
+                      }}
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="system-description">System Description</Label>
                     <Textarea
                       id="system-description"
                       value={systemSettings.systemDescription}
-                      onChange={(e) => setSystemSettings(prev => ({ ...prev, systemDescription: e.target.value }))}
+                      onChange={(e) => {
+                        setSystemSettings((prev) => ({
+                          ...prev,
+                          systemDescription: e.target.value
+                        }))
+                      }}
                       rows={3}
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="session-timeout">Session Timeout (minutes)</Label>
+                    <Label htmlFor="session-timeout">
+                      Session Timeout (minutes)
+                    </Label>
                     <Input
                       id="session-timeout"
                       type="number"
                       value={systemSettings.sessionTimeout}
-                      onChange={(e) => setSystemSettings(prev => ({ ...prev, sessionTimeout: parseInt(e.target.value) }))}
+                      onChange={(e) => {
+                        setSystemSettings((prev) => ({
+                          ...prev,
+                          sessionTimeout: parseInt(e.target.value)
+                        }))
+                      }}
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="backup-frequency">Backup Frequency</Label>
-                    <Select 
+                    <Select
                       value={systemSettings.backupFrequency}
-                      onValueChange={(value) => setSystemSettings(prev => ({ ...prev, backupFrequency: value }))}
+                      onValueChange={(value) => {
+                        setSystemSettings((prev) => ({
+                          ...prev,
+                          backupFrequency: value
+                        }))
+                      }}
                     >
                       <SelectTrigger>
                         <SelectValue />
@@ -170,56 +196,76 @@ export function SystemSettings() {
                   </div>
                 </div>
               </div>
-              
+
               <Separator />
-              
+
               <div className="space-y-4">
                 <h4 className="font-medium">System Toggles</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex items-center justify-between space-x-2">
                     <div className="space-y-0.5">
                       <Label htmlFor="maintenance-mode">Maintenance Mode</Label>
-                      <p className="text-sm text-muted-foreground">Temporarily disable user access</p>
+                      <p className="text-sm text-muted-foreground">
+                        Temporarily disable user access
+                      </p>
                     </div>
                     <Switch
                       id="maintenance-mode"
                       checked={systemSettings.maintenanceMode}
-                      onCheckedChange={(checked) => setSystemSettings(prev => ({ ...prev, maintenanceMode: checked }))}
+                      onCheckedChange={(checked) => {
+                        setSystemSettings((prev) => ({
+                          ...prev,
+                          maintenanceMode: checked
+                        }))
+                      }}
                     />
                   </div>
-                  
+
                   <div className="flex items-center justify-between space-x-2">
                     <div className="space-y-0.5">
                       <Label htmlFor="enable-logging">System Logging</Label>
-                      <p className="text-sm text-muted-foreground">Log system events and user actions</p>
+                      <p className="text-sm text-muted-foreground">
+                        Log system events and user actions
+                      </p>
                     </div>
                     <Switch
                       id="enable-logging"
                       checked={systemSettings.enableLogging}
-                      onCheckedChange={(checked) => setSystemSettings(prev => ({ ...prev, enableLogging: checked }))}
+                      onCheckedChange={(checked) => {
+                        setSystemSettings((prev) => ({
+                          ...prev,
+                          enableLogging: checked
+                        }))
+                      }}
                     />
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex justify-end space-x-2">
-                <Button variant="outline" onClick={() => handleResetSettings('General')}>
+                <Button
+                  variant="outline"
+                  onClick={() => handleResetSettings("General")}
+                >
                   <RefreshCw className="h-4 w-4 mr-2" />
                   Reset to Defaults
                 </Button>
-                <Button 
-                  className="btn-auth" 
-                  onClick={() => handleSaveSettings('General')}
+                <Button
+                  className="btn-auth"
+                  onClick={async () => {
+                    await handleSaveSettings("General")
+                  }}
                   disabled={isSaving}
                 >
                   <Save className="h-4 w-4 mr-2" />
-                  {isSaving ? 'Saving...' : 'Save Changes'}
+                  {isSaving ? "Saving..." : "Save Changes"}
                 </Button>
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
+        {/* Security */}
         <TabsContent value="security" className="space-y-6">
           <Card className="card-elevated">
             <CardHeader>
@@ -238,47 +284,65 @@ export function SystemSettings() {
                   <div className="flex items-center justify-between space-x-2">
                     <div className="space-y-0.5">
                       <Label htmlFor="email-verification">Email Verification</Label>
-                      <p className="text-sm text-muted-foreground">Require email verification for new users</p>
+                      <p className="text-sm text-muted-foreground">
+                        Require email verification for new users
+                      </p>
                     </div>
                     <Switch
                       id="email-verification"
                       checked={securitySettings.requireEmailVerification}
-                      onCheckedChange={(checked) => setSecuritySettings(prev => ({ ...prev, requireEmailVerification: checked }))}
+                      onCheckedChange={(checked) => {
+                        setSecuritySettings((prev) => ({
+                          ...prev,
+                          requireEmailVerification: checked
+                        }))
+                      }}
                     />
                   </div>
-                  
+
                   <div className="flex items-center justify-between space-x-2">
                     <div className="space-y-0.5">
                       <Label htmlFor="audit-logging">Audit Logging</Label>
-                      <p className="text-sm text-muted-foreground">Log all security-related events</p>
+                      <p className="text-sm text-muted-foreground">
+                        Log all security-related events
+                      </p>
                     </div>
                     <Switch
                       id="audit-logging"
                       checked={securitySettings.enableAuditLogging}
-                      onCheckedChange={(checked) => setSecuritySettings(prev => ({ ...prev, enableAuditLogging: checked }))}
+                      onCheckedChange={(checked) => {
+                        setSecuritySettings((prev) => ({
+                          ...prev,
+                          enableAuditLogging: checked
+                        }))
+                      }}
                     />
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex justify-end space-x-2">
-                <Button variant="outline" onClick={() => handleResetSettings('Security')}>
+                <Button
+                  variant="outline"
+                  onClick={() => handleResetSettings("Security")}
+                >
                   <RefreshCw className="h-4 w-4 mr-2" />
                   Reset to Defaults
                 </Button>
-                <Button 
-                  className="btn-auth" 
-                  onClick={() => handleSaveSettings('Security')}
+                <Button
+                  className="btn-auth"
+                  onClick={async () => await handleSaveSettings("Security")}
                   disabled={isSaving}
                 >
                   <Save className="h-4 w-4 mr-2" />
-                  {isSaving ? 'Saving...' : 'Save Changes'}
+                  {isSaving ? "Saving..." : "Save Changes"}
                 </Button>
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
+        {/* Notifications */}
         <TabsContent value="notifications" className="space-y-6">
           <Card className="card-elevated">
             <CardHeader>
@@ -292,30 +356,40 @@ export function SystemSettings() {
                 <div className="flex items-center justify-between space-x-2">
                   <div className="space-y-0.5">
                     <Label htmlFor="system-alerts">System Alerts</Label>
-                    <p className="text-sm text-muted-foreground">Receive system health notifications</p>
+                    <p className="text-sm text-muted-foreground">
+                      Receive system health notifications
+                    </p>
                   </div>
                   <Switch
                     id="system-alerts"
                     checked={notificationSettings.enableSystemAlerts}
-                    onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, enableSystemAlerts: checked }))}
+                    onCheckedChange={(checked) => {
+                      setNotificationSettings((prev) => ({
+                        ...prev,
+                        enableSystemAlerts: checked
+                      }))
+                    }}
                   />
                 </div>
               </div>
-              
+
               <div className="flex justify-end space-x-2">
-                <Button 
-                  className="btn-auth" 
-                  onClick={() => handleSaveSettings('Notifications')}
+                <Button
+                  className="btn-auth"
+                  onClick={async () =>
+                    await handleSaveSettings("Notifications")
+                  }
                   disabled={isSaving}
                 >
                   <Save className="h-4 w-4 mr-2" />
-                  {isSaving ? 'Saving...' : 'Save Changes'}
+                  {isSaving ? "Saving..." : "Save Changes"}
                 </Button>
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
+        {/* AI */}
         <TabsContent value="ai" className="space-y-6">
           <Card className="card-elevated">
             <CardHeader>
@@ -335,19 +409,26 @@ export function SystemSettings() {
                     max="1"
                     step="0.1"
                     value={aiSettings.responseTemperature}
-                    onChange={(e) => setAiSettings(prev => ({ ...prev, responseTemperature: parseFloat(e.target.value) }))}
+                    onChange={(e) => {
+                      setAiSettings((prev) => ({
+                        ...prev,
+                        responseTemperature: parseFloat(e.target.value)
+                      }))
+                    }}
                   />
                 </div>
               </div>
-              
+
               <div className="flex justify-end space-x-2">
-                <Button 
-                  className="btn-auth" 
-                  onClick={() => handleSaveSettings('AI')}
+                <Button
+                  className="btn-auth"
+                  onClick={async () => {
+                    await handleSaveSettings("AI")
+                  }}
                   disabled={isSaving}
                 >
                   <Save className="h-4 w-4 mr-2" />
-                  {isSaving ? 'Saving...' : 'Save Changes'}
+                  {isSaving ? "Saving..." : "Save Changes"}
                 </Button>
               </div>
             </CardContent>
@@ -355,5 +436,5 @@ export function SystemSettings() {
         </TabsContent>
       </Tabs>
     </div>
-  );
+  )
 }

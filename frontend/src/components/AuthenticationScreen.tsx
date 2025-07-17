@@ -6,7 +6,7 @@ import { Card } from './ui/card';
 import { Alert, AlertDescription } from './ui/alert';
 import { Mail, CheckCircle, AlertCircle, Sparkles, Lock, Shield } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import gracieImage from '../assets/react.svg';
+// import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
 
 interface AuthenticationScreenProps {
   onAuthenticate: (email: string) => void;
@@ -22,7 +22,7 @@ export function AuthenticationScreen({ onAuthenticate }: AuthenticationScreenPro
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const isValidFormat = emailRegex.test(email);
-    
+
     // Check if it's a company email (for demo, accept any valid email)
     // In real implementation: check against company domain or employee directory
     return isValidFormat;
@@ -67,9 +67,9 @@ export function AuthenticationScreen({ onAuthenticate }: AuthenticationScreenPro
         <div className="text-center space-y-6 animate-fade-in">
           <div className="flex items-center justify-center space-x-4">
             <div className="auth-logo-enhanced h-20 w-20 rounded-2xl flex items-center justify-center animate-pulse-glow">
-              <ImageWithFallback 
-                src={gracieImage} 
-                alt="GRACIE AI" 
+              <ImageWithFallback
+                src={"/"}
+                alt="GRACIE AI"
                 className="h-16 w-16 object-contain"
               />
             </div>
@@ -124,9 +124,9 @@ export function AuthenticationScreen({ onAuthenticate }: AuthenticationScreenPro
                   </Alert>
                 )}
 
-                <Button 
-                  type="submit" 
-                  className="w-full h-12 text-base btn-auth-orange-clean font-medium" 
+                <Button
+                  type="submit"
+                  className="w-full h-12 text-base btn-auth-orange-clean font-medium"
                   disabled={isValidating || !email.trim()}
                 >
                   {isValidating ? (
@@ -156,22 +156,22 @@ export function AuthenticationScreen({ onAuthenticate }: AuthenticationScreenPro
             <div className="verification-screen-enhanced">
               <div className="verification-logo-enhanced">
                 <div className="h-24 w-24 mx-auto rounded-3xl bg-gradient-to-br from-bcg-blue to-bcg-blue/80 flex items-center justify-center relative overflow-hidden">
-                  <ImageWithFallback 
-                    src={gracieImage} 
-                    alt="GRACIE AI" 
+                  <ImageWithFallback
+                    src={gracieImage}
+                    alt="GRACIE AI"
                     className="h-16 w-16 object-contain z-10"
                   />
                 </div>
               </div>
-              
+
               <div className="verification-content-enhanced">
                 <h2 className="verification-title-enhanced">Verifying Access</h2>
                 <p className="verification-subtitle-enhanced">
                   Authenticating your credentials against the Born Creators Group employee directory...
                 </p>
-                
+
                 <div className="verification-progress-enhanced"></div>
-                
+
                 <div className="verification-status-enhanced">
                   <div className="verification-status-header">
                     <Shield className="h-5 w-5 verification-status-icon" />
@@ -198,13 +198,13 @@ export function AuthenticationScreen({ onAuthenticate }: AuthenticationScreenPro
               <div className="status-icon success h-20 w-20 mx-auto flex items-center justify-center shadow-glow-blue">
                 <CheckCircle className="h-10 w-10 text-white" />
               </div>
-              
+
               <div className="space-y-4">
                 <h2 className="text-2xl font-medium text-adaptive">Access Granted! 🎉</h2>
                 <p className="text-adaptive-muted leading-relaxed max-w-sm mx-auto">
                   Welcome to GRACIE AI! You're being redirected to your personalized dashboard...
                 </p>
-                
+
                 <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg p-4 success-status-enhanced">
                   <div className="flex items-center justify-center space-x-2 text-green-700 dark:text-green-300">
                     <CheckCircle className="h-5 w-5" />
