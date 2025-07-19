@@ -1,21 +1,25 @@
 import os
-from fastapi import APIRouter, HTTPException, UploadFile, File
+from fastapi import APIRouter, HTTPException, UploadFile, File, Request
+from fastapi.responses import JSONResponse
 from .schemas import QueryRequest
 from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
-
 
 router = APIRouter()
 
 
 @router.post("/ask")
-async def ask(request: QueryRequest):
+async def ask(request: QueryRequest) -> JSONResponse:
     try:
-        state = {"question": request.query}
+        query = request.query
+        if not query:
+            raise ValueError("Missing 'query' in request body.")
+        state = {"question": query}
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)
-        return {"result": result}
+        print(result)
+        return {"result": result["answer"]}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     

@@ -15,6 +15,19 @@ interface Message {
   isAnimating?: boolean;
 }
 
+interface AppState {
+  currentScreen: 'landing' | 'auth' | 'app' | 'admin';
+  isAuthenticated: boolean;
+  isAdmin: boolean;
+  userEmail: string;
+  hasActiveChat: boolean;
+  chatInput: string;
+  isLoading: boolean;
+  isTransitioning: boolean;
+  error: string | null;
+  appReady: boolean;
+}
+
 interface MessageFeedback {
   [messageId: string]: {
     thumbsUp: boolean;
@@ -24,25 +37,17 @@ interface MessageFeedback {
 
 interface ChatInterfaceProps {
   userEmail: string;
-  initialPrompt?: string;
+  state: AppState;
 }
 
-export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) {
+export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
   const getFirstName = (email: string) => {
     const name = email.split('@')[0];
     return name.split('.')[0].charAt(0).toUpperCase() + name.split('.')[0].slice(1);
   };
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      content: `Hi ${getFirstName(userEmail)}! I'm GRACIE, your internal assistant here at Born Creators Group. I'm here to help you with company policies, processes, access requests, contact information, and more. What would you like assistance with today?`,
-      sender: 'assistant',
-      timestamp: new Date().toLocaleTimeString(),
-      isAnimating: false
-    }
-  ]);
-  const [inputValue, setInputValue] = useState(initialPrompt || '');
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [inputValue, setInputValue] = useState(state.chatInput || '');
   const [isTyping, setIsTyping] = useState(false);
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
   const [selectedMessageContent, setSelectedMessageContent] = useState('');
@@ -71,13 +76,13 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
 
   // Handle initial prompt if provided
   useEffect(() => {
-    if (initialPrompt && isFirstInteraction) {
+    if (state.chatInput && isFirstInteraction) {
       // Small delay to ensure component is mounted
       setTimeout(() => {
         handleSendMessage();
       }, 300);
     }
-  }, [initialPrompt]);
+  }, [state.chatInput]);
 
   const handleSendMessage = async () => {
     if (inputValue.trim() === '' || isSubmitting) return;
@@ -114,18 +119,40 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       setIsSubmitting(false);
     }, 300);
 
-    // Simulate AI response with realistic timing
-    setTimeout(() => {
+    try {
+      // Make API call to backend
+      const response = await fetch('http://localhost:8000/ask', {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ query: userMessage.content }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      // Create AI response from backend data
       const aiResponse: Message = {
         id: (Date.now() + 1).toString(),
-        content: generateGracieResponse(userMessage.content),
+        content: data.result || data.response || data.answer || data.content || 'Sorry, I could not process your request.',
         sender: 'assistant',
         timestamp: new Date().toLocaleTimeString(),
         isAnimating: true
       };
 
       setIsTyping(false);
-      setMessages(prev => [...prev, aiResponse]);
+      setIsSubmitting(false);
+      setMessages(prev => {
+        const newMessages = [...prev, aiResponse];
+        return newMessages;
+      });
 
       // Remove animation flag after transition
       setTimeout(() => {
@@ -137,7 +164,34 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
           )
         );
       }, 500);
-    }, 1500 + Math.random() * 1000); // Variable response time for realism
+
+    } catch (error) {
+      console.error('Error calling backend:', error);
+      
+      // Fallback response on error
+      const errorResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        content: 'Sorry, I encountered an error while processing your request. Please try again.',
+        sender: 'assistant',
+        timestamp: new Date().toLocaleTimeString(),
+        isAnimating: true
+      };
+
+      setIsTyping(false);
+      setIsSubmitting(false);
+      setMessages(prev => [...prev, errorResponse]);
+
+      // Remove animation flag after transition
+      setTimeout(() => {
+        setMessages(prev =>
+          prev.map(msg =>
+            msg.id === errorResponse.id
+              ? { ...msg, isAnimating: false }
+              : msg
+          )
+        );
+      }, 500);
+    }
   };
 
   const handleThumbsUp = (messageId: string) => {
@@ -165,90 +219,6 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
     setFeedbackDialogOpen(true);
   };
 
-  const generateGracieResponse = (userInput: string): string => {
-    const lowerInput = userInput.toLowerCase();
-
-    // Policy-related responses
-    if (lowerInput.includes('policy') || lowerInput.includes('remote work') || lowerInput.includes('pto') || lowerInput.includes('vacation')) {
-      const policyResponses = [
-        "I can help you with company policies! Our remote work policy allows for flexible arrangements with manager approval. You can find the complete policy document in the employee handbook on the intranet under HR > Policies. Would you like me to connect you with HR for specific questions?",
-        "For policy information, I recommend checking our internal wiki at wiki.company.com or contacting the HR team directly. Our main policies cover remote work, PTO, expense reporting, and code of conduct. What specific policy area are you interested in?",
-        "Company policies are regularly updated and available on our internal portal. For the most current information on remote work, benefits, or conduct policies, visit hr.company.com or reach out to hr@company.com. Is there a specific policy question I can help clarify?"
-      ];
-      return policyResponses[Math.floor(Math.random() * policyResponses.length)];
-    }
-
-    // Access request responses
-    if (lowerInput.includes('access') || lowerInput.includes('permission') || lowerInput.includes('system') || lowerInput.includes('application')) {
-      const accessResponses = [
-        "For system access requests, please submit a ticket through our IT service portal at servicedesk.company.com. You'll need your manager's approval for most applications. Common systems include Salesforce, Jira, and Adobe Creative Suite. What system do you need access to?",
-        "Access requests should be submitted via our IT portal with business justification and manager approval. Typical processing time is 1-2 business days. For urgent requests, contact IT directly at it-support@company.com or extension 1234.",
-        "I can guide you through the access request process! Visit servicedesk.company.com, select 'New Access Request', fill in the required details, and get your manager's digital approval. For questions, contact the IT helpdesk."
-      ];
-      return accessResponses[Math.floor(Math.random() * accessResponses.length)];
-    }
-
-    // Contact/directory responses
-    if (lowerInput.includes('contact') || lowerInput.includes('who') || lowerInput.includes('department') || lowerInput.includes('phone') || lowerInput.includes('email')) {
-      const contactResponses = [
-        "You can find contact information in our internal directory at directory.company.com. For quick reference: IT Support (ext. 1234), HR (ext. 5678), Finance (ext. 9012). Who specifically are you trying to reach?",
-        "Our employee directory is available on the intranet homepage. You can search by name, department, or role. For immediate assistance: Reception (ext. 0), Security (ext. 911), Facilities (ext. 4567). What department or person are you looking for?",
-        "Contact details are maintained in our company directory. Key contacts include: CEO Office (ceo@company.com), HR (hr@company.com), IT (it-support@company.com). Use the search function on the intranet to find specific colleagues."
-      ];
-      return contactResponses[Math.floor(Math.random() * contactResponses.length)];
-    }
-
-    // HR/Benefits responses
-    if (lowerInput.includes('hr') || lowerInput.includes('benefits') || lowerInput.includes('payroll') || lowerInput.includes('health') || lowerInput.includes('insurance')) {
-      const hrResponses = [
-        "For HR-related inquiries, you can contact our HR team at hr@company.com or visit them on the 3rd floor. They handle benefits enrollment, payroll questions, and policy clarifications. Our benefits portal is at benefits.company.com. What HR topic can I help with?",
-        "HR services include benefits management, payroll support, and policy guidance. Open enrollment period is typically in November. For immediate payroll questions, contact payroll@company.com. The HR team is available Mon-Fri, 9 AM - 5 PM.",
-        "Our comprehensive benefits package includes health insurance, dental, vision, 401(k), and professional development opportunities. Visit the HR portal for detailed information or schedule a meeting with our HR business partners."
-      ];
-      return hrResponses[Math.floor(Math.random() * hrResponses.length)];
-    }
-
-    // Expense/Finance responses
-    if (lowerInput.includes('expense') || lowerInput.includes('report') || lowerInput.includes('finance') || lowerInput.includes('receipt') || lowerInput.includes('reimbursement')) {
-      const expenseResponses = [
-        "For expense reporting, use our Expensify system at expensify.company.com. Submit receipts within 30 days of purchase, ensure manager approval, and follow the expense policy guidelines. Finance team can be reached at finance@company.com for questions.",
-        "Expense reports should be submitted monthly through our expense management system. Requirements include original receipts, business justification, and manager approval. Processing typically takes 5-7 business days. Need help with a specific expense category?",
-        "Our expense policy covers travel, meals, and business-related purchases. Use the company credit card when possible, or submit for reimbursement through the finance portal. For policy questions, contact the finance team at ext. 9012."
-      ];
-      return expenseResponses[Math.floor(Math.random() * expenseResponses.length)];
-    }
-
-    // Office/Facilities responses
-    if (lowerInput.includes('office') || lowerInput.includes('room') || lowerInput.includes('booking') || lowerInput.includes('meeting') || lowerInput.includes('facilities')) {
-      const officeResponses = [
-        "Meeting rooms can be booked through our room reservation system at rooms.company.com or via Outlook. Conference rooms are available on floors 2-4, with AV equipment in most rooms. For facilities issues, contact facilities@company.com or ext. 4567.",
-        "Office resources include meeting rooms, phone booths, and collaboration spaces. Book rooms in advance through the calendar system. For catering, supplies, or maintenance requests, reach out to our facilities team.",
-        "Our office facilities include hot desks, meeting rooms, kitchen areas, and wellness rooms. The facilities team manages bookings, maintenance, and office supplies. They're located on the ground floor or reachable at facilities@company.com."
-      ];
-      return officeResponses[Math.floor(Math.random() * officeResponses.length)];
-    }
-
-    // IT/Technical responses
-    if (lowerInput.includes('it') || lowerInput.includes('computer') || lowerInput.includes('software') || lowerInput.includes('password') || lowerInput.includes('technical')) {
-      const itResponses = [
-        "For IT support, contact our helpdesk at it-support@company.com or call ext. 1234. Common issues include password resets, software installations, and hardware problems. We also have a self-service portal at it.company.com for quick fixes.",
-        "Technical support is available Mon-Fri, 8 AM - 6 PM. For urgent issues, call the IT hotline. Our team handles everything from basic troubleshooting to new equipment requests. Submit tickets through the IT service portal for tracking.",
-        "IT services include helpdesk support, equipment provisioning, and system access. For password resets, use the self-service portal. For new software requests, submit through the IT portal with business justification. Emergency IT line: ext. 1911."
-      ];
-      return itResponses[Math.floor(Math.random() * itResponses.length)];
-    }
-
-    // Default response
-    const defaultResponses = [
-      "I'm here to help with internal company questions! I can assist with policies, access requests, contact information, HR processes, and more. Could you provide more details about what you're looking for?",
-      "As your internal assistant, I can help you navigate company resources and processes. Whether you need policy information, want to request access, or need contact details, I'm here to guide you. What specific area can I assist with?",
-      "I'd be happy to help! I specialize in internal company matters like HR policies, system access, contact directories, and process guidance. Could you tell me more about what you need assistance with?",
-      "Great question! For the most accurate and up-to-date information, I recommend checking our internal wiki or contacting the relevant department directly. I can help you find the right resources or contacts. What specific information are you seeking?"
-    ];
-
-    return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
-  };
-
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -261,7 +231,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
       {/* Messages Area with Enhanced Transitions */}
       <ScrollArea
         ref={scrollAreaRef}
-        className="flex-1 p-6 custom-scrollbar messages-area-enhanced"
+        className="flex-1 p-6 custom-scrollbar messages-area-enhanced overflow-y-auto"
       >
         <div className="max-w-4xl mx-auto space-y-6">
           {messages.map((message, index) => (
@@ -357,7 +327,7 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
                   <div className="avatar-container avatar-assistant">
                     <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
                       <ImageWithFallback
-                        src={gracieImage}
+                        src={"/"}
                         alt="Gracie AI"
                         className="h-6 w-6 object-contain"
                       />
@@ -386,8 +356,8 @@ export function ChatInterface({ userEmail, initialPrompt }: ChatInterfaceProps) 
         </div>
       </ScrollArea>
 
-      {/* Enhanced Input Area */}
-      <div className="input-area-enhanced">
+      {/* Enhanced Input Area - always at the bottom */}
+      <div className="p-4 border-t bg-background input-area-enhanced">
         <div className="max-w-4xl mx-auto">
           <div className="flex space-x-4 items-end input-container-enhanced">
             <div className="flex-1">

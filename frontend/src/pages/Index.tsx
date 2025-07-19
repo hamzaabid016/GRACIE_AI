@@ -397,7 +397,7 @@ const Index  = () => {
                         }`}>
                             {state.hasActiveChat && (
                                 <div className="h-full animate-fade-in">
-                                    <ChatInterface userEmail={state.userEmail} />
+                                    <ChatInterface state={state} userEmail={state.userEmail} />
                                 </div>
                             )}
                         </div>
