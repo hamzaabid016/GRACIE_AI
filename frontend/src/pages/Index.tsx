@@ -140,7 +140,8 @@ const Index  = () => {
 
         try {
             // Call backend login endpoint
-            const response = await fetch('http://54.211.156.88/api/login', {
+            const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+            const response = await fetch(`${backendBaseUrl}/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

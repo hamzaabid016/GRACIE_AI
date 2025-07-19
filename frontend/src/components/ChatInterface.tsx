@@ -121,7 +121,8 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
 
     try {
       // Make API call to backend
-      const response = await fetch('http://54.211.156.88/api/ask', {
+      const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+      const response = await fetch(`${backendBaseUrl}/ask`, {
         method: 'POST',
         mode: 'cors',
         credentials: 'omit',
