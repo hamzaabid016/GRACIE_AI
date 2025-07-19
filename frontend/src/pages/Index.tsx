@@ -140,7 +140,7 @@ const Index  = () => {
 
         try {
             // Call backend login endpoint
-            const response = await fetch('http://54.211.156.88:8000/api/login', {
+            const response = await fetch('http://54.211.156.88/api/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -157,12 +157,12 @@ const Index  = () => {
 
             // Store authentication state
             localStorage.setItem('gracie_user_email', email);
-            localStorage.setItem('gracie_authenticated', 'true'); // Always true if response is 200
+            localStorage.setItem('gracie_authenticated', 'true'); 
             localStorage.setItem('gracie_admin_status', isAdmin ? 'true' : 'false');
 
             await transitionToScreen('app', {
                 userEmail: email,
-                isAuthenticated: true,
+                isAuthenticated: true, 
                 isAdmin: isAdmin
             });
         } catch (error) {
