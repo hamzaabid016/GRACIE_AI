@@ -18,7 +18,6 @@ async def ask(request: QueryRequest) -> JSONResponse:
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)
-        print(result)
         return {"result": result["answer"]}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

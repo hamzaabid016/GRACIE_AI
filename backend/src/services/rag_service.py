@@ -5,7 +5,8 @@ from langchain import hub
 from langgraph.graph import START, StateGraph
 from ..schemas import State
 from .base import BaseService
-
+from static.prompts.prompt import SYSTEM_PROMPT
+from langchain_core.prompts import ChatPromptTemplate
 load_dotenv()
 GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
 
@@ -25,11 +26,16 @@ class RAGService(BaseService):
         retrieved_docs = self.vector_store.similarity_search(state["question"])
         return {"context": retrieved_docs}
 
+    def _get_prompt(self, question, context):
+        template = ChatPromptTemplate.from_template(SYSTEM_PROMPT)
+        prompt = template.format_messages(question= question, context=context)
+        return prompt
+
     def generate(self, state: State):
         prompt = hub.pull("rlm/rag-prompt")
         docs_content = "\n\n".join(doc.page_content for doc in state["context"])
-        messages = prompt.invoke({"question": state["question"], "context": docs_content})
-        response = self.llm.invoke(messages)
+        prompt = self._get_prompt(state["question"], docs_content)
+        response = self.llm.invoke(prompt)
         return {"answer": response.content}
 
 
