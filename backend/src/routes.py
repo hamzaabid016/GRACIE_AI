@@ -107,3 +107,17 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
     if not db_user:
         raise HTTPException(status_code=401, detail="Invalid email.")
     return {"id": db_user.id, "name": db_user.name, "email": db_user.email, "role": db_user.role, "department": db_user.department}
+
+@router.get("/users")
+def get_users(db: Session = Depends(get_db)):
+    users = db.query(User).all()
+    return [
+        {
+            "id": u.id,
+            "name": u.name,
+            "email": u.email,
+            "role": u.role,
+            "department": u.department
+        }
+        for u in users
+    ]

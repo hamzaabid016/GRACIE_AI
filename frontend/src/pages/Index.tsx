@@ -140,7 +140,7 @@ const Index  = () => {
 
         try {
             // Call backend login endpoint
-            const response = await fetch('http://localhost:8000/login', {
+            const response = await fetch('http://54.211.156.88:8000/api/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
