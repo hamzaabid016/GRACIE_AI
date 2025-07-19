@@ -40,3 +40,25 @@ async def embeddings(file: UploadFile = File(...)):
         return {"result": result, "file_path": file_path}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+
+
+@router.post("/create-embeddings-batch")
+async def create_embeddings_batch():
+    try:
+        # Path to the docs folder
+        docs_folder = "static/docs"
+        if not os.path.exists(docs_folder):
+            raise HTTPException(status_code=404, detail="Docs folder not found.")
+
+        embedding_service = EmbeddingService()
+        results = []
+        for filename in os.listdir(docs_folder):
+            file_path = os.path.join(docs_folder, filename)
+            if os.path.isfile(file_path):
+                result = await embedding_service.create_embeddings(file_path)
+                results.append({"file": filename, "result": result})
+
+        return {"status": "success", "results": results}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

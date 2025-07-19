@@ -103,3 +103,6 @@ venv.bak/
 
 # VS Code
 .vscode/
+
+
+embeddings/
