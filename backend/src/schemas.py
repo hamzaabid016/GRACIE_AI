@@ -9,3 +9,13 @@ class State(TypedDict):
     question: str
     context: List[Document]
     answer: str
+
+
+class UserCreate(BaseModel):
+    name: str
+    email: str
+    role: str = None
+    department: str = None
+
+class UserLogin(BaseModel):
+    email: str

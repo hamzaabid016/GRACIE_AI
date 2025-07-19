@@ -8,3 +8,4 @@ langchain-google-genai
 langchain-chroma
 pypdf
 python-multipart
+psycopg2-binary

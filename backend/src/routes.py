@@ -1,11 +1,17 @@
 import os
-from fastapi import APIRouter, HTTPException, UploadFile, File, Request
+from fastapi import APIRouter, HTTPException, UploadFile, File, Request, status
 from fastapi.responses import JSONResponse
-from .schemas import QueryRequest
+from .schemas import QueryRequest, UserCreate, UserLogin
 from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
+from .models import FileModel, User
+from .database.db import get_db
+from sqlalchemy.orm import Session
+from fastapi import Depends
+from pydantic import BaseModel
 
 router = APIRouter()
+
 
 
 @router.post("/ask")
@@ -62,3 +68,42 @@ async def create_embeddings_batch():
         return {"status": "success", "results": results}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+
+@router.get("/files")
+def get_files(db: Session = Depends(get_db)):
+    files = db.query(FileModel).all()
+    return [
+        {
+            "id": f.id,
+            "name": f.name,
+            "size": f.size,
+            "type": f.type,
+            "status": f.status,
+            "filepath": f.filepath,
+            "last_updated": f.last_updated,
+        }
+        for f in files
+    ]
+
+
+
+@router.post("/signup", status_code=status.HTTP_201_CREATED)
+def signup(user: UserCreate, db: Session = Depends(get_db)):
+    # Check if user already exists
+    existing = db.query(User).filter(User.email == user.email).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="Email already registered.")
+    new_user = User(name=user.name, email=user.email, role=user.role, department=user.department)
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+    return {"id": new_user.id, "name": new_user.name, "email": new_user.email, "role": new_user.role, "department": new_user.department}
+
+@router.post("/login")
+def login(user: UserLogin, db: Session = Depends(get_db)):
+    db_user = db.query(User).filter(User.email == user.email).first()
+    if not db_user:
+        raise HTTPException(status_code=401, detail="Invalid email.")
+    return {"id": db_user.id, "name": db_user.name, "email": db_user.email, "role": db_user.role, "department": db_user.department}

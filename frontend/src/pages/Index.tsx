@@ -139,20 +139,31 @@ const Index  = () => {
         setState(prev => ({ ...prev, isTransitioning: true }));
 
         try {
-            // Simulate authentication process
-            await new Promise(resolve => setTimeout(resolve, 800));
+            // Call backend login endpoint
+            const response = await fetch('http://localhost:8000/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email }),
+            });
 
-            const adminStatus = checkAdminStatus(email);
+            if (!response.ok) {
+                throw new Error('Authentication failed');
+            }
+
+            const data = await response.json();
+            const isAdmin = data.role && data.role.toLowerCase() === 'admin';
 
             // Store authentication state
             localStorage.setItem('gracie_user_email', email);
-            localStorage.setItem('gracie_authenticated', 'true');
-            localStorage.setItem('gracie_admin_status', adminStatus.toString());
+            localStorage.setItem('gracie_authenticated', 'true'); // Always true if response is 200
+            localStorage.setItem('gracie_admin_status', isAdmin ? 'true' : 'false');
 
             await transitionToScreen('app', {
                 userEmail: email,
                 isAuthenticated: true,
-                isAdmin: adminStatus
+                isAdmin: isAdmin
             });
         } catch (error) {
             setState(prev => ({

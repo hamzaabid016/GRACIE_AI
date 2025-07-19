@@ -157,7 +157,7 @@ export function AuthenticationScreen({ onAuthenticate }: AuthenticationScreenPro
               <div className="verification-logo-enhanced">
                 <div className="h-24 w-24 mx-auto rounded-3xl bg-gradient-to-br from-bcg-blue to-bcg-blue/80 flex items-center justify-center relative overflow-hidden">
                   <ImageWithFallback
-                    src={gracieImage}
+                    src={"/"}
                     alt="GRACIE AI"
                     className="h-16 w-16 object-contain z-10"
                   />
