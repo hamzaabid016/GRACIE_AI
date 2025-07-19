@@ -121,7 +121,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
 
     try {
       // Make API call to backend
-      const response = await fetch('http://localhost:8000/ask', {
+      const response = await fetch('/api/ask', {
         method: 'POST',
         mode: 'cors',
         credentials: 'omit',
