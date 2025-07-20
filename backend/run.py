@@ -9,7 +9,12 @@ import warnings
 # Suppress LangSmithMissingAPIKeyWarning
 warnings.filterwarnings("ignore", category=UserWarning, module="langsmith.client")
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
-app = FastAPI()
+app = FastAPI(
+    root_path="/api",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:8080", 
