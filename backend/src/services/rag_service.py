@@ -27,7 +27,7 @@ class RAGService(BaseService):
             model = init_chat_model("gpt-4o-mini", model_provider="openai")
         )
     def retrieve(self, state: State):
-        retrieved_docs = self.vector_store.similarity_search(state["question"])
+        retrieved_docs = self.vector_store.similarity_search(state["question"], k=4)
         return {"context": retrieved_docs}
 
     def _get_prompt(self, question, context):

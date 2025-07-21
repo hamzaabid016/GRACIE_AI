@@ -9,8 +9,8 @@ class EmbeddingService(BaseService):
             async for page in loader.alazy_load():
                 pages.append(page)
             text_splitter = RecursiveCharacterTextSplitter(
-                            chunk_size=400,
-                            chunk_overlap=100,
+                            chunk_size=1500,
+                            chunk_overlap=200,
                             add_start_index=True,
                             )
             all_splits = text_splitter.split_documents(pages)

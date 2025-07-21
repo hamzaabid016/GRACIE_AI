@@ -5,6 +5,8 @@ import { ScrollArea } from './ui/scroll-area';
 import { FeedbackDialog } from './FeedbackDialog';
 import { Send, Bot, User, ThumbsDown, ThumbsUp, MoreHorizontal } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import ReactMarkdown from 'react-markdown';
+
 // import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
 
 interface Message {
@@ -274,9 +276,27 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                   <div className={`message-bubble-enhanced ${
                     message.sender === 'assistant' ? 'bubble-assistant' : 'bubble-user'
                   }`}>
-                    <p className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
+                    {/* <p className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
                       {message.content}
-                    </p>
+                    </p> */}
+                    <div className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
+                    <ReactMarkdown
+                      components={{
+                        h1: ({node, ...props}) => <h1 className="text-2xl font-bold mt-4 mb-2" {...props} />,
+                        h2: ({node, ...props}) => <h2 className="text-xl font-semibold mt-3 mb-2" {...props} />,
+                        h3: ({node, ...props}) => <h3 className="text-lg font-semibold mt-2 mb-1" {...props} />,
+                        li: ({node, ...props}) => <li className="ml-6 list-disc" {...props} />,
+                        ol: ({node, ...props}) => <ol className="ml-6 list-decimal">{props.children}</ol>,
+                        strong: ({node, ...props}) => <strong className="font-bold">{props.children}</strong>,
+                        em: ({node, ...props}) => <em className="italic">{props.children}</em>,
+                        code: ({node, ...props}) => <code className="bg-gray-100 px-1 rounded text-sm font-mono">{props.children}</code>,
+                        blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-bcg-blue pl-4 italic text-adaptive-muted my-2">{props.children}</blockquote>,
+                        a: ({node, ...props}) => <a className="text-bcg-blue underline" target="_blank" rel="noopener noreferrer" {...props} />,
+                      }}
+                    >
+                      {message.content}
+                    </ReactMarkdown>
+                    </div>
                   </div>
 
                   {/* Enhanced Feedback buttons for assistant messages (skip the first welcome message) */}
