@@ -9,7 +9,7 @@ from static.prompts.prompt import SYSTEM_PROMPT
 from langchain_core.prompts import ChatPromptTemplate
 load_dotenv()
 GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
-
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 class RAGService(BaseService):
     def __init__(self):
         self.api_key = os.getenv("GEMINI_API_KEY")
@@ -22,6 +22,10 @@ class RAGService(BaseService):
             model_provider="google_genai",
         )
 
+    def _get_openai_llm(self):
+        return init_chat_model(
+            model = init_chat_model("gpt-4o-mini", model_provider="openai")
+        )
     def retrieve(self, state: State):
         retrieved_docs = self.vector_store.similarity_search(state["question"])
         return {"context": retrieved_docs}

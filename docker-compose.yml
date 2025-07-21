@@ -11,6 +11,8 @@ services:
       - PYTHONUNBUFFERED=1
       - LANGCHAIN_TRACING_V2=false
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
     depends_on:
       - db
     env_file:

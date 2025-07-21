@@ -1,5 +1,5 @@
 import os
-from fastapi import APIRouter, HTTPException, UploadFile, File, Request, status
+from fastapi import APIRouter, HTTPException, UploadFile, File, status
 from fastapi.responses import JSONResponse
 from .schemas import QueryRequest, UserCreate, UserLogin
 from .services.rag_service import  RAGService
@@ -8,7 +8,6 @@ from .models import FileModel, User
 from .database.db import get_db
 from sqlalchemy.orm import Session
 from fastapi import Depends
-from pydantic import BaseModel
 
 router = APIRouter()
 
@@ -24,6 +23,7 @@ async def ask(request: QueryRequest) -> JSONResponse:
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)
+        print(result)
         return {"result": result["answer"]}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -35,11 +35,14 @@ async def embeddings(file: UploadFile = File(...)):
         save_dir = "static/docs"
         os.makedirs(save_dir, exist_ok=True)
         
-        # Save the uploaded file
+        # Save the uploaded file only if it doesn't exist
         file_path = os.path.join(save_dir, file.filename)
-        with open(file_path, "wb") as f:
-            content = await file.read()
-            f.write(content)
+        if not os.path.exists(file_path):
+            with open(file_path, "wb") as f:
+                content = await file.read()
+                f.write(content)
+        # else:  # Optionally, you can return a message if you want
+        #     return {"result": "File already exists.", "file_path": file_path}
         
         embedding_service = EmbeddingService()
         result = await embedding_service.create_embeddings(file_path)

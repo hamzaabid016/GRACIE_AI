@@ -8,7 +8,12 @@ class EmbeddingService(BaseService):
             pages = []
             async for page in loader.alazy_load():
                 pages.append(page)
-            text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+            text_splitter = RecursiveCharacterTextSplitter(
+                            chunk_size=400,
+                            chunk_overlap=100,
+                            add_start_index=True,
+                            )
             all_splits = text_splitter.split_documents(pages)
+            print(all_splits)
             _ = self.vector_store.add_documents(documents=all_splits)
             return {"status": "success", "num_chunks": len(all_splits)}
