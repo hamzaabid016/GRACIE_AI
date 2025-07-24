@@ -1321,8 +1321,8 @@ html {
   }
 
   .btn-auth:hover {
-    background: color-mix(in srgb, var(--bcg-blue) 85%, black);
-    box-shadow: 0 4px 12px 0 rgba(0, 53, 162, 0.4);
+    background: color-mix(in srgb, var(--bcg-blue) 85%, black) !important;
+    box-shadow: 0 4px 12px 0 rgba(0, 53, 162, 0.4) !important;
     transform: translateY(-1px);
     color: #ffffff;
   }
