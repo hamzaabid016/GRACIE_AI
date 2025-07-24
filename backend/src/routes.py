@@ -1,16 +1,17 @@
 import os
-from fastapi import APIRouter, HTTPException, UploadFile, File, status
+from datetime import date
+
+from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status
 from fastapi.responses import JSONResponse
-from .schemas import QueryRequest, UserCreate, UserLogin
+from sqlalchemy.orm import Session
+
+from .schemas import QueryRequest, UserCreate, UserLogin, InviteTeamMember
 from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
 from .models import FileModel, User
 from .database.db import get_db
-from sqlalchemy.orm import Session
-from fastapi import Depends
 
 router = APIRouter()
-
 
 
 @router.post("/ask")
@@ -111,7 +112,7 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Invalid email.")
     return {"id": db_user.id, "name": db_user.name, "email": db_user.email, "role": db_user.role, "department": db_user.department}
 
-@router.get("/users")
+@router.get("/team")
 def get_users(db: Session = Depends(get_db)):
     users = db.query(User).all()
     return [
@@ -120,7 +121,36 @@ def get_users(db: Session = Depends(get_db)):
             "name": u.name,
             "email": u.email,
             "role": u.role,
-            "department": u.department
+            "department": u.department,
+            "status": u.status,
+            "invited_by": u.invited_by,
+            "invited_at": str(u.invited_at) if u.invited_at else None
         }
         for u in users
     ]
+
+
+
+@router.post("/team/invite")
+async def invite_team_member(member: InviteTeamMember, db: Session = Depends(get_db)):
+    existing_user = db.query(User).filter(User.email == member.email).first()
+    if existing_user:
+        raise HTTPException(status_code=409, detail="User already invited")
+
+    new_user = User(
+        name=member.name,
+        email=member.email,
+        role=member.role,
+        department=member.department,
+        status=member.status,
+        invited_by=member.invitedBy,
+        invited_at=date.today()
+    )
+
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+
+    return {"message": f"Invitation sent to {new_user.email}"}
+
+    return {"message": f"Invitation sent to {member.email}"}

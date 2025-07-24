@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, BigInteger, TIMESTAMP
+from sqlalchemy import Column, Integer, String, BigInteger, TIMESTAMP, Date
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 
@@ -16,8 +16,12 @@ class FileModel(Base):
 
 class User(Base):
     __tablename__ = 'users'
+    
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(255), nullable=False)
     email = Column(String(255), nullable=False, unique=True)
     role = Column(String(100))
-    department = Column(String(100)) 
+    department = Column(String(100))
+    status = Column(String(50), default='pending')
+    invited_by = Column(String(255))
+    invited_at = Column(Date)

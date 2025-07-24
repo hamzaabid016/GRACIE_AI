@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
 import { Label } from "../ui/label"
@@ -57,10 +57,18 @@ interface TeamMember {
   name: string
   role: "admin" | "user" | "viewer"
   status: "active" | "pending" | "suspended"
-  lastActive: string
   department: string
   invitedBy: string
   invitedAt: string
+}
+
+interface InviteTeamMember {
+  email: string
+  name: string
+  role: "admin" | "user" | "viewer"
+  status: "active" | "pending" | "suspended"
+  department: string
+  invitedBy: string
 }
 
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
@@ -78,72 +86,39 @@ export function TeamManagement() {
   const [filterStatus, setFilterStatus] = useState<string>("all")
 
   // Mock team members data
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([
-    {
-      id: "1",
-      email: "sarah.connor@bcg.com",
-      name: "Sarah Connor",
-      role: "admin",
-      status: "active",
-      lastActive: "2 minutes ago",
-      department: "Operations",
-      invitedBy: "system@endspace.com.au",
-      invitedAt: "2024-01-15"
-    },
-    {
-      id: "2",
-      email: "john.smith@bcg.com",
-      name: "John Smith",
-      role: "user",
-      status: "active",
-      lastActive: "1 hour ago",
-      department: "Marketing",
-      invitedBy: "admin@borncreators.com",
-      invitedAt: "2024-01-20"
-    },
-    {
-      id: "3",
-      email: "emily.davis@bcg.com",
-      name: "Emily Davis",
-      role: "user",
-      status: "pending",
-      lastActive: "Never",
-      department: "HR",
-      invitedBy: "sarah.connor@bcg.com",
-      invitedAt: "2024-07-10"
-    },
-    {
-      id: "4",
-      email: "mike.wilson@bcg.com",
-      name: "Mike Wilson",
-      role: "viewer",
-      status: "suspended",
-      lastActive: "5 days ago",
-      department: "Finance",
-      invitedBy: "admin@borncreators.com",
-      invitedAt: "2024-03-08"
-    }
-  ])
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([])
 
-  const handleInviteMember = () => {
+  const handleInviteMember = async () => {
     if (!inviteEmail || !inviteName) {
       toast.error("Please fill in all required fields")
       return
     }
 
-    const newMember: TeamMember = {
-      id: Date.now().toString(),
+    const newMember: InviteTeamMember = {
       email: inviteEmail,
       name: inviteName,
       role: inviteRole,
-      status: "pending",
-      lastActive: "Never",
+      status: "active",
       department: inviteDepartment,
-      invitedBy: "current-admin@bcg.com",
-      invitedAt: new Date().toISOString().split("T")[0]
+      invitedBy: "admin@gmail.com",
     }
-
-    setTeamMembers((prev) => [...prev, newMember])
+    const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
+    const response = await fetch(`${backendBaseUrl}/team/invite`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newMember),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Invite failed")
+        return res.json()
+      })
+      .then((data) => toast.success(data.message))
+      .catch((err) => {
+        console.error(err)
+        toast.error("Failed to invite member")
+      })
     setIsInviteDialogOpen(false)
 
     // Reset form
@@ -153,7 +128,7 @@ export function TeamManagement() {
     setInviteDepartment("")
     setInviteMessage("")
 
-    toast.success(`Invitation sent to ${inviteEmail}`)
+    toast.success(`User added ${inviteEmail}`)
   }
 
   const handleToggleStatus = (id: string) => {
@@ -216,17 +191,48 @@ export function TeamManagement() {
     }
   }
 
-  const filteredMembers = teamMembers.filter((member) => {
-    const matchesSearch =
-      member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      member.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      member.department.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesRole = filterRole === "all" || member.role === filterRole
-    const matchesStatus =
-      filterStatus === "all" || member.status === filterStatus
 
-    return matchesSearch && matchesRole && matchesStatus
-  })
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
+        const response = await fetch(`${backendBaseUrl}/team`, {
+          method: "GET",
+          mode: "cors",
+          credentials: "omit",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          }
+        })
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`)
+        }
+
+        const data = await response.json()
+
+        // Convert API data to match TeamMember interface
+        const mappedUsers = data.map((user: any) => ({
+          id: String(user.id),
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          department: user.department || "",
+          status: user.status,
+          invitedBy: user.invited_by,
+          invitedAt: user.invited_at,
+        }))
+
+        setTeamMembers(mappedUsers)
+      } catch (error) {
+        console.error("Failed to fetch users:", error)
+        toast.error("Failed to load team members from server.")
+      }
+    }
+
+    fetchUsers()
+  }, [])
 
   const stats = {
     total: teamMembers.length,
@@ -450,7 +456,7 @@ export function TeamManagement() {
       {/* Team Members Table */}
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Team Members ({filteredMembers.length})</CardTitle>
+          <CardTitle>Team Members ({teamMembers.length})</CardTitle>
           <CardDescription>
             Manage user roles, permissions, and access status.
           </CardDescription>
@@ -463,13 +469,12 @@ export function TeamManagement() {
                 <TableHead>Role</TableHead>
                 <TableHead>Department</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Last Active</TableHead>
                 <TableHead>Invited</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredMembers.map((member) => (
+              {teamMembers.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
@@ -497,9 +502,6 @@ export function TeamManagement() {
                   </TableCell>
                   <TableCell>{member.department}</TableCell>
                   <TableCell>{getStatusBadge(member.status)}</TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
-                    {member.lastActive}
-                  </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {member.invitedAt}
                     <br />
