@@ -10,3 +10,4 @@ pypdf
 python-multipart
 psycopg2-binary
 langchain-openai
+pydantic[email]
