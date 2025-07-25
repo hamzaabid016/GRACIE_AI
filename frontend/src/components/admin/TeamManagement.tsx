@@ -120,7 +120,20 @@ export function TeamManagement() {
         toast.error("Failed to invite member")
       })
     setIsInviteDialogOpen(false)
-
+    const updated = await fetch(`${backendBaseUrl}/team`)
+    const updatedData = await updated.json()
+    setTeamMembers(
+      updatedData.map((user: any) => ({
+        id: String(user.id),
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        department: user.department,
+        status: user.status,
+        invitedAt: user.invited_at,
+        invitedBy: user.invited_by,
+      }))
+    )
     // Reset form
     setInviteEmail("")
     setInviteName("")
