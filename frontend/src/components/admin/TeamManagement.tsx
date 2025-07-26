@@ -93,7 +93,6 @@ export function TeamManagement() {
       toast.error("Please fill in all required fields")
       return
     }
-
     const newMember: InviteTeamMember = {
       email: inviteEmail,
       name: inviteName,
@@ -102,46 +101,52 @@ export function TeamManagement() {
       department: inviteDepartment,
       invitedBy: "admin@gmail.com",
     }
-    const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
-    const response = await fetch(`${backendBaseUrl}/team/invite`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(newMember),
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Invite failed")
-        return res.json()
-      })
-      .then((data) => toast.success(data.message))
-      .catch((err) => {
-        console.error(err)
-        toast.error("Failed to invite member")
-      })
-    setIsInviteDialogOpen(false)
-    const updated = await fetch(`${backendBaseUrl}/team`)
-    const updatedData = await updated.json()
-    setTeamMembers(
-      updatedData.map((user: any) => ({
-        id: String(user.id),
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        department: user.department,
-        status: user.status,
-        invitedAt: user.invited_at,
-        invitedBy: user.invited_by,
-      }))
-    )
-    // Reset form
-    setInviteEmail("")
-    setInviteName("")
-    setInviteRole("user")
-    setInviteDepartment("")
-    setInviteMessage("")
 
-    toast.success(`User added ${inviteEmail}`)
+    const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
+
+    try{
+      const response = await fetch(`${backendBaseUrl}/team/invite`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newMember),
+      })
+
+      if (!response.ok) throw new Error("Invite failed")
+
+        const data = await response.json()
+
+        const updated = await fetch(`${backendBaseUrl}/team`)
+
+        const updatedData = await updated.json()
+      setTeamMembers(
+        updatedData.map((user: any) => ({
+          id: String(user.id),
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          department: user.department,
+          status: user.status,
+          invitedAt: user.invited_at,
+          invitedBy: user.invited_by,
+        }))
+      )
+
+      // Close modal and reset form
+      setIsInviteDialogOpen(false)
+      setInviteEmail("")
+      setInviteName("")
+      setInviteRole("user")
+      setInviteDepartment("")
+      setInviteMessage("")
+
+      toast.success(`User added ${inviteEmail}`)
+
+    }
+    catch(err){
+      console.error(err)
+      toast.error("Failed to invite member")
+    }
+
   }
 
   const handleToggleStatus = (id: string) => {
@@ -158,9 +163,37 @@ export function TeamManagement() {
     toast.success("Member status updated")
   }
 
-  const handleRemoveMember = (id: string) => {
-    setTeamMembers((prev) => prev.filter((member) => member.id !== id))
-    toast.success("Member removed from team")
+  const handleRemoveMember = async (id: string) => {
+    try{
+      const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
+      const res = await fetch(`${backendBaseUrl}/team/${id}`, {
+      method: "DELETE",
+    })
+    if (!res.ok) {
+      throw new Error("Failed to delete member")
+    }
+
+    const data = await res.json()
+    toast.success(data.message)
+    const updated = await fetch(`${backendBaseUrl}/team`)
+    const updatedData = await updated.json()
+    setTeamMembers(
+      updatedData.map((user: any) => ({
+        id: String(user.id),
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        department: user.department,
+        status: user.status,
+        invitedAt: user.invited_at,
+        invitedBy: user.invited_by,
+      }))
+    )
+    }
+    catch(error){
+      console.error(error)
+      toast.error("Failed to remove member")
+    }
   }
 
   const getRoleIcon = (role: string) => {
@@ -524,9 +557,6 @@ export function TeamManagement() {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end space-x-2">
-                      <Button variant="ghost" size="sm">
-                        <Edit3 className="h-4 w-4" />
-                      </Button>
                       <Switch
                         checked={member.status === "active"}
                         onCheckedChange={() => {

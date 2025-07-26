@@ -1,7 +1,7 @@
 import os
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status
+from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status, Path
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
@@ -151,6 +151,14 @@ async def invite_team_member(member: InviteTeamMember, db: Session = Depends(get
     db.commit()
     db.refresh(new_user)
 
-    return {"message": f"Invitation sent to {new_user.email}"}
+    return {"message": f"User added successfully {new_user.email}"}
 
-    return {"message": f"Invitation sent to {member.email}"}
+@router.delete("/team/{user_id}")
+async def delete_team_member(user_id: int = Path(..., title="User ID"), db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    db.delete(user)
+    db.commit()
+    return {"message": f"User with ID {user_id} deleted successfully"}
