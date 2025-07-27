@@ -1313,7 +1313,7 @@ html {
   /* Authentication Button - Blue */
   .btn-auth {
     background: var(--bcg-blue);
-    color: #ffffff;
+    color: var(--foreground) !important ;
     border: none;
     box-shadow: 0 2px 8px 0 rgba(0, 53, 162, 0.3);
     transition: all 0.2s ease;
@@ -1642,12 +1642,17 @@ html {
 
   /* Navigation Enhancement */
   .nav-bar {
-    background: var(--card);
+    background: var(--card) !important;
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(8px);
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
   }
 
+  /* Chat Layout */
+  .chat-layout {
+    background: var(--background) !important;
+
+  }
   /* Welcome Screen Enhancement */
   .welcome-container {
     background: radial-gradient(ellipse at center, var(--accent) 0%, var(--background) 70%);
@@ -2953,7 +2958,14 @@ html {
 
   /* Dynamic text colors for light/dark mode */
   .text-adaptive {
-    color: var(--foreground);
+    color: var(--foreground) !important;
+  }
+
+  .bg-sidebar {
+    background: var(--background) !important;
+  }
+  .sidebar-background {
+  background: hsl(var(--background))
   }
 
   .text-adaptive-muted {

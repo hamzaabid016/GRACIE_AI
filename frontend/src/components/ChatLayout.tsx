@@ -80,6 +80,7 @@ export function ChatLayout({
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
+    localStorage.setItem("toggleMode", String(!isDarkMode))
     document.documentElement.classList.toggle('dark');
   };
 
@@ -96,7 +97,7 @@ export function ChatLayout({
   };
 
   return (
-    <div className="flex h-screen bg-background">
+    <div className={`flex h-screen bg-background sidebar-background`}>
       {/* Sidebar */}
       <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-border bg-sidebar overflow-hidden shadow-soft`}>
         <div className="flex flex-col h-full">
