@@ -1039,14 +1039,14 @@ html {
   }
 
   .feedback-inactive {
-    color: var(--muted-foreground);
+    color: var(--muted-foreground) !important;
     background: rgba(var(--muted), 0.3);
     border: 1px solid transparent;
   }
 
   .feedback-inactive:hover {
-    color: var(--foreground);
-    background: var(--accent);
+    color: var(--foreground) !important;
+    background: var(--accent) !important;
     border: 1px solid var(--border);
     transform: translateY(-1px);
   }
