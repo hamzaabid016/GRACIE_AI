@@ -1,7 +1,7 @@
 import os
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status
+from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status, Path, Form
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
@@ -24,34 +24,83 @@ async def ask(request: QueryRequest) -> JSONResponse:
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)
-        print(result)
         return {"result": result["answer"]}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     
 @router.post("/create-embeddings")
-async def embeddings(file: UploadFile = File(...)):
+async def embeddings(
+    type: str = Form(),
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db)):
     try:
         # Ensure the directory exists
         save_dir = "static/docs"
         os.makedirs(save_dir, exist_ok=True)
         
+        filename = file.filename
+        file_path = os.path.join(save_dir, filename)
         # Save the uploaded file only if it doesn't exist
         file_path = os.path.join(save_dir, file.filename)
         if not os.path.exists(file_path):
             with open(file_path, "wb") as f:
                 content = await file.read()
                 f.write(content)
-        # else:  # Optionally, you can return a message if you want
-        #     return {"result": "File already exists.", "file_path": file_path}
-        
-        embedding_service = EmbeddingService()
-        result = await embedding_service.create_embeddings(file_path)
-        return {"result": result, "file_path": file_path}
+            size = len(content)
+            status_value = "active"
+            new_file = FileModel(
+                name=filename,
+                size=size,
+                type=type,
+                status=status_value,
+                filepath=file_path,
+            )
+            db.add(new_file)
+            db.commit()
+            db.refresh(new_file)
+            embedding_service = EmbeddingService()
+            result = await embedding_service.create_embeddings(file_path)
+            return {
+                "result": result,
+                "file_id": new_file.id,
+                "status": status_value,
+                "size": size,
+                "file_name": filename,
+                "message": "File uploaded and embeddings created",
+            }
+        else:  # Optionally, you can return a message if you want
+            raise HTTPException(status_code=400, detail=str(e))
+            return {"result": "File already exists.", "file_path": file_path}\
+
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     
+@router.delete("/delete-embeddings/{file_id}")
+async def delete_embeddings(file_id: int, db: Session = Depends(get_db)):
+    try:
+        # Fetch file from DB
+        file_record = db.query(FileModel).filter(FileModel.id == file_id).first()
+        if not file_record:
+            raise HTTPException(status_code=404, detail="File not found")
 
+        file_path = file_record.filepath
+
+        embedding_service = EmbeddingService()
+        deletion_result = await embedding_service.delete_embeddings(file_path)
+        if deletion_result.get("status") != "success":
+            raise HTTPException(status_code=500, detail=f"Embedding deletion failed: {deletion_result.get('message')}")
+        
+        db.delete(file_record)
+        db.commit()
+        
+        if os.path.exists(file_path):
+            os.remove(file_path)
+        else:
+            raise HTTPException(status_code=404, detail="File does not exist on disk")
+        
+        return {"status": "success", "message": "File and embeddings deleted"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/create-embeddings-batch")
 async def create_embeddings_batch():
@@ -72,26 +121,6 @@ async def create_embeddings_batch():
         return {"status": "success", "results": results}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-
-
-
-@router.get("/files")
-def get_files(db: Session = Depends(get_db)):
-    files = db.query(FileModel).all()
-    return [
-        {
-            "id": f.id,
-            "name": f.name,
-            "size": f.size,
-            "type": f.type,
-            "status": f.status,
-            "filepath": f.filepath,
-            "last_updated": f.last_updated,
-        }
-        for f in files
-    ]
-
-
 
 @router.post("/signup", status_code=status.HTTP_201_CREATED)
 def signup(user: UserCreate, db: Session = Depends(get_db)):
@@ -151,6 +180,31 @@ async def invite_team_member(member: InviteTeamMember, db: Session = Depends(get
     db.commit()
     db.refresh(new_user)
 
-    return {"message": f"Invitation sent to {new_user.email}"}
+    return {"message": f"User added successfully {new_user.email}"}
 
-    return {"message": f"Invitation sent to {member.email}"}
+@router.delete("/team/{user_id}")
+async def delete_team_member(user_id: int = Path(..., title="User ID"), db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    db.delete(user)
+    db.commit()
+    return {"message": f"User with ID {user_id} deleted successfully"}
+
+
+@router.get("/files")
+def get_files(db: Session = Depends(get_db)):
+    files = db.query(FileModel).all()
+    return [
+        {
+            "id": f.id,
+            "name": f.name,
+            "size": f.size,
+            "type": f.type,
+            "status": f.status,
+            "filepath": f.filepath,
+            "last_updated": f.last_updated,
+        }
+        for f in files
+    ]

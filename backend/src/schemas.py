@@ -25,7 +25,7 @@ class UserLogin(BaseModel):
 class InviteTeamMember(BaseModel):
     email: EmailStr
     name: str
-    role: Literal["admin", "user"]
+    role: Literal["admin", "user", "viewer"]
     status: Literal["active", "pending"] = "active"
     department: str
     invitedBy: EmailStr

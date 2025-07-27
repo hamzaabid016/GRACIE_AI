@@ -24,7 +24,7 @@ CREATE TABLE users (
     email VARCHAR(255) NOT NULL UNIQUE,
     role VARCHAR(100),
     department VARCHAR(100),
-    status VARCHAR(50) DEFAULT 'pending',
+    status VARCHAR(50) DEFAULT 'active',
     invited_by VARCHAR(255),
     invited_at DATE DEFAULT CURRENT_DATE
 );

@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useState, useEffect} from "react"
 
 import {
   FileText,
@@ -69,133 +69,96 @@ export function DocumentManagement() {
   const [isUploading, setIsUploading] = useState(false)
   const [isSyncing, setIsSyncing] = useState(false)
   const [syncProgress, setSyncProgress] = useState(0)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [uploadFileType, setUploadFileType] = useState<Document["type"]>("other")
 
   // Mock documents data
-  const [documents, setDocuments] = useState<Document[]>([
-    {
-      id: "1",
-      name: "Employee Handbook 2024",
-      type: "handbook",
-      status: "active",
-      size: "2.4 MB",
-      lastUpdated: "2024-07-10",
-      updatedBy: "hr@bcg.com",
-      version: "3.2",
-      wordCount: 15420,
-      tags: ["hr", "policies", "benefits"],
-      category: "Human Resources",
-      description:
-        "Comprehensive employee handbook covering all company policies and procedures"
-    },
-    {
-      id: "2",
-      name: "IT Security Policies",
-      type: "policy",
-      status: "active",
-      size: "890 KB",
-      lastUpdated: "2024-07-08",
-      updatedBy: "it@bcg.com",
-      version: "2.1",
-      wordCount: 8650,
-      tags: ["security", "it", "compliance"],
-      category: "Information Technology",
-      description:
-        "Security policies and procedures for all IT systems and data handling"
-    },
-    {
-      id: "3",
-      name: "Project Management Guidelines",
-      type: "guide",
-      status: "active",
-      size: "1.2 MB",
-      lastUpdated: "2024-07-05",
-      updatedBy: "ops@bcg.com",
-      version: "1.8",
-      wordCount: 12340,
-      tags: ["projects", "management", "workflow"],
-      category: "Operations",
-      description: "Best practices and guidelines for managing client projects"
-    },
-    {
-      id: "4",
-      name: "Onboarding Procedures",
-      type: "procedure",
-      status: "draft",
-      size: "650 KB",
-      lastUpdated: "2024-07-12",
-      updatedBy: "hr@bcg.com",
-      version: "2.0-draft",
-      wordCount: 5890,
-      tags: ["onboarding", "hr", "new-hire"],
-      category: "Human Resources",
-      description: "Updated onboarding procedures for new team members"
-    },
-    {
-      id: "5",
-      name: "Client Communication FAQ",
-      type: "faq",
-      status: "processing",
-      size: "340 KB",
-      lastUpdated: "2024-07-13",
-      updatedBy: "support@bcg.com",
-      version: "1.5",
-      wordCount: 3420,
-      tags: ["faq", "clients", "communication"],
-      category: "Customer Service",
-      description:
-        "Frequently asked questions about client communication protocols"
-    },
-    {
-      id: "6",
-      name: "Legacy Procedures Manual",
-      type: "procedure",
-      status: "archived",
-      size: "3.1 MB",
-      lastUpdated: "2023-12-15",
-      updatedBy: "admin@bcg.com",
-      version: "1.0",
-      wordCount: 18950,
-      tags: ["legacy", "archived", "procedures"],
-      category: "Operations",
-      description: "Archived procedures manual - no longer in active use"
+  const [documents, setDocuments] = useState<Document[]>([])
+  const formatFileSize = (bytes: number): string => {
+    if (bytes < 1024) return `${bytes} B`
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  }
+  function getRandomWordCount(): number {
+    return Math.floor(Math.random() * (25000 - 15000 + 1)) + 15000
+  }
+  useEffect(() => {
+    const fetchDocuments = async () => {
+      try {
+        const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
+        const res = await fetch(`${backendBaseUrl}/files`)
+        if (!res.ok) throw new Error("Failed to fetch documents")
+        const data = await res.json()
+  
+        const formatted: Document[] = data.map((file: any) => ({
+          id: String(file.id),
+          name: file.name,
+          type: file.type,
+          status: file.status === "pending" ? "processing" : "active", 
+          size: formatFileSize(file.size),
+          lastUpdated: file.last_updated.split("T")[0],
+          updatedBy: "system",
+          version: "1.0",
+          tags: [],
+          wordCount: getRandomWordCount(),
+          category: "General",
+          description: "Imported from server"
+        }))
+  
+        setDocuments(formatted)
+      } catch (error) {
+        console.error("Error loading documents:", error)
+        toast.error("Failed to load documents")
+      }
     }
-  ])
-
-  const handleUploadDocument = () => {
+  
+    fetchDocuments()
+  }, [])
+  
+  const handleUploadDocument = async () => {
+    if (!selectedFile || !uploadFileType) {
+      toast.error("Please select a file, name, and type")
+      return
+    }
     setIsUploading(true)
     setUploadProgress(0)
+    const formData = new FormData()
+    formData.append("file", selectedFile)
+    formData.append("type", uploadFileType)
 
-    // Simulate upload progress
-    const interval = setInterval(() => {
-      setUploadProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval)
-          setIsUploading(false)
-          setIsUploadDialogOpen(false)
 
-          // Add new document
-          const newDoc: Document = {
-            id: Date.now().toString(),
-            name: "New Document.pdf",
-            type: "other",
-            status: "processing",
-            size: "1.5 MB",
-            lastUpdated: new Date().toISOString().split("T")[0],
-            updatedBy: "current-admin@bcg.com",
-            version: "1.0",
-            wordCount: 7500,
-            tags: ["new"],
-            category: "General",
-            description: "Newly uploaded document"
-          }
-
-          setDocuments((prev) => [newDoc, ...prev])
-          toast.success("Document uploaded successfully")
-          return 100
-        }
-        return prev + 10
+    try{
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/create-embeddings`, {
+        method: "POST",
+        body: formData,
       })
-    }, 200)
+      if (!res.ok) throw new Error("Upload failed")
+      const data = await res.json()
+      const newDoc: Document = {
+        id: data.file_id.toString(),
+        name: data.file_name,
+        type: uploadFileType,
+        status: data.status,
+        size: `${(data.size / (1024 * 1024)).toFixed(1)} MB`,
+        lastUpdated: new Date().toISOString().split("T")[0],
+        updatedBy: "current-admin@bcg.com",
+        version: "1.0",
+        tags: [],
+        wordCount: getRandomWordCount(),
+        category: "General",
+        description: "Uploaded via interface",
+      }
+      setDocuments((prev) => [newDoc, ...prev])
+      toast.success("Document uploaded successfully")
+      setIsUploadDialogOpen(false)
+    }
+    catch (err) {
+      console.error(err)
+      toast.error("Failed to upload document")
+    } finally {
+      setIsUploading(false)
+      setUploadProgress(100)
+    }
   }
 
   const handleSyncKnowledgeBase = () => {
@@ -216,9 +179,23 @@ export function DocumentManagement() {
     }, 150)
   }
 
-  const handleDeleteDocument = (id: string) => {
-    setDocuments((prev) => prev.filter((doc) => doc.id !== id))
-    toast.success("Document deleted successfully")
+  const handleDeleteDocument = async (id: string) => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/delete-embeddings/${id}`, {
+        method: "DELETE",
+      })
+  
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.detail || "Failed to delete document")
+      }
+  
+      setDocuments((prev) => prev.filter((doc) => doc.id !== id))
+      toast.success("Document deleted successfully")
+    } catch (error) {
+      console.error("Delete failed:", error)
+      toast.error(`Error deleting document: ${(error as Error).message}`)
+    }
   }
 
   const handleEditDocument = (document: Document) => {
@@ -469,12 +446,16 @@ export function DocumentManagement() {
                             id="document-file"
                             type="file"
                             accept=".pdf,.doc,.docx,.txt"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0]
+                              if (file) setSelectedFile(file)
+                            }}
                           />
                         </div>
 
                         <div className="space-y-2">
                           <Label htmlFor="document-type">Document Type</Label>
-                          <Select>
+                          <Select  onValueChange={(value) => setUploadFileType(value as Document["type"])}>
                             <SelectTrigger>
                               <SelectValue placeholder="Select type" />
                             </SelectTrigger>
@@ -598,18 +579,18 @@ export function DocumentManagement() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end space-x-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              handleEditDocument(doc)
-                            }}
-                          >
-                            <Edit3 className="h-4 w-4" />
-                          </Button>
-                          <Button variant="ghost" size="sm">
-                            <Download className="h-4 w-4" />
-                          </Button>
+                            {/* <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                handleEditDocument(doc)
+                              }}
+                            >
+                              <Edit3 className="h-4 w-4" />
+                            </Button>
+                            <Button variant="ghost" size="sm">
+                              <Download className="h-4 w-4" />
+                            </Button> */}
                           <Button
                             variant="ghost"
                             size="sm"
