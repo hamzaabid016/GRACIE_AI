@@ -439,9 +439,9 @@ export function TeamManagement() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="viewer">
-                          Viewer - Read-only access
-                        </SelectItem>
+                        {/*<SelectItem value="viewer">*/}
+                        {/*  Viewer - Read-only access*/}
+                        {/*</SelectItem>*/}
                         <SelectItem value="user">
                           User - Full access to chat
                         </SelectItem>

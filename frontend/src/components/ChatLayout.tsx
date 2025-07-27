@@ -254,7 +254,7 @@ export function ChatLayout({
                 variant="ghost"
                 size="sm"
                 onClick={onSignOut}
-                className="h-9 w-9 p-0 text-destructive hover:text-destructive btn-ghost"
+                className="h-9 w-9 p-0 text-destructive bcg-logout hover:text-destructive btn-ghost"
               >
                 <LogOut className="h-4 w-4" />
               </Button>

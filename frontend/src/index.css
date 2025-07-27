@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 /*@custom-variant dark (&:is(.dark *));*/
-
 :root {
   --font-size: 14px;
   --background: #fafafa;
@@ -984,14 +983,14 @@ html {
 
   /* Enhanced Message Bubbles */
   .message-bubble-enhanced {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
     padding: 1rem 1.25rem;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    overflow: hidden !important;
   }
 
   .message-bubble-enhanced::before {
@@ -1093,8 +1092,8 @@ html {
 
   .typing-dots-enhanced {
     background: linear-gradient(135deg, var(--muted) 0%, var(--accent) 100%);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
     padding: 0.75rem 1rem;
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     backdrop-filter: blur(4px);
@@ -1157,7 +1156,7 @@ html {
   }
 
   .btn-send-enhanced {
-    background: #1B1D84;
+    background: #686868 !important;
     color: #ffffff;
     border: none;
     border-radius: var(--radius-lg);
@@ -1274,7 +1273,7 @@ html {
 
   /* BCG Send Button */
   .btn-send {
-    background: #1B1D84;
+    background: #686868 !important;
     color: #ffffff;
     border: none;
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
@@ -1651,7 +1650,6 @@ html {
   /* Chat Layout */
   .chat-layout {
     background: var(--background) !important;
-
   }
   /* Welcome Screen Enhancement */
   .welcome-container {
@@ -2939,6 +2937,10 @@ html {
     color: var(--bcg-orange);
   }
 
+  .bcg-logout {
+    color: #686868 !important;
+  }
+
   /* Chat Specific Color Utilities */
   .bg-chat-new-button {
     background-color: var(--chat-new-button);
@@ -2962,10 +2964,11 @@ html {
   }
 
   .bg-sidebar {
-    background: var(--background) !important;
+    background: var(--border) !important
   }
+
   .sidebar-background {
-  background: hsl(var(--background))
+  background: hsl(var(--border)) !important;
   }
 
   .text-adaptive-muted {

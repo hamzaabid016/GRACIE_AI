@@ -158,12 +158,12 @@ const Index  = () => {
 
             // Store authentication state
             localStorage.setItem('gracie_user_email', email);
-            localStorage.setItem('gracie_authenticated', 'true'); 
+            localStorage.setItem('gracie_authenticated', 'true');
             localStorage.setItem('gracie_admin_status', isAdmin ? 'true' : 'false');
 
             await transitionToScreen('app', {
                 userEmail: email,
-                isAuthenticated: true, 
+                isAuthenticated: true,
                 isAdmin: isAdmin
             });
         } catch (error) {
@@ -377,14 +377,14 @@ const Index  = () => {
         <ScreenContainer className="h-screen bg-background">
             <div className="h-screen relative">
                 {/* Admin Badge Indicator */}
-                {state.isAdmin && (
-                    <div className="fixed top-4 right-4 z-40 no-print">
-                        <div className="bg-bcg-orange text-white px-3 py-1 rounded-full text-xs font-medium flex items-center space-x-1 shadow-glow-orange animate-pulse-glow">
-                            <Crown className="h-3 w-3" />
-                            <span>Admin Mode Available</span>
-                        </div>
-                    </div>
-                )}
+                {/*{state.isAdmin && (*/}
+                {/*    <div className="fixed top-4 right-4 z-40 no-print">*/}
+                {/*        <div className="bg-bcg-orange text-white px-3 py-1 rounded-full text-xs font-medium flex items-center space-x-1 shadow-glow-orange animate-pulse-glow">*/}
+                {/*            <Crown className="h-3 w-3" />*/}
+                {/*            <span>Admin Mode Available</span>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*)}*/}
 
                 <ChatLayout
                     userEmail={state.userEmail}

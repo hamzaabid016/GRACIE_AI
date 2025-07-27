@@ -378,7 +378,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
       </ScrollArea>
 
       {/* Enhanced Input Area - always at the bottom */}
-      <div className="p-4 border-t bg-background input-area-enhanced chat-layout">
+      <div className=" border-t bg-background input-area-enhanced chat-layout">
         <div className="max-w-4xl mx-auto">
           <div className="flex space-x-4 items-end input-container-enhanced">
             <div className="flex-1">
