@@ -5,7 +5,7 @@ WORKDIR /app
 RUN rm -f /root/.npmrc
 
 COPY package*.json ./
-RUN npm install --registry=https://registry.npmjs.org/
+RUN npm install --legacy-peer-deps --registry=https://registry.npmjs.org/
 
 COPY . .
 
