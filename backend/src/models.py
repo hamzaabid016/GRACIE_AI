@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, BigInteger, TIMESTAMP, Date
+from sqlalchemy import Column, Integer, String, BigInteger, TIMESTAMP, Date, ForeignKey, Text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 
@@ -25,3 +25,21 @@ class User(Base):
     status = Column(String(50), default='pending')
     invited_by = Column(String(255))
     invited_at = Column(Date)
+
+
+class Conversation(Base):
+    __tablename__ = 'conversations'
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_email = Column(String(255), ForeignKey('users.email', ondelete='CASCADE'))
+    title = Column(String(255))
+    created_at = Column(TIMESTAMP, server_default=func.now())
+
+class Message(Base):
+    __tablename__ = 'messages'
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    conversation_id = Column(Integer, ForeignKey('conversations.id', ondelete='CASCADE'))
+    sender = Column(String(10), nullable=False)
+    content = Column(Text, nullable=False)
+    created_at = Column(TIMESTAMP, server_default=func.now())

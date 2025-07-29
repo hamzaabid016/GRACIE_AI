@@ -28,3 +28,18 @@ CREATE TABLE users (
     invited_by VARCHAR(255),
     invited_at DATE DEFAULT CURRENT_DATE
 );
+
+CREATE TABLE conversations (
+    id SERIAL PRIMARY KEY,
+    user_email VARCHAR(255) REFERENCES users(email) ON DELETE CASCADE,
+    title VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE messages (
+    id SERIAL PRIMARY KEY,
+    conversation_id INTEGER REFERENCES conversations(id) ON DELETE CASCADE,
+    sender VARCHAR(10) CHECK (sender IN ('user', 'assistant')) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

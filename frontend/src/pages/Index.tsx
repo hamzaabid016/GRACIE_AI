@@ -23,6 +23,7 @@ import { ChatInterface } from "@/components/ChatInterface";
 import {WelcomeScreen} from "@/components/WelcomeScreen.tsx";
 import {ImageWithFallback} from "@/components/figma/ImageWithFallback.tsx";
 import { LandingPage } from "@/components/LandingPage";
+import { Chat } from "../components/ChatLayout";
 
 // const Index = () => {
 //   return (
@@ -41,13 +42,17 @@ interface AppState {
     isAdmin: boolean;
     userEmail: string;
     hasActiveChat: boolean;
+    activeConversation: number | null,
     chatInput: string;
     isLoading: boolean;
     isTransitioning: boolean;
     error: string | null;
     appReady: boolean;
 }
-
+interface NewChatContext {
+    setRecentChats: React.Dispatch<React.SetStateAction<Chat[]>>;
+    userEmail: string;
+  }
 const Index  = () => {
     const [state, setState] = React.useState<AppState>({
         currentScreen: 'landing',
@@ -56,6 +61,7 @@ const Index  = () => {
         userEmail: '',
         hasActiveChat: false,
         chatInput: '',
+        activeConversation: null,
         isLoading: true,
         isTransitioning: false,
         error: null,
@@ -200,7 +206,29 @@ const Index  = () => {
         }));
     };
 
-    const handleNewChat = () => {
+    const handleNewChat = async ({ userEmail, setRecentChats }: NewChatContext) => {
+        const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+        const res = await fetch(`${backendBaseUrl}/conversation`,{
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ user_email: userEmail }),
+        })
+        if (!res.ok) {
+          throw new Error("Failed to fetch conversations");
+        }
+        const data = await res.json();
+        const newChat: Chat = {
+            id: data.id.toString(),
+            title: data.title || "Untitled",
+            lastMessage: "No messages yet",
+            timestamp: new Date(data.created_at).toLocaleString(),
+          };
+        setRecentChats((prev)=>[newChat, ...prev])
         setState(prev => ({
             ...prev,
             hasActiveChat: false,
@@ -226,6 +254,13 @@ const Index  = () => {
         window.location.reload();
     };
 
+    const handleSelectChat = (chatId: number) => {
+        setState(prev => ({
+          ...prev,
+          activeConversation: chatId,
+          hasActiveChat: true,
+        }));
+      };
     // Enhanced Loading Splash Screen
     if (state.isLoading && !state.appReady) {
         return (
@@ -390,6 +425,7 @@ const Index  = () => {
                     userEmail={state.userEmail}
                     onSignOut={handleSignOut}
                     onNewChat={handleNewChat}
+                    onSelectChat={handleSelectChat}
                     isAdmin={state.isAdmin}
                     onSwitchToAdmin={handleSwitchToAdmin}
                 >

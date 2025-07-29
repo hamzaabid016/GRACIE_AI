@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { ScrollArea } from './ui/scroll-area';
 import { FeedbackDialog } from './FeedbackDialog';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Badge } from './ui/badge';
+import { formatDistanceToNowStrict } from 'date-fns'
 // import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
 import {
   Menu,
@@ -17,18 +18,22 @@ import {
   Crown
 } from 'lucide-react';
 
-interface Chat {
+export interface Chat {
   id: string;
   title: string;
   lastMessage: string;
   timestamp: string;
 }
-
+interface NewChatContext {
+  setRecentChats: React.Dispatch<React.SetStateAction<Chat[]>>;
+  userEmail: string
+}
 interface ChatLayoutProps {
   children: React.ReactNode;
   userEmail: string;
   onSignOut: () => void;
-  onNewChat: () => void;
+  onNewChat: (ctx: NewChatContext) => void;
+  onSelectChat: (chatId: number) => void;
   isAdmin?: boolean;
   onSwitchToAdmin?: () => void;
 }
@@ -38,6 +43,7 @@ export function ChatLayout({
   userEmail,
   onSignOut,
   onNewChat,
+  onSelectChat,
   isAdmin = false,
   onSwitchToAdmin
 }: ChatLayoutProps) {
@@ -45,39 +51,39 @@ export function ChatLayout({
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
 
-  const recentChats: Chat[] = [
-    {
-      id: '1',
-      title: 'Salesforce Access Request',
-      lastMessage: 'I need access to Salesforce for the new project...',
-      timestamp: '2 hours ago'
-    },
-    {
-      id: '2',
-      title: 'Remote Work Policy',
-      lastMessage: 'What are the guidelines for working from home?',
-      timestamp: '1 day ago'
-    },
-    {
-      id: '3',
-      title: 'Expense Report Process',
-      lastMessage: 'How do I submit my travel expenses?',
-      timestamp: '3 days ago'
-    },
-    {
-      id: '4',
-      title: 'HR Contact Information',
-      lastMessage: 'Who should I contact about benefits enrollment?',
-      timestamp: '1 week ago'
-    },
-    {
-      id: '5',
-      title: 'Meeting Room Booking',
-      lastMessage: 'How do I reserve the large conference room?',
-      timestamp: '1 week ago'
-    }
-  ];
+  const [recentChats, setRecentChats] = useState<Chat[]>([])
 
+  useEffect(() => {
+    const fetchConversations = async () => {
+      try {
+        const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+        const encodedEmail = encodeURIComponent(userEmail);
+        const res = await fetch(`${backendBaseUrl}/conversations/${encodedEmail}`,{
+          method: 'GET',
+          headers: {
+            Accept: "application/json",
+          },
+        })
+        if (!res.ok) {
+          throw new Error("Failed to fetch conversations");
+        }
+        const data = await res.json();
+        const chats: Chat[] = data.map((conv: any) => ({
+          id: conv.id.toString(),
+          title: conv.title || "Untitled",
+          lastMessage: conv.lastMessage || "No messages yet",
+          timestamp: formatDistanceToNowStrict(new Date(conv.created_at), { addSuffix: true }),
+        }));
+        setRecentChats(chats)
+      } catch (error) {
+        console.error("Failed to load conversations", error)
+      }
+    }
+  
+    fetchConversations()
+  }, [userEmail])
+
+ 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
     localStorage.setItem("toggleMode", String(!isDarkMode))
@@ -116,7 +122,12 @@ export function ChatLayout({
             </div>
             <Button
               className="w-full text-base h-11 shadow-soft btn-new-chat"
-              onClick={onNewChat}
+              onClick={() =>
+                onNewChat({
+                  setRecentChats,
+                  userEmail: userEmail
+                })
+              }
             >
               <Plus className="h-5 w-5 mr-2" />
               New Chat
@@ -130,6 +141,7 @@ export function ChatLayout({
                 <div
                   key={chat.id}
                   className="sidebar-item p-2 rounded-xl"
+                  onClick={() => onSelectChat(+chat.id)}
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="font-medium text-base truncate text-adaptive flex-1 min-w-0 mr-2">{chat.title}</h3>

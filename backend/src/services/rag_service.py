@@ -47,3 +47,19 @@ class RAGService(BaseService):
         graph_builder = StateGraph(State).add_sequence([self.retrieve, self.generate])
         graph_builder.add_edge(START, "retrieve")
         return graph_builder.compile()
+   
+    def generate_title(self, question: str, answer: str) -> str:
+        """
+        Generate a short 2–3 word title using the LLM based on the Q&A.
+        """
+        title_prompt = (
+            "Generate a very short and descriptive title (2 to 3 words only) for this conversation:\n"
+            f"Q: {question}\nA: {answer}"
+        )
+        prompt = ChatPromptTemplate.from_messages([
+            ("system", "You are a helpful assistant."),
+            ("user", title_prompt)
+        ])
+        messages = prompt.format_messages()
+        response = self.llm.invoke(messages)
+        return response.content.strip('"').strip()

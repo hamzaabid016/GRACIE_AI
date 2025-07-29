@@ -4,30 +4,71 @@ from datetime import date
 from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status, Path, Form
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
+from typing import List
 
-from .schemas import QueryRequest, UserCreate, UserLogin, InviteTeamMember
+from .schemas import QueryRequest, UserCreate, UserLogin, InviteTeamMember, ConversationCreate, ConversationOut, MessageResponse
 from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
-from .models import FileModel, User
+from .models import FileModel, User, Conversation, Message
 from .database.db import get_db
 
 router = APIRouter()
 
 
 @router.post("/ask")
-async def ask(request: QueryRequest) -> JSONResponse:
+async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONResponse:
     try:
         query = request.query
+        conversation_id = request.conversation_id
         if not query:
             raise ValueError("Missing 'query' in request body.")
+        if not conversation_id:
+            raise ValueError("Missing 'conversation_id' in request body.")
+        
+         # Save incoming (user) message
+        user_msg = Message(
+            conversation_id=conversation_id,
+            sender="user",
+            content=query
+        )
+        db.add(user_msg)
+        db.commit()
+
         state = {"question": query}
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)
-        return {"result": result["answer"]}
+        answer = result["answer"]
+
+        assistant_msg = Message(
+            conversation_id=conversation_id,
+            sender="assistant",
+            content=answer
+        )
+        db.add(assistant_msg)
+        db.commit()
+
+        conversation = db.query(Conversation).get(conversation_id)
+        if conversation and conversation.title == "New Chat":
+            title = rag_service.generate_title(query, answer)
+            conversation.title = title
+            db.commit()
+
+        return {"result": answer}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    
+
+@router.get("/messages/{conversation_id}", response_model=List[MessageResponse])
+def get_messages(conversation_id: int, db: Session = Depends(get_db)):
+    messages = db.query(Message).filter(
+        Message.conversation_id == conversation_id
+    ).order_by(Message.created_at.asc()).all()
+
+    if not messages:
+        raise HTTPException(status_code=404, detail="No messages found for this conversation.")
+
+    return messages
+
 @router.post("/create-embeddings")
 async def embeddings(
     type: str = Form(),
@@ -208,3 +249,24 @@ def get_files(db: Session = Depends(get_db)):
         }
         for f in files
     ]
+
+@router.post("/conversation")
+def get_files(payload: ConversationCreate, db: Session = Depends(get_db)):
+
+    new_convo = Conversation(
+        user_email=payload.user_email,
+        title="New Chat"
+    )
+    db.add(new_convo)
+    db.commit()
+    db.refresh(new_convo)
+    return new_convo
+
+
+@router.get("/conversations/{user_email}")
+def get_user_conversations(user_email: str, db: Session = Depends(get_db)):
+    conversations = db.query(Conversation).filter(Conversation.user_email == user_email).order_by(Conversation.created_at.desc()).all()
+    return conversations
+
+
+

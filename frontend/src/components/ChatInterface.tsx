@@ -22,6 +22,7 @@ interface AppState {
   isAuthenticated: boolean;
   isAdmin: boolean;
   userEmail: string;
+  activeConversation: number;
   hasActiveChat: boolean;
   chatInput: string;
   isLoading: boolean;
@@ -86,6 +87,40 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
     }
   }, [state.chatInput]);
 
+  useEffect(() => {
+    const fetchMessages = async () => {
+      if (!state.activeConversation) return;
+  
+      try {
+        const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+        const res = await fetch(`${backendBaseUrl}/messages/${state.activeConversation}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+  
+        if (!res.ok) {
+          throw new Error('Failed to fetch messages');
+        }
+  
+        const data = await res.json();
+        const mappedMessages: Message[] = data.map((msg: any) => ({
+          id: msg.id.toString(),
+          content: msg.content,
+          sender: msg.sender === 'user' ? 'user' : 'assistant',
+          timestamp: new Date(msg.created_at).toLocaleString(),
+        }));
+        console.log(mappedMessages)
+        setMessages(mappedMessages);
+      } catch (err) {
+        console.error('Error fetching messages:', err);
+      }
+    };
+  
+    fetchMessages();
+  }, [state.activeConversation]);
+
   const handleSendMessage = async () => {
     if (inputValue.trim() === '' || isSubmitting) return;
 
@@ -132,7 +167,10 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({ query: userMessage.content }),
+        body: JSON.stringify({ 
+          query: userMessage.content,
+          conversation_id: state.activeConversation
+         }),
       });
 
       if (!response.ok) {
