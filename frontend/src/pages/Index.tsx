@@ -199,6 +199,10 @@ const Index  = () => {
     };
 
     const handlePromptSelect = (prompt: string) => {
+        if (!state.activeConversation) {
+            console.warn("No conversation ID set before input");
+            return;
+        }
         setState(prev => ({
             ...prev,
             chatInput: prompt,
@@ -231,6 +235,7 @@ const Index  = () => {
         setRecentChats((prev)=>[newChat, ...prev])
         setState(prev => ({
             ...prev,
+            activeConversation: parseInt(newChat.id),
             hasActiveChat: false,
             chatInput: ''
         }));
@@ -443,7 +448,7 @@ const Index  = () => {
                         <div className={`absolute inset-0 transition-all duration-500 ease-in-out ${
                             state.hasActiveChat ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-4 scale-95 pointer-events-none'
                         }`}>
-                            {state.hasActiveChat && (
+                            {(state.hasActiveChat && state.activeConversation )&&(
                                 <div className="h-full animate-fade-in">
                                     <ChatInterface state={state} userEmail={state.userEmail} />
                                 </div>

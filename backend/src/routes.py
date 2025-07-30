@@ -1,16 +1,17 @@
 import os
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status, Path, Form
+from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, status, Path, Form, BackgroundTasks
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from typing import List
 
-from .schemas import QueryRequest, UserCreate, UserLogin, InviteTeamMember, ConversationCreate, ConversationOut, MessageResponse
+from .schemas import QueryRequest, UserCreate, UserLogin, InviteTeamMember, ConversationCreate, MessageResponse, Feedback
 from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
 from .models import FileModel, User, Conversation, Message
 from .database.db import get_db
+from .utilis import send_support_email
 
 router = APIRouter()
 
@@ -269,4 +270,11 @@ def get_user_conversations(user_email: str, db: Session = Depends(get_db)):
     return conversations
 
 
-
+@router.post("/feedback")
+async def receive_feedback(feedback: Feedback, background_tasks: BackgroundTasks):
+    print("Feedback received:", feedback.dict())
+    background_tasks.add_task(send_support_email, 
+                              subject=feedback.subject,
+                              body=feedback.description,
+                              to_email="support@endspace.com.au")
+    return {"message": "Feedback received successfully"}

@@ -135,25 +135,28 @@ export function ChatLayout({
           </div>
 
           {/* Recent Chats List */}
-          <ScrollArea className="flex-1 p-3 custom-scrollbar">
-            <div className="space-y-0.5">
-              {recentChats.map((chat) => (
-                <div
-                  key={chat.id}
-                  className="sidebar-item p-2 rounded-xl"
-                  onClick={() => onSelectChat(+chat.id)}
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-medium text-base truncate text-adaptive flex-1 min-w-0 mr-2">{chat.title}</h3>
-                    <span className="text-xs chat-timestamp whitespace-nowrap">
-                      {chat.timestamp}
-                    </span>
+          <div className="flex-1 overflow-hidden">
+            <ScrollArea className="h-full p-3 custom-scrollbar">
+              <div className="space-y-0.5">
+                {recentChats.map((chat) => (
+                  <div
+                    key={chat.id}
+                    className="sidebar-item p-2 rounded-xl"
+                    onClick={() => onSelectChat(+chat.id)}
+                  >
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-medium text-base truncate text-adaptive flex-1 min-w-0 mr-2">
+                        {chat.title}
+                      </h3>
+                      <span className="text-xs chat-timestamp whitespace-nowrap">
+                        {chat.timestamp}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </ScrollArea>
-
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
           {/* Sidebar Footer */}
           <div className="p-4 border-t border-sidebar-border">
             {/* Admin Access Button */}

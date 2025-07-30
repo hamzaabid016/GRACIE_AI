@@ -25,7 +25,25 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!feedbackType || !subject || !description) return;
-
+    try {
+      const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+      const response = await fetch(`${backendBaseUrl}/feedback`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          feedback_type: feedbackType,
+          priority,
+          subject,
+          description,
+          user_email:userEmail,
+        }),
+      });
+  
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
     setIsSubmitting(true);
 
     // Simulate submission
@@ -43,6 +61,13 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
         onClose();
       }, 2000);
     }, 1500);
+  }
+    catch (error) {
+      console.error('Error submitting feedback:', error);
+      alert('Something went wrong while submitting your feedback.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {

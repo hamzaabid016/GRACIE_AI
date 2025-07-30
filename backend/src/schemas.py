@@ -54,3 +54,11 @@ class MessageResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class Feedback(BaseModel):
+    feedback_type: str
+    priority: str
+    subject: str
+    description: str
+    user_email: str

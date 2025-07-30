@@ -50,16 +50,21 @@ class RAGService(BaseService):
    
     def generate_title(self, question: str, answer: str) -> str:
         """
-        Generate a short 2–3 word title using the LLM based on the Q&A.
+        Generate a short 2–3 word plain title using the LLM based on the Q&A.
+        Instructs the model to avoid any formatting, quotes, or special characters.
         """
         title_prompt = (
-            "Generate a very short and descriptive title (2 to 3 words only) for this conversation:\n"
+            "Generate a very short (2 to 3 words) descriptive title for this conversation. "
+            "Only return plain text. Do not use any punctuation, quotes, asterisks, or markdown formatting. "
             f"Q: {question}\nA: {answer}"
         )
+        
         prompt = ChatPromptTemplate.from_messages([
             ("system", "You are a helpful assistant."),
             ("user", title_prompt)
         ])
+        
         messages = prompt.format_messages()
         response = self.llm.invoke(messages)
-        return response.content.strip('"').strip()
+        
+        return response.content.strip()
