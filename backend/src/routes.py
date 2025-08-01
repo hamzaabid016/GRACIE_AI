@@ -272,9 +272,10 @@ def get_user_conversations(user_email: str, db: Session = Depends(get_db)):
 
 @router.post("/feedback")
 async def receive_feedback(feedback: Feedback, background_tasks: BackgroundTasks):
-    print("Feedback received:", feedback.dict())
     background_tasks.add_task(send_support_email, 
+                              feedback_type=feedback.feedback_type,
                               subject=feedback.subject,
-                              body=feedback.description,
+                              description=feedback.description,
+                              user_email=feedback.user_email,
                               to_email="support@endspace.com.au")
     return {"message": "Feedback received successfully"}

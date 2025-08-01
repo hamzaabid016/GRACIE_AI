@@ -1,16 +1,30 @@
 import smtplib
 from email.message import EmailMessage
+import os
+from dotenv import load_dotenv
 
-def send_support_email(subject: str, body: str, to_email: str):
+load_dotenv()
+
+def send_support_email(feedback_type: str, subject: str, description: str, user_email: str, to_email: str):
     EMAIL_ADDRESS = "support@endspace.com.au"
-    EMAIL_PASSWORD = "okobqypaubgcalss"
+    EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
 
+    # Format the body
+    body = f"""
+    Feedback Type: {feedback_type}
+    Subject: {subject}
+    Description: {description}
+    User Email: {user_email}
+    """
+
+    # Create email
     msg = EmailMessage()
-    msg['Subject'] = subject
+    msg['Subject'] = f"[Feedback] {subject}"
     msg['From'] = EMAIL_ADDRESS
     msg['To'] = to_email
     msg.set_content(body)
 
+    # Send email
     with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
         smtp.starttls()
         smtp.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
