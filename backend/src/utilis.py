@@ -11,7 +11,7 @@ def send_support_email(feedback_type: str, priority: str, subject: str, descript
 
     # Format the body
     body = f"""
-    Feedback Type: {feedback_type}
+    Issue Type: {feedback_type}
     Priority: {priority}
     Subject: {subject}
     Description: {description}
