@@ -274,6 +274,7 @@ def get_user_conversations(user_email: str, db: Session = Depends(get_db)):
 async def receive_feedback(feedback: Feedback, background_tasks: BackgroundTasks):
     background_tasks.add_task(send_support_email, 
                               feedback_type=feedback.feedback_type,
+                              priority=feedback.priority,
                               subject=feedback.subject,
                               description=feedback.description,
                               user_email=feedback.user_email,

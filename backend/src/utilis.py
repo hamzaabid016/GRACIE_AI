@@ -5,13 +5,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def send_support_email(feedback_type: str, subject: str, description: str, user_email: str, to_email: str):
+def send_support_email(feedback_type: str, priority: str, subject: str, description: str, user_email: str, to_email: str):
     EMAIL_ADDRESS = "support@endspace.com.au"
     EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
 
     # Format the body
     body = f"""
     Feedback Type: {feedback_type}
+    Priority: {priority}
     Subject: {subject}
     Description: {description}
     User Email: {user_email}
