@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Sparkles, HelpCircle } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import {NewChatContext} from "@/components/ChatLayout.tsx";
+// import {NewChatContext} from "@/components/ChatLayout.tsx";
 // import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
 
 interface WelcomeScreenProps {

@@ -68,7 +68,7 @@ const Index  = () => {
         error: null,
         appReady: false
     });
-
+    const [recentChats, setRecentChats] = React.useState<Chat[]>([]);
     // Admin email domains and specific admin users
     const adminDomains = ['admin.bcg.com', 'endspace.com.au'];
     const adminUsers = ['admin@borncreators.com', 'gracie.admin@bcg.com', 'system@endspace.com.au'];
@@ -109,7 +109,19 @@ const Index  = () => {
 
                 if (storedEmail && storedAuth === 'true') {
                     const adminStatus = storedAdmin === 'true' || checkAdminStatus(storedEmail);
-
+                    const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+                    const chatRes = await fetch(`${backendBaseUrl}/conversations/${storedEmail}`);
+                    const chatData = await chatRes.json();
+                    const chats: Chat[] = chatData.map((conv: any) => ({
+                        id: conv.id.toString(),
+                        title: conv.title || "Untitled",
+                        lastMessage: conv.lastMessage || "No messages yet",
+                        timestamp: new Date(conv.created_at).toLocaleString(),
+                    }));
+                
+                    const latestChat = chats[0] || null;
+                
+                    setRecentChats(chats);
                     setState(prev => ({
                         ...prev,
                         userEmail: storedEmail,
@@ -117,7 +129,9 @@ const Index  = () => {
                         isAdmin: adminStatus,
                         currentScreen: 'app',
                         isLoading: false,
-                        appReady: true
+                        appReady: true,
+                        activeConversation: latestChat ? parseInt(latestChat.id) : null,
+                        hasActiveChat: !!latestChat
                     }));
                 } else {
                     setState(prev => ({
@@ -162,7 +176,31 @@ const Index  = () => {
 
             const data = await response.json();
             const isAdmin = data.role && data.role.toLowerCase() === 'admin';
+            
+            // Get conversations
+            const convoRes = await fetch(`${backendBaseUrl}/conversations/${encodeURIComponent(email)}`);
+            const convos = await convoRes.json();
+            
+            let activeConversationId: number | null = null;
+            let hasActiveChat = false;
 
+            if (convos.length > 0) {
+            activeConversationId = convos[0].id;
+            hasActiveChat = true;
+            } else {
+            // No conversations, create a new empty one
+            const createRes = await fetch(`${backendBaseUrl}/conversation`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_email: email }),
+            });
+
+            if (!createRes.ok) throw new Error("Failed to create initial conversation");
+
+            const newConvo = await createRes.json();
+            activeConversationId = newConvo.id;
+            hasActiveChat = false; // even though we have an ID, no messages yet
+            }
             // Store authentication state
             localStorage.setItem('gracie_user_email', email);
             localStorage.setItem('gracie_authenticated', 'true');
@@ -171,7 +209,9 @@ const Index  = () => {
             await transitionToScreen('app', {
                 userEmail: email,
                 isAuthenticated: true,
-                isAdmin: isAdmin
+                isAdmin: isAdmin,
+                activeConversation: activeConversationId,
+                hasActiveChat,
             });
         } catch (error) {
             setState(prev => ({
@@ -195,7 +235,8 @@ const Index  = () => {
             isAdmin: false,
             userEmail: '',
             hasActiveChat: false,
-            chatInput: ''
+            chatInput: '',
+            activeConversation: null
         });
     };
 
