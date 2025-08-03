@@ -67,6 +67,7 @@ const Index  = () => {
         error: null,
         appReady: false
     });
+    console.log("State==>",state)
 
     // Admin email domains and specific admin users
     const adminDomains = ['admin.bcg.com', 'endspace.com.au'];
@@ -199,9 +200,9 @@ const Index  = () => {
     };
 
     const handlePromptSelect = (prompt: string) => {
+
         if (!state.activeConversation) {
             console.warn("No conversation ID set before input");
-            return;
         }
         setState(prev => ({
             ...prev,
