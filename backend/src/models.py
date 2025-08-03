@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, BigInteger, TIMESTAMP, Date, ForeignKey, Text
+from sqlalchemy import Column, Integer, String, BigInteger, Date, ForeignKey, Text, DateTime
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 
@@ -12,7 +12,7 @@ class FileModel(Base):
     type = Column(String(100))
     status = Column(String(50))
     filepath = Column(String(512), nullable=False)
-    last_updated = Column(TIMESTAMP, nullable=False, server_default=func.now(), onupdate=func.now())
+    last_updated = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
 
 class User(Base):
     __tablename__ = 'users'
@@ -33,7 +33,7 @@ class Conversation(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     user_email = Column(String(255), ForeignKey('users.email', ondelete='CASCADE'))
     title = Column(String(255))
-    created_at = Column(TIMESTAMP, server_default=func.now())
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 class Message(Base):
     __tablename__ = 'messages'
@@ -42,4 +42,4 @@ class Message(Base):
     conversation_id = Column(Integer, ForeignKey('conversations.id', ondelete='CASCADE'))
     sender = Column(String(10), nullable=False)
     content = Column(Text, nullable=False)
-    created_at = Column(TIMESTAMP, server_default=func.now())
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
