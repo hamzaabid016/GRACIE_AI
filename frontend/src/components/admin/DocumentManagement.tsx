@@ -153,8 +153,7 @@ export function DocumentManagement() {
       setIsUploadDialogOpen(false)
     }
     catch (err) {
-      console.error(err)
-      toast.error("Failed to upload document")
+          toast.error("File already exists.");
     } finally {
       setIsUploading(false)
       setUploadProgress(100)
