@@ -282,6 +282,17 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
     fetchUsers()
   }, [])
 
+  const filteredMembers = teamMembers.filter((member) => {
+    const matchesSearch =
+      member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.department.toLowerCase().includes(searchTerm.toLowerCase())
+  
+    const matchesRole = filterRole === "all" || member.role === filterRole
+    const matchesStatus = filterStatus === "all" || member.status === filterStatus
+  
+    return matchesSearch && matchesRole && matchesStatus
+  })
   const stats = {
     total: teamMembers.length,
     active: teamMembers.filter((m) => m.status === "active").length,
@@ -373,17 +384,17 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                   {/*<SelectItem value="viewer">Viewer</SelectItem>*/}
                 </SelectContent>
               </Select>
-              {/*<Select value={filterStatus} onValueChange={setFilterStatus}>*/}
-              {/*  <SelectTrigger className="w-full sm:w-32">*/}
-              {/*    <SelectValue />*/}
-              {/*  </SelectTrigger>*/}
-              {/*  <SelectContent>*/}
-              {/*    <SelectItem value="all">All Status</SelectItem>*/}
-              {/*    <SelectItem value="active">Active</SelectItem>*/}
-              {/*    <SelectItem value="pending">Pending</SelectItem>*/}
-              {/*    <SelectItem value="suspended">Suspended</SelectItem>*/}
-              {/*  </SelectContent>*/}
-              {/*</Select>*/}
+              <Select value={filterStatus} onValueChange={setFilterStatus}>
+               <SelectTrigger className="w-full sm:w-32">
+                 <SelectValue />
+               </SelectTrigger>
+               <SelectContent>
+                 <SelectItem value="all">All Status</SelectItem>
+                 <SelectItem value="active">Active</SelectItem>
+                 <SelectItem value="pending">Pending</SelectItem>
+                 <SelectItem value="suspended">Suspended</SelectItem>
+               </SelectContent>
+              </Select>
             </div>
 
             <Dialog
@@ -504,7 +515,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
       {/* Team Members Table */}
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Team Members ({teamMembers.length})</CardTitle>
+          <CardTitle>Team Members ({filteredMembers.length})</CardTitle>
           <CardDescription>
             Manage user roles, permissions, and access status.
           </CardDescription>
@@ -522,7 +533,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {teamMembers.map((member) => (
+              {filteredMembers.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
