@@ -95,24 +95,6 @@ export function ChatLayout({
     }
   }, [userEmail, setRecentChats]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    let isMounted = true;
-
-    const loadData = async () => {
-      await fetchConversations();
-    };
-
-    if (isMounted) {
-      loadData();
-    }
-
-    return () => {
-      isMounted = false;
-      controller.abort();
-    };
-  }, [fetchConversations]);
-
   const toggleTheme = () => {
     const newMode = !isDarkMode;
     setIsDarkMode(newMode);
