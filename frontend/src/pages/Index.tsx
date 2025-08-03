@@ -1,5 +1,5 @@
 
-import React, {useState} from "react";
+import React from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import TeamImageSection from "@/components/TeamImageSection";
@@ -52,7 +52,8 @@ interface AppState {
 interface NewChatContext {
     setRecentChats: React.Dispatch<React.SetStateAction<Chat[]>>;
     userEmail: string;
-  }
+}
+
 const Index  = () => {
     const [state, setState] = React.useState<AppState>({
         currentScreen: 'landing',
@@ -67,12 +68,10 @@ const Index  = () => {
         error: null,
         appReady: false
     });
-    console.log("State==>",state)
 
     // Admin email domains and specific admin users
     const adminDomains = ['admin.bcg.com', 'endspace.com.au'];
     const adminUsers = ['admin@borncreators.com', 'gracie.admin@bcg.com', 'system@endspace.com.au'];
-    const [recentChats, setRecentChats] = useState<Chat[]>([])
 
     // Check if user is admin
     const checkAdminStatus = (email: string): boolean => {
@@ -200,20 +199,32 @@ const Index  = () => {
         });
     };
 
+    const handlePromptSelect = (prompt: string) => {
+        if (!state.activeConversation) {
+            console.warn("No conversation ID set before input");
+            return;
+        }
+        setState(prev => ({
+            ...prev,
+            chatInput: prompt,
+            hasActiveChat: true
+        }));
+    };
+
     const handleNewChat = async ({ userEmail, setRecentChats }: NewChatContext) => {
         const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
         const res = await fetch(`${backendBaseUrl}/conversation`,{
-          method: 'POST',
-          mode: 'cors',
-          credentials: 'omit',
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({ user_email: userEmail }),
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit',
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+            },
+            body: JSON.stringify({ user_email: userEmail }),
         })
         if (!res.ok) {
-          throw new Error("Failed to fetch conversations");
+            throw new Error("Failed to fetch conversations");
         }
         const data = await res.json();
         const newChat: Chat = {
@@ -221,29 +232,14 @@ const Index  = () => {
             title: data.title || "Untitled",
             lastMessage: "No messages yet",
             timestamp: new Date(data.created_at).toLocaleString(),
-          };
+        };
         setRecentChats((prev)=>[newChat, ...prev])
         setState(prev => ({
             ...prev,
             activeConversation: parseInt(newChat.id),
             hasActiveChat: false,
-            chatInput: state.chatInput
+            chatInput: ''
         }));
-    };
-
-    const handlePromptSelect = (prompt: string) => {
-        setState(prev => ({
-            ...prev,
-            chatInput: prompt,
-            hasActiveChat: true
-        }));
-
-        if (!state.activeConversation) {
-            void handleNewChat({
-                setRecentChats,
-                userEmail: state.userEmail
-            })
-        }
     };
 
     const handleSwitchToAdmin = async () => {
@@ -266,12 +262,11 @@ const Index  = () => {
 
     const handleSelectChat = (chatId: number) => {
         setState(prev => ({
-          ...prev,
-          activeConversation: chatId,
-          hasActiveChat: true,
-          chatInput: '',
+            ...prev,
+            activeConversation: chatId,
+            hasActiveChat: true,
         }));
-      };
+    };
     // Enhanced Loading Splash Screen
     if (state.isLoading && !state.appReady) {
         return (
@@ -439,8 +434,6 @@ const Index  = () => {
                     onSelectChat={handleSelectChat}
                     isAdmin={state.isAdmin}
                     onSwitchToAdmin={handleSwitchToAdmin}
-                    recentChats={recentChats}
-                    setRecentChats={setRecentChats}
                 >
                     {/* Enhanced Content Container with Smooth Transitions */}
                     <div className="h-full flex flex-col relative overflow-hidden">
