@@ -24,7 +24,7 @@ export interface Chat {
   lastMessage: string;
   timestamp: string;
 }
-interface NewChatContext {
+export interface NewChatContext {
   setRecentChats: React.Dispatch<React.SetStateAction<Chat[]>>;
   userEmail: string
 }
@@ -36,6 +36,8 @@ interface ChatLayoutProps {
   onSelectChat: (chatId: number) => void;
   isAdmin?: boolean;
   onSwitchToAdmin?: () => void;
+  setRecentChats:(chats:Chat[]) => void
+  recentChats:Chat[]
 }
 
 export function ChatLayout({
@@ -45,13 +47,14 @@ export function ChatLayout({
   onNewChat,
   onSelectChat,
   isAdmin = false,
-  onSwitchToAdmin
+  onSwitchToAdmin,
+  setRecentChats,
+  recentChats
 }: ChatLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
 
-  const [recentChats, setRecentChats] = useState<Chat[]>([])
 
   useEffect(() => {
     const fetchConversations = async () => {
@@ -79,11 +82,11 @@ export function ChatLayout({
         console.error("Failed to load conversations", error)
       }
     }
-  
+
     fetchConversations()
   }, [userEmail])
 
- 
+
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
     localStorage.setItem("toggleMode", String(!isDarkMode))
