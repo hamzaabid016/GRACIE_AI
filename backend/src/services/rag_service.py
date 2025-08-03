@@ -3,11 +3,15 @@ from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain import hub
 from langgraph.graph import START, StateGraph
+from langchain_core.prompts import ChatPromptTemplate
+from typing import List
+
 from ..schemas import State
 from .base import BaseService
 from static.prompts.prompt import SYSTEM_PROMPT
-from langchain_core.prompts import ChatPromptTemplate
+
 load_dotenv()
+
 GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 class RAGService(BaseService):
@@ -30,15 +34,20 @@ class RAGService(BaseService):
         retrieved_docs = self.vector_store.similarity_search(state["question"], k=4)
         return {"context": retrieved_docs}
 
-    def _get_prompt(self, question, context):
+    def _get_prompt(self, question, context, history: List[dict]):
         template = ChatPromptTemplate.from_template(SYSTEM_PROMPT)
-        prompt = template.format_messages(question= question, context=context)
+
+        formatted_history = ""
+        for msg in history:
+            sender = "User" if msg["sender"] == "user" else "Assistant"
+            formatted_history += f"**{sender}:** {msg['content']}\n\n"
+
+        prompt = template.format_messages(question= question, context=context, history=formatted_history)
         return prompt
 
     def generate(self, state: State):
-        prompt = hub.pull("rlm/rag-prompt")
         docs_content = "\n\n".join(doc.page_content for doc in state["context"])
-        prompt = self._get_prompt(state["question"], docs_content)
+        prompt = self._get_prompt(state["question"], docs_content, state["history"])
         response = self.llm.invoke(prompt)
         return {"answer": response.content}
 

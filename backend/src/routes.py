@@ -26,7 +26,16 @@ async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONRespo
         if not conversation_id:
             raise ValueError("Missing 'conversation_id' in request body.")
         
-         # Save incoming (user) message
+        # Retrieve conversation history
+        past_messages = (
+            db.query(Message)
+            .filter(Message.conversation_id == conversation_id)
+            .order_by(Message.created_at.asc())
+            .all()
+        )
+        history = [{"sender": msg.sender, "content": msg.content} for msg in past_messages]
+
+        # Save incoming (user) message
         user_msg = Message(
             conversation_id=conversation_id,
             sender="user",
@@ -35,7 +44,11 @@ async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONRespo
         db.add(user_msg)
         db.commit()
 
-        state = {"question": query}
+
+        state = {
+            "question": query,
+            "history": history,
+        }
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)

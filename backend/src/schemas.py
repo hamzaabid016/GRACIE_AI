@@ -11,6 +11,7 @@ class QueryRequest(BaseModel):
 class State(TypedDict):
     question: str
     context: List[Document]
+    history: List[dict]
     answer: str
 
 
