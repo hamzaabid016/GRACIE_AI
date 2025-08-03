@@ -57,6 +57,7 @@ export function ChatLayout({
 
 
   useEffect(() => {
+    if(!userEmail) return
     const fetchConversations = async () => {
       try {
         const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
@@ -84,7 +85,7 @@ export function ChatLayout({
     }
 
     fetchConversations()
-  }, [userEmail])
+  }, [])
 
 
   const toggleTheme = () => {
