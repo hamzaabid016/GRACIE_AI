@@ -111,13 +111,13 @@ export function AdminDashboard({
         >
           <div className="bg-card border-b border-border px-6">
             <TabsList className="grid w-full grid-cols-6 max-w-4xl">
-              <TabsTrigger
-                value="overview"
-                className="flex items-center space-x-2"
-              >
-                <Monitor className="h-4 w-4" />
-                <span>Overview</span>
-              </TabsTrigger>
+              {/*<TabsTrigger*/}
+              {/*  value="overview"*/}
+              {/*  className="flex items-center space-x-2"*/}
+              {/*>*/}
+              {/*  <Monitor className="h-4 w-4" />*/}
+              {/*  <span>Overview</span>*/}
+              {/*</TabsTrigger>*/}
               <TabsTrigger
                 value="teams"
                 className="flex items-center space-x-2"
@@ -125,20 +125,20 @@ export function AdminDashboard({
                 <Users className="h-4 w-4" />
                 <span>Teams</span>
               </TabsTrigger>
-              <TabsTrigger
-                value="domains"
-                className="flex items-center space-x-2"
-              >
-                <Shield className="h-4 w-4" />
-                <span>Domains</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="activity"
-                className="flex items-center space-x-2"
-              >
-                <Activity className="h-4 w-4" />
-                <span>Activity</span>
-              </TabsTrigger>
+              {/*<TabsTrigger*/}
+              {/*  value="domains"*/}
+              {/*  className="flex items-center space-x-2"*/}
+              {/*>*/}
+              {/*  <Shield className="h-4 w-4" />*/}
+              {/*  <span>Domains</span>*/}
+              {/*</TabsTrigger>*/}
+              {/*<TabsTrigger*/}
+              {/*  value="activity"*/}
+              {/*  className="flex items-center space-x-2"*/}
+              {/*>*/}
+              {/*  <Activity className="h-4 w-4" />*/}
+              {/*  <span>Activity</span>*/}
+              {/*</TabsTrigger>*/}
               <TabsTrigger
                 value="documents"
                 className="flex items-center space-x-2"
@@ -146,13 +146,13 @@ export function AdminDashboard({
                 <FileText className="h-4 w-4" />
                 <span>Documents</span>
               </TabsTrigger>
-              <TabsTrigger
-                value="settings"
-                className="flex items-center space-x-2"
-              >
-                <Settings className="h-4 w-4" />
-                <span>Settings</span>
-              </TabsTrigger>
+              {/*<TabsTrigger*/}
+              {/*  value="settings"*/}
+              {/*  className="flex items-center space-x-2"*/}
+              {/*>*/}
+              {/*  <Settings className="h-4 w-4" />*/}
+              {/*  <span>Settings</span>*/}
+              {/*</TabsTrigger>*/}
             </TabsList>
           </div>
 

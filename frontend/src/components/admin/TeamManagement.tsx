@@ -83,6 +83,7 @@ export function TeamManagement() {
   const [inviteMessage, setInviteMessage] = useState("")
   const [searchTerm, setSearchTerm] = useState("")
   const [filterRole, setFilterRole] = useState<string>("all")
+  console.log("FIlterROle==>", filterRole)
   const [filterStatus, setFilterStatus] = useState<string>("all")
 
   // Mock team members data
@@ -368,20 +369,20 @@ export function TeamManagement() {
                   <SelectItem value="all">All Roles</SelectItem>
                   <SelectItem value="admin">Admin</SelectItem>
                   <SelectItem value="user">User</SelectItem>
-                  <SelectItem value="viewer">Viewer</SelectItem>
+                  {/*<SelectItem value="viewer">Viewer</SelectItem>*/}
                 </SelectContent>
               </Select>
-              <Select value={filterStatus} onValueChange={setFilterStatus}>
-                <SelectTrigger className="w-full sm:w-32">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="suspended">Suspended</SelectItem>
-                </SelectContent>
-              </Select>
+              {/*<Select value={filterStatus} onValueChange={setFilterStatus}>*/}
+              {/*  <SelectTrigger className="w-full sm:w-32">*/}
+              {/*    <SelectValue />*/}
+              {/*  </SelectTrigger>*/}
+              {/*  <SelectContent>*/}
+              {/*    <SelectItem value="all">All Status</SelectItem>*/}
+              {/*    <SelectItem value="active">Active</SelectItem>*/}
+              {/*    <SelectItem value="pending">Pending</SelectItem>*/}
+              {/*    <SelectItem value="suspended">Suspended</SelectItem>*/}
+              {/*  </SelectContent>*/}
+              {/*</Select>*/}
             </div>
 
             <Dialog
