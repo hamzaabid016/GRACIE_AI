@@ -339,7 +339,7 @@ export function AdminDashboard({
               </TabsContent>
 
               <TabsContent value="teams" className="mt-0">
-                <TeamManagement />
+                <TeamManagement userEmail={userEmail}/>
               </TabsContent>
 
               <TabsContent value="domains" className="mt-0">

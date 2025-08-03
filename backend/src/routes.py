@@ -11,7 +11,7 @@ from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
 from .models import FileModel, User, Conversation, Message
 from .database.db import get_db
-from .utilis import send_support_email
+from .utilis import send_support_email, send_invite_email
 
 router = APIRouter()
 
@@ -216,7 +216,7 @@ def get_users(db: Session = Depends(get_db)):
 
 
 @router.post("/team/invite")
-async def invite_team_member(member: InviteTeamMember, db: Session = Depends(get_db)):
+async def invite_team_member(member: InviteTeamMember, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
     existing_user = db.query(User).filter(User.email == member.email).first()
     if existing_user:
         raise HTTPException(status_code=409, detail="User already invited")
@@ -235,6 +235,14 @@ async def invite_team_member(member: InviteTeamMember, db: Session = Depends(get
     db.commit()
     db.refresh(new_user)
 
+    background_tasks.add_task(
+        send_invite_email,
+        to_email=member.email,
+        name=member.name,
+        invited_by=member.invitedBy,
+        role=member.role,
+        department=member.department
+    )
     return {"message": f"User added successfully {new_user.email}"}
 
 @router.delete("/team/{user_id}")

@@ -71,8 +71,12 @@ interface InviteTeamMember {
   invitedBy: string
 }
 
+interface TeamManagementProps {
+  userEmail: string
+}
+
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
-export function TeamManagement() {
+export function TeamManagement( {userEmail}: TeamManagementProps) {
   const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false)
   const [inviteEmail, setInviteEmail] = useState("")
   const [inviteName, setInviteName] = useState("")
@@ -83,7 +87,6 @@ export function TeamManagement() {
   const [inviteMessage, setInviteMessage] = useState("")
   const [searchTerm, setSearchTerm] = useState("")
   const [filterRole, setFilterRole] = useState<string>("all")
-  console.log("FIlterROle==>", filterRole)
   const [filterStatus, setFilterStatus] = useState<string>("all")
 
   // Mock team members data
@@ -100,7 +103,7 @@ export function TeamManagement() {
       role: inviteRole,
       status: "active",
       department: inviteDepartment,
-      invitedBy: "admin@gmail.com",
+      invitedBy: userEmail,
     }
 
     const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL
@@ -114,11 +117,9 @@ export function TeamManagement() {
 
       if (!response.ok) throw new Error("Invite failed")
 
-        const data = await response.json()
+      const updated = await fetch(`${backendBaseUrl}/team`)
 
-        const updated = await fetch(`${backendBaseUrl}/team`)
-
-        const updatedData = await updated.json()
+      const updatedData = await updated.json()
       setTeamMembers(
         updatedData.map((user: any) => ({
           id: String(user.id),
