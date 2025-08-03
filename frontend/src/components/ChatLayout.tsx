@@ -135,6 +135,7 @@ export function ChatLayout({
             </div>
 
             {/* Recent Chats List */}
+            <div className="flex-1 overflow-y-auto custom-scrollbar">
             <ScrollArea className="flex-1 p-3 custom-scrollbar">
               <div className="space-y-0.5">
                 {recentChats.map((chat) => (
@@ -153,6 +154,7 @@ export function ChatLayout({
                 ))}
               </div>
             </ScrollArea>
+            </div>
 
             {/* Sidebar Footer */}
             <div className="p-4 border-t border-sidebar-border">
