@@ -20,7 +20,7 @@
   --accent-foreground: #000000;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e5e5e5;
+  --border: #E0E0E0;
   --input: #ffffff;
   --input-background: #ffffff;
   --switch-background: #e5e5e5;
@@ -46,11 +46,15 @@
   /* BCG Brand Colors */
   --bcg-lime: #DAFF45;
   --bcg-blue: #0035A2;
-  --bcg-orange: #FF4D24;
+  --bcg-orange: #F34F1A;
 
   /* Chat Specific Colors */
   --chat-new-button: #F46C21;
   --chat-timestamp: #D897F5;
+
+  /* Warnings Error colro */
+  --info: #7E3ADD;
+  --success: #27AE60
 }
 
 .dark {
@@ -121,7 +125,7 @@
   --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-lg: 20px;
   --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -696,13 +700,29 @@ html {
 
   /* Enhanced Verification Screen Styles */
   .verification-screen-enhanced {
-    position: relative;
-    min-height: 400px;
     display: flex;
+    padding: 56px 46px 32px 46px;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    animation: verification-appear 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 40px;
+    align-self: stretch;
+    border-radius: 20px;
+    border-top: 2px solid #FFB69D;
+    background:  #FFF;
+  }
+
+  .success-auth-screen {
+    display: flex;
+    padding: 56px 46px 32px 46px;
+    flex-direction: column;
+    align-items: center;
+    /*gap: 40px;*/
+    align-self: stretch;
+    border-radius: 20px;
+    border-top: 2px solid var(--success, #27AE60);
+    background: #FFF;
+
+
   }
 
   .verification-logo-enhanced {
@@ -739,6 +759,12 @@ html {
     text-align: center;
     max-width: 400px;
     z-index: 1;
+  }
+
+  .verfication-box-title {
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 10.5px 12.75px 40px 3px rgba(243, 79, 26, 0.05);
   }
 
   .verification-title-enhanced {
@@ -782,16 +808,6 @@ html {
     border-radius: inherit;
   }
 
-  .verification-status-enhanced {
-    background: linear-gradient(135deg, var(--card) 0%, var(--accent) 100%);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--bcg-blue);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    animation: verification-text-fade 0.8s ease-out 0.8s both;
-  }
 
   .verification-status-enhanced:hover {
     transform: translateY(-2px);
@@ -812,14 +828,29 @@ html {
   }
 
   .verification-status-title {
-    font-weight: var(--font-weight-bold);
-    color: var(--foreground);
-    font-size: 1rem;
+    color: var(--info);
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .success-status-title {
+    color: var(--success);
+    font-size: 16px;
+    font-weight: bold;
   }
 
   .verification-status-text {
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
+    color: var(--info);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .success-status-text {
+    color: var(--success);
+    font-size: 14px;
+    font-weight: 400;
     text-align: center;
     line-height: 1.5;
   }
@@ -1347,7 +1378,7 @@ html {
     background: color-mix(in srgb, var(--bcg-orange) 85%, black);
     box-shadow: 0 4px 12px 0 rgba(255, 77, 36, 0.4);
     transform: translateY(-1px);
-    color: #ffffff;
+    color: #ffffff !important;
   }
 
   .btn-auth-orange:disabled {
@@ -1411,7 +1442,7 @@ html {
     border: none;
     box-shadow: none;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     position: relative;
     overflow: hidden;
   }
@@ -1580,8 +1611,9 @@ html {
 
   /* Enhanced Authentication Input Styles */
   .input-auth-enhanced {
+    width: 100%;
     background: var(--input-background);
-    border: 2px solid var(--border);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.05);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1591,13 +1623,13 @@ html {
   }
 
   .input-auth-enhanced:focus {
-    border-color: var(--bcg-blue);
+    /*border-color: var(--bcg-blue);*/
     box-shadow: 0 0 0 3px rgba(0, 53, 162, 0.15), 0 4px 12px 0 rgba(0, 0, 0, 0.1);
     transform: translateY(-1px);
   }
 
   .input-auth-enhanced:hover:not(:focus) {
-    border-color: color-mix(in srgb, var(--border) 70%, var(--bcg-blue));
+    /*border-color: color-mix(in srgb, var(--border) 70%, var(--bcg-blue));*/
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.08);
     transform: translateY(-1px);
   }
@@ -1681,7 +1713,7 @@ html {
 
   /* Landing Page Styling */
   .landing-background {
-    background: #000000;
+    background: linear-gradient(326deg, rgba(255, 182, 157, 0.15) 27.55%, rgba(211, 193, 255, 0.15) 50.76%, rgba(234, 245, 255, 0.15) 69.89%), #FFF;
     position: relative;
     overflow: hidden;
     min-height: 100vh;
@@ -1978,6 +2010,16 @@ html {
     transition: all 0.3s ease;
   }
 
+  .landing-page-auth-card {
+    display: flex;
+    padding: 56px 46px;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+    border-top: 2px solid #F34F1A;
+    background:  #FFF;
+  }
+
   .auth-card-enhanced::before {
     content: '';
     position: absolute;
@@ -2051,8 +2093,13 @@ html {
 
   /* Enhanced Verification Status */
   .verification-status-enhanced {
-    border-left: 4px solid var(--bcg-blue);
+    /*border-left: 4px solid var(--bcg-blue);*/
     transition: all 0.2s ease;
+    width: 310px;
+    box-shadow: 10.5px 12.75px 40px 3px rgba(243, 79, 26, 0.05);
+    background: #FFF;
+    border-radius: 20px;
+    padding:10px
   }
 
   .verification-status-enhanced:hover {
@@ -2963,6 +3010,15 @@ html {
     color: var(--foreground) !important;
   }
 
+  .auth-gracie-gradient-text {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(87deg, #FFB69D 23.99%, #FFCBCC 35.59%, #D3C1FF 49.07%, #EAF5FF 94.03%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
   .bg-sidebar {
     background: var(--border) !important
   }
@@ -3072,9 +3128,9 @@ html {
   button:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    /*outline: 2px solid var(--ring);*/
+    outline-offset: 1px;
+    box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.1);
   }
 }
 

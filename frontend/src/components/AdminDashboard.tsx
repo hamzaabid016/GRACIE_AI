@@ -39,7 +39,7 @@ export function AdminDashboard({
   onSignOut,
   onSwitchToApp
 }: AdminDashboardProps) {
-  const [activeTab, setActiveTab] = useState("overview")
+  const [activeTab, setActiveTab] = useState("teams")
 
   const adminStats = {
     totalUsers: 147,

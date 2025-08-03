@@ -56,7 +56,7 @@ interface NewChatContext {
 
 const Index  = () => {
     const [state, setState] = React.useState<AppState>({
-        currentScreen: 'landing',
+        currentScreen: 'auth',
         isAuthenticated: false,
         isAdmin: false,
         userEmail: '',
@@ -118,9 +118,9 @@ const Index  = () => {
                         lastMessage: conv.lastMessage || "No messages yet",
                         timestamp: new Date(conv.created_at).toLocaleString(),
                     }));
-                
+
                     const latestChat = chats[0] || null;
-                
+
                     setRecentChats(chats);
                     setState(prev => ({
                         ...prev,
@@ -176,11 +176,11 @@ const Index  = () => {
 
             const data = await response.json();
             const isAdmin = data.role && data.role.toLowerCase() === 'admin';
-            
+
             // Get conversations
             const convoRes = await fetch(`${backendBaseUrl}/conversations/${encodeURIComponent(email)}`);
             const convos = await convoRes.json();
-            
+
             let activeConversationId: number | null = null;
             let hasActiveChat = false;
 
@@ -393,7 +393,7 @@ const Index  = () => {
                             <p className="text-muted-foreground text-sm">{state.error}</p>
                         </div>
 
-                        <Button onClick={handleRetry} className="w-full btn-auth">
+                        <Button onClick={handleRetry} className="w-full h-[27px] !text-white  btn-auth-orange">
                             <RefreshCw className="h-4 w-4 mr-2" />
                             Try Again
                         </Button>
@@ -424,18 +424,18 @@ const Index  = () => {
     );
 
     // Show landing page first
-    if (state.currentScreen === 'landing') {
-        return (
-            <ScreenContainer>
-                <LandingPage onProceedToLogin={handleProceedToLogin} />
-            </ScreenContainer>
-        );
-    }
+    // if (state.currentScreen === 'landing') {
+    //     return (
+    //         <ScreenContainer>
+    //             <LandingPage onProceedToLogin={handleProceedToLogin} />
+    //         </ScreenContainer>
+    //     );
+    // }
 
     // Show authentication screen if proceeding from landing
     if (state.currentScreen === 'auth' || !state.isAuthenticated) {
         return (
-            <ScreenContainer className="auth-background">
+            <ScreenContainer className={"landing-background"}>
                 <AuthenticationScreen onAuthenticate={handleAuthenticate} />
             </ScreenContainer>
         );
