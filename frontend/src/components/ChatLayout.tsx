@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { ScrollArea } from './ui/scroll-area';
 import { FeedbackDialog } from './FeedbackDialog';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Badge } from './ui/badge';
-import { formatDistanceToNowStrict } from 'date-fns'
-// import gracieImage from 'figma:asset/65b821e30c2ed6096df34b0dcabfe95f8e252111.png';
+import { formatDistanceToNowStrict } from 'date-fns';
 import {
   Menu,
   X,
@@ -24,10 +23,12 @@ export interface Chat {
   lastMessage: string;
   timestamp: string;
 }
+
 export interface NewChatContext {
   setRecentChats: React.Dispatch<React.SetStateAction<Chat[]>>;
-  userEmail: string
+  userEmail: string;
 }
+
 interface ChatLayoutProps {
   children: React.ReactNode;
   userEmail: string;
@@ -36,61 +37,86 @@ interface ChatLayoutProps {
   onSelectChat: (chatId: number) => void;
   isAdmin?: boolean;
   onSwitchToAdmin?: () => void;
-  setRecentChats:(chats:Chat[]) => void
-  recentChats:Chat[]
+  setRecentChats: (chats: Chat[]) => void;
+  recentChats: Chat[];
 }
 
 export function ChatLayout({
-  children,
-  userEmail,
-  onSignOut,
-  onNewChat,
-  onSelectChat,
-  isAdmin = false,
-  onSwitchToAdmin,
-  setRecentChats,
-  recentChats
+ children,
+ userEmail,
+ onSignOut,
+ onNewChat,
+ onSelectChat,
+ isAdmin = false,
+ onSwitchToAdmin,
+ setRecentChats,
+ recentChats
 }: ChatLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
+  const fetchConversations = useCallback(async () => {
+    if (!userEmail) return;
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+      const encodedEmail = encodeURIComponent(userEmail);
+      const res = await fetch(`${backendBaseUrl}/conversations/${encodedEmail}`, {
+        method: 'GET',
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch conversations");
+      }
+
+      const data = await res.json();
+      const chats: Chat[] = data.map((conv: any) => ({
+        id: conv.id.toString(),
+        title: conv.title || "Untitled",
+        lastMessage: conv.lastMessage || "No messages yet",
+        timestamp: formatDistanceToNowStrict(new Date(conv.created_at), { addSuffix: true }),
+      }));
+
+      setRecentChats(chats);
+    } catch (err) {
+      console.error("Failed to load conversations", err);
+      setError("Failed to load conversations. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  }, [userEmail, setRecentChats]);
 
   useEffect(() => {
-    if(!userEmail) return
-    const fetchConversations = async () => {
-      try {
-        const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
-        const encodedEmail = encodeURIComponent(userEmail);
-        const res = await fetch(`${backendBaseUrl}/conversations/${encodedEmail}`,{
-          method: 'GET',
-          headers: {
-            Accept: "application/json",
-          },
-        })
-        if (!res.ok) {
-          throw new Error("Failed to fetch conversations");
-        }
-        const data = await res.json();
-        const chats: Chat[] = data.map((conv: any) => ({
-          id: conv.id.toString(),
-          title: conv.title || "Untitled",
-          lastMessage: conv.lastMessage || "No messages yet",
-          timestamp: formatDistanceToNowStrict(new Date(conv.created_at), { addSuffix: true }),
-        }));
-        setRecentChats(chats)
-      } catch (error) {
-        console.error("Failed to load conversations", error)
-      }
+    const controller = new AbortController();
+    let isMounted = true;
+
+    const loadData = async () => {
+      await fetchConversations();
+    };
+
+    if (isMounted) {
+      loadData();
     }
 
-    fetchConversations()
-  }, [])
-
+    return () => {
+      isMounted = false;
+      controller.abort();
+    };
+  }, [fetchConversations]);
 
   const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-    localStorage.setItem("toggleMode", String(!isDarkMode))
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    localStorage.setItem("toggleMode", String(newMode));
     document.documentElement.classList.toggle('dark');
   };
 
