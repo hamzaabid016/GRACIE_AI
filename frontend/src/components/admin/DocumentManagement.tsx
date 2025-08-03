@@ -44,7 +44,7 @@ import { Label } from "../ui/label"
 interface Document {
   id: string
   name: string
-  type: "policy" | "procedure" | "handbook" | "faq" | "guide" | "other"
+  type: "policy" | "procedure" | "handbook" | "faq" | "guide" | "access" | "other"
   status: "active" | "draft" | "archived" | "processing"
   size: string
   lastUpdated: string
@@ -250,6 +250,8 @@ export function DocumentManagement() {
         return <Search className="h-4 w-4 text-purple-500" />
       case "guide":
         return <Eye className="h-4 w-4 text-orange-500" />
+      case "access":
+        return <Eye className="h-4 w-4 text-orange-500" />
       default:
         return <FileText className="h-4 w-4 text-gray-500" />
     }
@@ -386,6 +388,7 @@ export function DocumentManagement() {
                       <SelectItem value="procedure">Procedure</SelectItem>
                       <SelectItem value="faq">FAQ</SelectItem>
                       <SelectItem value="guide">Guide</SelectItem>
+                      <SelectItem value="access">Access</SelectItem>
                       <SelectItem value="other">Other</SelectItem>
                     </SelectContent>
                   </Select>
@@ -467,6 +470,7 @@ export function DocumentManagement() {
                               </SelectItem>
                               <SelectItem value="faq">FAQ</SelectItem>
                               <SelectItem value="guide">Guide</SelectItem>
+                              <SelectItem value="access">Access</SelectItem>
                               <SelectItem value="other">Other</SelectItem>
                             </SelectContent>
                           </Select>
