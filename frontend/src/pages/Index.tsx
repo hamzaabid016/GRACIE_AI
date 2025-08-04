@@ -306,6 +306,7 @@ const Index  = () => {
             ...prev,
             activeConversation: chatId,
             hasActiveChat: true,
+            chatInput: ""
         }));
     };
     // Enhanced Loading Splash Screen

@@ -162,7 +162,7 @@ export function ChatLayout({
               {isAdmin && onSwitchToAdmin && (
                   <div className={"flex items-center gap-1"}>
                     {/*{isDarkMode ? <img src={"/icons/dashboard-box-white.svg"}/> : <img src={"/icons/dashboard-box-black.png"}/>}*/}
-                    <h1 className={"text-adaptive !text-[15px] font-normal"}>
+                    <h1 className={"text-adaptive !text-[15px] font-normal"}  onClick={onSwitchToAdmin}>
                       Admin Dashboard
                     </h1>
                   </div>
