@@ -121,7 +121,7 @@ export function ChatLayout({
                 </Button>
               </div>
               <Button
-                  className="w-full text-base h-11 shadow-soft btn-new-chat"
+                  className="w-full text-base h-11 shadow-soft btn-new-chat rounded-[8px]"
                   onClick={() =>
                       onNewChat({
                         setRecentChats,
@@ -141,11 +141,11 @@ export function ChatLayout({
                 {recentChats.map((chat) => (
                     <div
                         key={chat.id}
-                        className="sidebar-item p-2 rounded-xl"
+                        className="sidebar-item p-2 rounded-0 chat-history"
                         onClick={() => onSelectChat(+chat.id)}
                     >
                       <div className="flex items-center justify-between">
-                        <h3 className="font-medium text-base truncate text-adaptive flex-1 min-w-0 mr-2">{chat.title}</h3>
+                        <h3 className="font-medium text-base truncate  flex-1 min-w-0 mr-2">{chat.title}</h3>
                         <span className="text-xs chat-timestamp whitespace-nowrap">
                       {chat.timestamp}
                     </span>
@@ -157,27 +157,23 @@ export function ChatLayout({
             </div>
 
             {/* Sidebar Footer */}
-            <div className="p-4 border-t border-sidebar-border">
+            <div className="flex flex-col gap-1 p-4 border-t border-sidebar-border">
               {/* Admin Access Button */}
               {isAdmin && onSwitchToAdmin && (
-                  <Button
-                      onClick={onSwitchToAdmin}
-                      className="w-full text-sm h-10 mb-3 btn-auth"
-                  >
-                    <Crown className="h-4 w-4 mr-2" />
-                    Admin Dashboard
-                  </Button>
+                  <div className={"flex items-center gap-1"}>
+                    {/*{isDarkMode ? <img src={"/icons/dashboard-box-white.svg"}/> : <img src={"/icons/dashboard-box-black.png"}/>}*/}
+                    <h1 className={"text-adaptive !text-[15px] font-normal"}>
+                      Admin Dashboard
+                    </h1>
+                  </div>
               )}
-
-              <Button
-                  variant="outline"
-                  size="sm"
+              <div
                   onClick={() => setFeedbackDialogOpen(true)}
-                  className="w-full text-sm text-adaptive h-10 btn-secondary"
+                  className="w-full flex gap-1 items-center !text-[15px] font-normal text-adaptive h-10 "
               >
-                <HelpCircle className="h-4 w-4 mr-2" />
+                {/*<HelpCircle className="h-4 w-4 mr-2" />*/}
                 Need Help or Report Issue
-              </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -185,7 +181,7 @@ export function ChatLayout({
         {/* Main Content */}
         <div className="flex-1 flex flex-col">
           {/* Top Navigation */}
-          <div className="nav-bar h-18 px-6 flex items-center justify-between">
+          <div className="nav-bar h-18 px-8 py-5 flex items-center justify-between">
             <div className="flex items-center space-x-4">
               {!sidebarOpen && (
                   <Button
@@ -198,13 +194,13 @@ export function ChatLayout({
                   </Button>
               )}
               <div className="flex items-center space-x-3">
-                <div className="gracie-logo h-10 w-10 rounded-xl flex items-center justify-center">
-                  <ImageWithFallback
-                      src={"/"}
-                      alt="Gracie AI"
-                      className="h-8 w-8 object-contain"
-                  />
-                </div>
+                {/*<div className="gracie-logo h-10 w-10 rounded-xl flex items-center justify-center">*/}
+                {/*  <ImageWithFallback*/}
+                {/*      src={"/"}*/}
+                {/*      alt="Gracie AI"*/}
+                {/*      className="h-8 w-8 object-contain"*/}
+                {/*  />*/}
+                {/*</div>*/}
                 <h1 className="font-medium text-adaptive text-xl">GRACIE AI</h1>
                 <span className="text-sm bg-accent text-adaptive px-3 py-1.5 rounded-full font-medium">
                 Internal Assistant

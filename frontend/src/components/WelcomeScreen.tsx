@@ -39,7 +39,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail }: WelcomeScreenProps)
         <div className="text-center space-y-8">
           <div className="text-center">
             <h1 className="text-5xl font-medium text-adaptive">Hello, {getFirstName(userEmail)}!</h1>
-            <p className="text-lg text-bcg-blue mt-3">Welcome to Gracie AI - Your Born Creators Group Assistant</p>
+            <p className="text-lg text-bcg-orange mt-3">Welcome to Gracie AI - Your Born Creators Group Assistant</p>
           </div>
         </div>
 

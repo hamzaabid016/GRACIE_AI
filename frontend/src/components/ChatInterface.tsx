@@ -90,7 +90,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
   useEffect(() => {
     const fetchMessages = async () => {
       if (!state.activeConversation) return;
-  
+
       try {
         const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
         const res = await fetch(`${backendBaseUrl}/messages/${state.activeConversation}`, {
@@ -99,11 +99,11 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
             'Content-Type': 'application/json',
           },
         });
-  
+
         if (!res.ok) {
           throw new Error('Failed to fetch messages');
         }
-  
+
         const data = await res.json();
         const mappedMessages: Message[] = data.map((msg: any) => ({
           id: msg.id.toString(),
@@ -117,7 +117,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
         console.error('Error fetching messages:', err);
       }
     };
-  
+
     fetchMessages();
   }, [state.activeConversation]);
 
@@ -167,7 +167,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           query: userMessage.content,
           conversation_id: state.activeConversation
          }),
@@ -272,7 +272,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
       {/* Messages Area with Enhanced Transitions */}
       <ScrollArea
         ref={scrollAreaRef}
-        className={"flex-1 p-6 chat-layout !custom-scrollbar messages-area-enhanced overflow-y-auto"}
+        className={"flex-1 p-6 chat-layout-window !custom-scrollbar messages-area-enhanced overflow-y-auto"}
       >
         <div className="max-w-4xl mx-auto space-y-6">
           {messages.map((message, index) => (
@@ -416,7 +416,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
       </ScrollArea>
 
       {/* Enhanced Input Area - always at the bottom */}
-      <div className=" border-t bg-background input-area-enhanced chat-layout">
+      <div className=" input-area-enhanced">
         <div className="max-w-4xl mx-auto">
           <div className="flex space-x-4 items-end input-container-enhanced">
             <div className="flex-1">

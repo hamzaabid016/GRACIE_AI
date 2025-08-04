@@ -477,7 +477,7 @@ const Index  = () => {
                     onSwitchToAdmin={handleSwitchToAdmin}
                 >
                     {/* Enhanced Content Container with Smooth Transitions */}
-                    <div className="h-full flex flex-col relative overflow-hidden">
+                    <div className="h-full flex flex-col relative overflow-hidden chat-layout-window">
                         {/* Welcome Screen */}
                         <div className={`absolute inset-0 transition-all duration-500 ease-in-out ${
                             !state.hasActiveChat ? "opacity-100 translate-y-0 scale-100" : 'opacity-0 translate-y-4 scale-95 pointer-events-none'
