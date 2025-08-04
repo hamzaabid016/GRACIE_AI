@@ -123,9 +123,8 @@ async def embeddings(
                 "file_name": filename,
                 "message": "File uploaded and embeddings created",
             }
-        else:  # Optionally, you can return a message if you want
-            raise HTTPException(status_code=400, detail=str(e))
-            return {"result": "File already exists.", "file_path": file_path}\
+        else:
+            raise HTTPException(status_code=400, detail="File already exists.")
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
