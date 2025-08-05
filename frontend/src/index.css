@@ -984,7 +984,7 @@ html {
   }
 
   .avatar-assistant {
-    background: linear-gradient(135deg, var(--bcg-blue) 0%, color-mix(in srgb, var(--bcg-blue) 80%, white) 100%);
+    background: linear-gradient(88deg, #FFB69D 3.18%, #D3C1FF 52.69%, #EAF5FF 93.51%);
     color: #ffffff;
   }
 
@@ -2281,8 +2281,8 @@ html {
   .profile-image {
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1);
-    border: 2px solid var(--border);
+    /*box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1);*/
+    /*border: 2px solid var(--border);*/
   }
 
   /* App Status Indicator */

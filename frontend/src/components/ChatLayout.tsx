@@ -17,6 +17,7 @@ import {
   HelpCircle,
   Crown
 } from 'lucide-react';
+import {GridIcon} from "@/svgs";
 
 export interface Chat {
   id: string;
@@ -108,7 +109,7 @@ export function ChatLayout({
         <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-border bg-sidebar overflow-hidden shadow-soft`}>
           <div className="flex flex-col h-full">
             {/* Sidebar Header */}
-            <div className="p-6 border-b border-sidebar-border">
+            <div className="p-6 border-header-border">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-medium text-adaptive text-xl">Recent Chats</h2>
                 <Button
@@ -157,11 +158,11 @@ export function ChatLayout({
             </div>
 
             {/* Sidebar Footer */}
-            <div className="flex flex-col gap-1 p-4 border-t border-sidebar-border">
+            <div className="flex flex-col gap-1 p-4 border-t border-header-border">
               {/* Admin Access Button */}
               {isAdmin && onSwitchToAdmin && (
                   <div className={"flex items-center gap-1"}>
-                    {/*{isDarkMode ? <img src={"/icons/dashboard-box-white.svg"}/> : <img src={"/icons/dashboard-box-black.png"}/>}*/}
+                    {isDarkMode ? <GridIcon /> : <GridIcon fill={"black"}/>}
                     <h1 className={"cursor-pointer text-adaptive !text-[15px] font-normal hover:text-bcg-orange"}  onClick={onSwitchToAdmin}>
                       Admin Dashboard
                     </h1>
@@ -171,7 +172,7 @@ export function ChatLayout({
                   onClick={() => setFeedbackDialogOpen(true)}
                   className="cursor-pointer w-full flex gap-1 items-center !text-[15px] font-normal text-adaptive h-10 hover:text-bcg-orange "
               >
-                {/*<HelpCircle className="h-4 w-4 mr-2" />*/}
+                <HelpCircle className="h-[23px] w-[23px] mr-2" />
                 Need Help or Report Issue
               </div>
             </div>
@@ -238,7 +239,7 @@ export function ChatLayout({
 
               <div className="flex items-center space-x-3">
                 <ImageWithFallback
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+                    src="/gracie-logo.png"
                     alt="Profile"
                     className="h-12 w-12 profile-image"
                     fallback={

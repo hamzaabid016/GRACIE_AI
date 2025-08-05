@@ -290,9 +290,9 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                       : 'avatar-user'
                   }`}>
                     {message.sender === 'assistant' ? (
-                      <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg  flex items-center justify-center">
                         <ImageWithFallback
-                          src={"/"}
+                          src={"/gracie-grad-logo.png"}
                           alt="Gracie AI"
                           className="h-6 w-6 object-contain"
                         />
@@ -384,9 +384,9 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
               <div className="flex space-x-4">
                 <div className="flex-shrink-0">
                   <div className="avatar-container avatar-assistant">
-                    <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
+                    <div className="h-8 w-8 rounded-lg  flex items-center justify-center">
                       <ImageWithFallback
-                        src={"/"}
+                        src={"/gracie-logo.png"}
                         alt="Gracie AI"
                         className="h-6 w-6 object-contain"
                       />
