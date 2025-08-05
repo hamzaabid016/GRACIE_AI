@@ -106,7 +106,7 @@ export function ChatLayout({
   return (
       <div className={`flex h-screen bg-background sidebar-background`}>
         {/* Sidebar */}
-        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-header-border bg-sidebar overflow-hidden shadow-soft`}>
+        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-sidebar-border bg-sidebar overflow-hidden shadow-soft`}>
           <div className="flex flex-col h-full">
             {/* Sidebar Header */}
             <div className="p-6 border-header-border">
@@ -158,7 +158,7 @@ export function ChatLayout({
             </div>
 
             {/* Sidebar Footer */}
-            <div className="flex flex-col gap-1 p-4 border-t border-header-border">
+            <div className="flex flex-col gap-1 p-4 border-t border-sidebar-border">
               {/* Admin Access Button */}
               {isAdmin && onSwitchToAdmin && (
                   <div className={"flex items-center gap-1"}>

@@ -44,7 +44,7 @@
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f8f8f8;
   --sidebar-accent-foreground: #000000;
-  --sidebar-border: #e5e5e5;
+  --sidebar-border: #E0E0E0;
   --sidebar-ring: #000000;
 
   /* BCG Brand Colors */
@@ -92,7 +92,7 @@
   --sidebar-primary-foreground: #000000;
   --sidebar-accent: #262626;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #404040;
+  --sidebar-border: #333;
   --sidebar-ring: #ffffff;
 
   /* BCG Brand Colors (same in dark mode) */
