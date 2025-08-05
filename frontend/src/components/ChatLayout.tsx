@@ -106,7 +106,7 @@ export function ChatLayout({
   return (
       <div className={`flex h-screen bg-background sidebar-background`}>
         {/* Sidebar */}
-        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-border bg-sidebar overflow-hidden shadow-soft`}>
+        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-header-border bg-sidebar overflow-hidden shadow-soft`}>
           <div className="flex flex-col h-full">
             {/* Sidebar Header */}
             <div className="p-6 border-header-border">
