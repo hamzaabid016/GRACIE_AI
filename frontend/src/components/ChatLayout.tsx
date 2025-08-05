@@ -162,14 +162,14 @@ export function ChatLayout({
               {isAdmin && onSwitchToAdmin && (
                   <div className={"flex items-center gap-1"}>
                     {/*{isDarkMode ? <img src={"/icons/dashboard-box-white.svg"}/> : <img src={"/icons/dashboard-box-black.png"}/>}*/}
-                    <h1 className={"text-adaptive !text-[15px] font-normal"}  onClick={onSwitchToAdmin}>
+                    <h1 className={"cursor-pointer text-adaptive !text-[15px] font-normal hover:text-bcg-orange"}  onClick={onSwitchToAdmin}>
                       Admin Dashboard
                     </h1>
                   </div>
               )}
               <div
                   onClick={() => setFeedbackDialogOpen(true)}
-                  className="w-full flex gap-1 items-center !text-[15px] font-normal text-adaptive h-10 "
+                  className="cursor-pointer w-full flex gap-1 items-center !text-[15px] font-normal text-adaptive h-10 hover:text-bcg-orange "
               >
                 {/*<HelpCircle className="h-4 w-4 mr-2" />*/}
                 Need Help or Report Issue
