@@ -65,9 +65,9 @@ export function AdminDashboard({
               Back to Gracie
             </Button>
             <div className="flex items-center space-x-3">
-              <div className="h-8 w-8 bg-bcg-blue rounded-lg flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg flex items-center justify-center">
                 <ImageWithFallback
-                  src={"/"}
+                  src={"/gracie-logo.png"}
                   alt="Gracie AI"
                   className="h-6 w-6 object-contain"
                 />
@@ -91,11 +91,11 @@ export function AdminDashboard({
               </p>
             </div>
             <Button
-              variant="outline"
+
               onClick={onSignOut}
-              className="text-muted-foreground hover:text-foreground"
+              className="p-2 text-bcg-orange"
             >
-              <LogOut className="h-4 w-4 mr-2" />
+              <LogOut className="h-4 w-4 mr-2 text-bcg-orange" />
               Sign Out
             </Button>
           </div>
@@ -120,10 +120,10 @@ export function AdminDashboard({
               {/*</TabsTrigger>*/}
               <TabsTrigger
                 value="teams"
-                className="flex items-center space-x-2"
+                className={`flex items-center space-x-2 ${activeTab === "teams" ? "text-bcg-orange":""}`}
               >
                 <Users className="h-4 w-4" />
-                <span>Teams</span>
+                <span className={activeTab === "teams" ? "!text-bcg-orange":""}>Teams</span>
               </TabsTrigger>
               {/*<TabsTrigger*/}
               {/*  value="domains"*/}
@@ -141,10 +141,10 @@ export function AdminDashboard({
               {/*</TabsTrigger>*/}
               <TabsTrigger
                 value="documents"
-                className="flex items-center space-x-2"
+                className={`flex items-center space-x-2 ${activeTab === "documents" ? "!text-bcg-orange":""}`}
               >
                 <FileText className="h-4 w-4" />
-                <span>Documents</span>
+                <span className={activeTab === "documents" ? "!text-bcg-orange":""}>Documents</span>
               </TabsTrigger>
               {/*<TabsTrigger*/}
               {/*  value="settings"*/}

@@ -287,10 +287,10 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
       member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       member.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       member.department.toLowerCase().includes(searchTerm.toLowerCase())
-  
+
     const matchesRole = filterRole === "all" || member.role === filterRole
     const matchesStatus = filterStatus === "all" || member.status === filterStatus
-  
+
     return matchesSearch && matchesRole && matchesStatus
   })
   const stats = {
@@ -313,48 +313,50 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="card-elevated">
           <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <Users className="h-5 w-5 text-bcg-blue" />
-              <div>
-                <p className="text-sm text-muted-foreground">Total Members</p>
+            <div className="!flex flex-col gap-4">
+                <div className={"flex justify-between items-center"}>
+                  <p className="text-sm text-muted-foreground">Total Members</p>
+                  <Users className="h-5 w-5 text-bcg-blue"/>
+                </div>
                 <p className="text-2xl font-bold">{stats.total}</p>
-              </div>
             </div>
           </CardContent>
         </Card>
 
         <Card className="card-elevated">
           <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <CheckCircle className="h-5 w-5 text-green-600" />
-              <div>
+            <div className="!flex flex-col gap-4">
+              <div className={"flex justify-between items-center"}>
                 <p className="text-sm text-muted-foreground">Active Users</p>
-                <p className="text-2xl font-bold">{stats.active}</p>
+                <CheckCircle className="h-5 w-5 text-green-600"/>
               </div>
+              <p className="text-2xl font-bold">{stats.active}</p>
             </div>
           </CardContent>
         </Card>
 
         <Card className="card-elevated">
           <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <Mail className="h-5 w-5 text-yellow-600" />
-              <div>
+            <div className="!flex flex-col gap-4">
+              <div className={"flex justify-between items-center"}>
                 <p className="text-sm text-muted-foreground">Pending Invites</p>
-                <p className="text-2xl font-bold">{stats.pending}</p>
+                <Mail className="h-5 w-5 text-yellow-600"/>
               </div>
+              <p className="text-2xl font-bold">{stats.pending}</p>
+
             </div>
+
           </CardContent>
         </Card>
 
         <Card className="card-elevated">
           <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <Crown className="h-5 w-5 text-bcg-orange" />
-              <div>
+            <div className="!flex flex-col gap-4">
+              <div className={"flex justify-between items-center"}>
                 <p className="text-sm text-muted-foreground">Administrators</p>
-                <p className="text-2xl font-bold">{stats.admins}</p>
+                <Crown className="h-5 w-5 text-bcg-orange"/>
               </div>
+              <p className="text-2xl font-bold">{stats.admins}</p>
             </div>
           </CardContent>
         </Card>
@@ -364,8 +366,8 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
       <Card className="card-elevated">
         <CardContent className="p-4">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
-            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
-              <Input
+            <div className="flex flex-col items-center sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+            <Input
                 placeholder="Search members..."
                 value={searchTerm}
                 onChange={(e) => {
@@ -402,7 +404,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
               onOpenChange={setIsInviteDialogOpen}
             >
               <DialogTrigger asChild>
-                <Button className="btn-auth">
+                <Button className="btn-invite ">
                   <UserPlus className="h-4 w-4 mr-2" />
                   Invite Member
                 </Button>
@@ -498,10 +500,11 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                       onClick={() => {
                         setIsInviteDialogOpen(false)
                       }}
+                      className={"p-2 rounded-[10px]"}
                     >
                       Cancel
                     </Button>
-                    <Button className="btn-auth" onClick={handleInviteMember}>
+                    <Button className="p-2 bg-bcg-orange rounded-[10px] text-white" onClick={handleInviteMember}>
                       Send Invitation
                     </Button>
                   </div>
@@ -516,7 +519,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
       <Card className="card-elevated">
         <CardHeader>
           <CardTitle>Team Members ({filteredMembers.length})</CardTitle>
-          <CardDescription>
+          <CardDescription className={"text-[#828282] text-[14px] font-normal"}>
             Manage user roles, permissions, and access status.
           </CardDescription>
         </CardHeader>
@@ -537,7 +540,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                 <TableRow key={member.id}>
                   <TableCell>
                     <div className="flex items-center space-x-3">
-                      <div className="h-8 w-8 bg-bcg-blue rounded-full flex items-center justify-center">
+                      <div className="h-8 w-8 bg-bcg-orange rounded-full flex items-center justify-center">
                         <span className="text-white text-sm font-medium">
                           {member.name
                             .split(" ")
@@ -560,7 +563,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                     </div>
                   </TableCell>
                   <TableCell>{member.department}</TableCell>
-                  <TableCell>{getStatusBadge(member.status)}</TableCell>
+                  <TableCell>{getStatusBadge(member?.status)}</TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {member.invitedAt}
                     <br />

@@ -89,12 +89,12 @@ export function DocumentManagement() {
         const res = await fetch(`${backendBaseUrl}/files`)
         if (!res.ok) throw new Error("Failed to fetch documents")
         const data = await res.json()
-  
+
         const formatted: Document[] = data.map((file: any) => ({
           id: String(file.id),
           name: file.name,
           type: file.type,
-          status: file.status === "pending" ? "processing" : "active", 
+          status: file.status === "pending" ? "processing" : "active",
           size: formatFileSize(file.size),
           lastUpdated: file.last_updated.split("T")[0],
           updatedBy: "system",
@@ -104,17 +104,17 @@ export function DocumentManagement() {
           category: "General",
           description: "Imported from server"
         }))
-  
+
         setDocuments(formatted)
       } catch (error) {
         console.error("Error loading documents:", error)
         toast.error("Failed to load documents")
       }
     }
-  
+
     fetchDocuments()
   }, [])
-  
+
   const handleUploadDocument = async () => {
     if (!selectedFile || !uploadFileType) {
       toast.error("Please select a file, name, and type")
@@ -183,12 +183,12 @@ export function DocumentManagement() {
       const response = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/delete-embeddings/${id}`, {
         method: "DELETE",
       })
-  
+
       if (!response.ok) {
         const errorData = await response.json()
         throw new Error(errorData.detail || "Failed to delete document")
       }
-  
+
       setDocuments((prev) => prev.filter((doc) => doc.id !== id))
       toast.success("Document deleted successfully")
     } catch (error) {
@@ -367,7 +367,7 @@ export function DocumentManagement() {
           <Card className="card-elevated">
             <CardContent className="p-4">
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
-                <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                <div className="flex flex-col items-center sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
                   <Input
                     placeholder="Search documents..."
                     value={searchTerm}
@@ -407,9 +407,9 @@ export function DocumentManagement() {
 
                 <div className="flex space-x-2">
                   <Button
-                    variant="outline"
                     onClick={handleSyncKnowledgeBase}
                     disabled={isSyncing}
+                    className={"syncing-doc"}
                   >
                     {isSyncing ? (
                       <>
@@ -429,7 +429,7 @@ export function DocumentManagement() {
                     onOpenChange={setIsUploadDialogOpen}
                   >
                     <DialogTrigger asChild>
-                      <Button className="btn-auth">
+                      <Button className="btn-invite">
                         <Upload className="h-4 w-4 mr-2" />
                         Upload Document
                       </Button>
@@ -502,13 +502,15 @@ export function DocumentManagement() {
                             onClick={() => {
                               setIsUploadDialogOpen(false)
                             }}
+                            className={"p-2 rounded-[10px]"}
+
                           >
                             Cancel
                           </Button>
                           <Button
-                            className="btn-auth"
                             onClick={handleUploadDocument}
                             disabled={isUploading}
+                            className={"p-2 bg-bcg-orange rounded-[10px] text-white"}
                           >
                             {isUploading ? "Uploading..." : "Upload"}
                           </Button>
