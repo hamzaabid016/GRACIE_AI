@@ -568,7 +568,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                     {member.invitedAt}
                     <br />
                     <span className="text-xs">
-                      by {member.invitedBy.split("@")[0]}
+                      by {member.invitedBy?.split("@")[0]}
                     </span>
                   </TableCell>
                   <TableCell className="text-right">
