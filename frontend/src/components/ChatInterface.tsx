@@ -440,7 +440,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
           </div>
           <div className="mt-4 text-sm text-adaptive-muted help-text-enhanced">
             GRACIE helps with internal company resources and processes. Press Enter to send, Shift+Enter for new line.
-            <span className="ml-2 help-feature">• Can't find what you need? Use "Report issue" to get help.</span>
+            <span className="ml-2 ">• Can't find what you need? Use "Report issue" to get help.</span>
           </div>
         </div>
       </div>

@@ -56,6 +56,7 @@
   --chat-new-button: #F34F1A;
   --chat-timestamp: #F34F1A;
   --chat-window:  linear-gradient(326deg, rgba(255, 182, 157, 0.15) 27.55%, rgba(211, 193, 255, 0.15) 50.76%, rgba(234, 245, 255, 0.15) 69.89%), #FFF;
+  --chat-question: #828282;
 
   /* Warnings Error colro */
   --info: #7E3ADD;
@@ -101,6 +102,7 @@
   --bcg-orange: #FF4D24;
 
   --chat-window: linear-gradient(326deg, rgba(255, 182, 157, 0.20) 27.55%, rgba(211, 193, 255, 0.20) 50.76%, rgba(234, 245, 255, 0.20) 69.89%), #000;
+  --chat-question: #BDBDBD,
 
   /* Chat Specific Colors (same in dark mode) */
   --chat-new-button: #F46C21;
@@ -1613,8 +1615,15 @@ html {
   }
 
   .input-search:hover {
-    border-color: color-mix(in srgb, var(--bcg-orange) 90%, black);
+    border: 1.5px solid #FFB69D;
+    border-color: #FFB69D;
     box-shadow: 0 2px 4px 0 rgba(255, 77, 36, 0.15);
+  }
+
+  .input-text {
+    color: var(--chat-question) !important;
+    font-size:15px !important;
+    font-weight: 400;
   }
 
   /* Authentication Input Styles */
@@ -1758,6 +1767,39 @@ html {
     border-radius: var(--radius-lg);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     backdrop-filter: blur(8px);
+  }
+
+  .welcome-banner {
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.00);
+    box-shadow: 10.5px 12.75px 40px 3px rgba(243, 79, 26, 0.05) !important;
+  }
+
+  .welcome-banner-title {
+    color: var(--sidebar-text-color) !important;
+    font-weight: 700;
+    font-size: 28px;
+  }
+
+  .welcome-banner-text {
+    color: var(--bcg-orange);
+    font-size:14px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+  }
+
+  .admin-text {
+    font-size: 56px;
+    font-style: normal;
+    font-weight: 700;
+    text-align: center;
+    background:  linear-gradient(87deg, #FFB69D 23.99%, #FFCBCC 35.59%, #D3C1FF 49.07%, #EAF5FF 94.03%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   /* Quick Action Pills */

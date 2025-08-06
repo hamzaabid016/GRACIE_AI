@@ -37,6 +37,7 @@ interface ChatLayoutProps {
   onSelectChat: (chatId: number) => void;
   isAdmin?: boolean;
   onSwitchToAdmin?: () => void;
+  switchDarkMode?: (val:boolean) => void
 }
 
 export function ChatLayout({
@@ -46,7 +47,7 @@ export function ChatLayout({
                              onNewChat,
                              onSelectChat,
                              isAdmin = false,
-                             onSwitchToAdmin
+                             onSwitchToAdmin,switchDarkMode
                            }: ChatLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -87,6 +88,7 @@ export function ChatLayout({
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
+    switchDarkMode(isDarkMode)
     localStorage.setItem("toggleMode", String(!isDarkMode))
     document.documentElement.classList.toggle('dark');
   };
@@ -202,10 +204,15 @@ export function ChatLayout({
                 {/*      className="h-8 w-8 object-contain"*/}
                 {/*  />*/}
                 {/*</div>*/}
-                <h1 className="font-medium text-adaptive text-xl">GRACIE AI</h1>
-                <span className="text-sm bg-accent text-adaptive px-3 py-1.5 rounded-full font-medium">
-                Internal Assistant
-              </span>
+                <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={toggleTheme}
+                    className="h-9 w-9 p-0 btn-ghost"
+                >
+                  {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </Button>
+
                 {isAdmin && (
                     <Badge className="bg-bcg-orange text-white">
                       <Crown className="h-3 w-3 mr-1" />
@@ -223,25 +230,15 @@ export function ChatLayout({
                   className="h-9 px-4 text-sm text-adaptive btn-ghost"
               >
                 <HelpCircle className="h-4 w-4 mr-2" />
-                Need Help?
-              </Button>
-
-              <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={toggleTheme}
-                  className="h-9 w-9 p-0 btn-ghost"
-              >
-                {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </Button>
 
               <Separator orientation="vertical" className="h-6" />
 
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
                 <ImageWithFallback
-                    src="/gracie-logo.png"
+                    src="/gracie-for-qs.png"
                     alt="Profile"
-                    className="h-12 w-12 profile-image"
+                    className="h-[38px] w-[38px] profile-image"
                     fallback={
                       <div className="h-12 w-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-soft">
                         <span className="text-base font-medium">{getInitials(userEmail)}</span>

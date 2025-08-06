@@ -9,10 +9,15 @@ import { ImageWithFallback } from './figma/ImageWithFallback';
 interface WelcomeScreenProps {
   onPromptSelect: (prompt: string) => void;
   userEmail: string;
+  isDarkMode: boolean
 }
 
-export function WelcomeScreen({ onPromptSelect, userEmail }: WelcomeScreenProps) {
+export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: WelcomeScreenProps) {
   const [searchQuery, setSearchQuery] = useState('');
+
+  // const isDarkMode = localStorage.getItem("toggleMode")
+  const isActuallyDarkMode = document.documentElement.classList.contains('dark');
+  console.log("DarkMOdeStorage==>",isDarkMode, isActuallyDarkMode)
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,18 +38,24 @@ export function WelcomeScreen({ onPromptSelect, userEmail }: WelcomeScreenProps)
   };
 
   return (
-    <div className="flex flex-col h-full justify-center items-center p-8 welcome-container">
-      <div className="max-w-4xl w-full space-y-12 animate-fade-in">
-        {/* Header */}
-        <div className="text-center space-y-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-medium text-adaptive">Hello, {getFirstName(userEmail)}!</h1>
-            <p className="text-lg text-bcg-orange mt-3">Welcome to Gracie AI - Your Born Creators Group Assistant</p>
-          </div>
-        </div>
+    <div className="flex flex-col h-full  items-center p-8 welcome-container">
+
+      <div className={"w-full h-[133px] flex flex-col welcome-banner items-center justify-center"}>
+        <h1 className={"welcome-banner-title"}>Welcome to Gracie</h1>
+        <p className={"welcome-banner-text"}>Your Born Creators Group Assistant </p>
+        <p className={"welcome-banner-text"}>GRACIE helps with internal company resources and processes.</p>
+        {/*<ImageWithFallback*/}
+        {/*    src={`/${isActuallyDarkMode  ? "dark-chat-card.png" :"chat-card.png"}`}*/}
+        {/*    alt="Gracie AI"*/}
+        {/*    className=" object-contain"*/}
+        {/*/>*/}
+      </div>
+      <div className="max-w-4xl !h-full flex flex-col w-full space-y-2 justify-center items-center animate-fade-in">
+
+        <h1 className={"admin-text"}>Hello, {getFirstName(userEmail)}!</h1>
 
         {/* Large Search Box */}
-        <div className="space-y-8">
+        <div className="!w-full">
           <form onSubmit={handleSearch} className="relative">
             <div className="relative flex items-center shadow-strong rounded-[30px] overflow-hidden">
               <div className="absolute left-8 flex items-center justify-center">
@@ -56,12 +67,13 @@ export function WelcomeScreen({ onPromptSelect, userEmail }: WelcomeScreenProps)
                   />
                 </div>
               </div>
+              <div className={"w-full"}>
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ask about policies, request access, find contacts, or get help with processes..."
-                className="pl-20 pr-32 h-32 text-2xl input-search shadow-none text-adaptive rounded-[30px] border-2"
+                className="pl-20 pr-32 h-24  input-search shadow-none input-text !text-chat-question  border-1"
                 style={{ borderRadius: '30px' }}
               />
               <Button
@@ -72,6 +84,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail }: WelcomeScreenProps)
               >
                 <Sparkles className="h-6 w-6" />
               </Button>
+              </div>
             </div>
           </form>
         </div>

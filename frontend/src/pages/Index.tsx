@@ -68,6 +68,7 @@ const Index  = () => {
         error: null,
         appReady: false
     });
+    const [isDarkMode, setIsDarkMode] = React.useState(false)
     const [recentChats, setRecentChats] = React.useState<Chat[]>([]);
     // Admin email domains and specific admin users
     const adminDomains = ['admin.bcg.com', 'endspace.com.au'];
@@ -476,6 +477,7 @@ const Index  = () => {
                     onSelectChat={handleSelectChat}
                     isAdmin={state.isAdmin}
                     onSwitchToAdmin={handleSwitchToAdmin}
+                    switchDarkMode={(val)=> setIsDarkMode(val)}
                 >
                     {/* Enhanced Content Container with Smooth Transitions */}
                     <div className="h-full flex flex-col relative overflow-hidden chat-layout-window">
@@ -484,7 +486,7 @@ const Index  = () => {
                             !state.hasActiveChat ? "opacity-100 translate-y-0 scale-100" : 'opacity-0 translate-y-4 scale-95 pointer-events-none'
                         }`}
                         >
-                            <WelcomeScreen onPromptSelect={handlePromptSelect} userEmail={state.userEmail} />
+                            <WelcomeScreen onPromptSelect={handlePromptSelect} userEmail={state.userEmail} isDarkMode={isDarkMode}/>
                         </div>
 
                         {/* Chat Interface */}
