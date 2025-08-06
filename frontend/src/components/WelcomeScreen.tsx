@@ -40,15 +40,15 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
   return (
     <div className="flex flex-col h-full  items-center p-8 welcome-container">
 
-      <div className={"w-full h-[133px] flex flex-col welcome-banner items-center justify-center"}>
-        <h1 className={"welcome-banner-title"}>Welcome to Gracie</h1>
-        <p className={"welcome-banner-text"}>Your Born Creators Group Assistant </p>
-        <p className={"welcome-banner-text"}>GRACIE helps with internal company resources and processes.</p>
-        {/*<ImageWithFallback*/}
-        {/*    src={`/${isActuallyDarkMode  ? "dark-chat-card.png" :"chat-card.png"}`}*/}
-        {/*    alt="Gracie AI"*/}
-        {/*    className=" object-contain"*/}
-        {/*/>*/}
+      <div className={"w-full h-[133px] "}>
+        {/*<h1 className={"welcome-banner-title"}>Welcome to Gracie</h1>*/}
+        {/*<p className={"welcome-banner-text"}>Your Born Creators Group Assistant </p>*/}
+        {/*<p className={"welcome-banner-text"}>GRACIE helps with internal company resources and processes.</p>*/}
+        <ImageWithFallback
+            src={`/${isActuallyDarkMode  ? "dark-chat-card.png" :"chat-card.png"}`}
+            alt="Gracie AI"
+            className=" object-contain"
+        />
       </div>
       <div className="max-w-4xl !h-full flex flex-col w-full space-y-2 justify-center items-center animate-fade-in">
 

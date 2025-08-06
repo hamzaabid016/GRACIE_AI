@@ -1600,17 +1600,26 @@ html {
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
   }
 
+  .light-mode-sun {
+    background: linear-gradient(326deg, rgba(255, 182, 157, 0.15) 27.55%, rgba(211, 193, 255, 0.15) 50.76%, rgba(234, 245, 255, 0.15) 69.89%), #FFF;
+  }
+
+  .dark-mode-moon {
+    background: linear-gradient(326deg, rgba(255, 182, 157, 0.20) 27.55%, rgba(211, 193, 255, 0.20) 50.76%, rgba(234, 245, 255, 0.20) 69.89%), #000;
+  }
+
   /* Orange Search Input Styles with Rounded Corners */
   .input-search {
     background: var(--input-background);
-    border: 2px solid var(--bcg-orange);
+    border: 1.5px solid #FFB69D;
     border-radius: 30px;
     box-shadow: 0 1px 2px 0 rgba(255, 77, 36, 0.1);
     transition: all 0.2s ease;
   }
 
+
   .input-search:focus {
-    border-color: var(--bcg-orange);
+    border: 1.5px solid #FFB69D;
     box-shadow: 0 0 0 3px rgba(255, 77, 36, 0.2);
   }
 

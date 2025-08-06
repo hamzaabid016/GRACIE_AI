@@ -18,6 +18,7 @@ import {
   Crown
 } from 'lucide-react';
 import {GridIcon} from "@/svgs";
+import {cn} from "@/components/ui/utils.ts";
 
 export interface Chat {
   id: string;
@@ -41,16 +42,18 @@ interface ChatLayoutProps {
 }
 
 export function ChatLayout({
-                             children,
-                             userEmail,
-                             onSignOut,
-                             onNewChat,
-                             onSelectChat,
-                             isAdmin = false,
-                             onSwitchToAdmin,switchDarkMode
-                           }: ChatLayoutProps) {
+children,
+userEmail,
+onSignOut,
+onNewChat,
+onSelectChat,
+isAdmin = false,
+onSwitchToAdmin,switchDarkMode
+}: ChatLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+    const [isDarkMode, setIsDarkMode] = useState(() => {
+        return localStorage.getItem("toggleMode") === "true";
+    });
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
 
   const [recentChats, setRecentChats] = useState<Chat[]>([])
@@ -86,12 +89,11 @@ export function ChatLayout({
   }, [userEmail])
 
 
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-    switchDarkMode(isDarkMode)
-    localStorage.setItem("toggleMode", String(!isDarkMode))
-    document.documentElement.classList.toggle('dark');
-  };
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", isDarkMode);
+        localStorage.setItem("toggleMode", String(isDarkMode));
+        switchDarkMode?.(isDarkMode);
+    }, [isDarkMode])
 
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
@@ -196,48 +198,53 @@ export function ChatLayout({
                     <Menu className="h-5 w-5" />
                   </Button>
               )}
-              <div className="flex items-center space-x-3">
-                {/*<div className="gracie-logo h-10 w-10 rounded-xl flex items-center justify-center">*/}
-                {/*  <ImageWithFallback*/}
-                {/*      src={"/"}*/}
-                {/*      alt="Gracie AI"*/}
-                {/*      className="h-8 w-8 object-contain"*/}
-                {/*  />*/}
-                {/*</div>*/}
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={toggleTheme}
-                    className="h-9 w-9 p-0 btn-ghost"
-                >
-                  {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                </Button>
+                <div className="flex items-center space-x-3">
+                    <Button
+                        onClick={() => setIsDarkMode(false)}
+                        size="sm"
+                        className={cn(
+                            "h-9 px-3 text-sm rounded-full transition-all",
+                            isDarkMode
+                                ? "text-[#828282;]"
+                                : "light-mode-sun text-orange-600 shadow-inner"
+                        )}
+                    >
+                        <Sun className="h-4 w-4" />
+                    </Button>
 
-                {isAdmin && (
-                    <Badge className="bg-bcg-orange text-white">
-                      <Crown className="h-3 w-3 mr-1" />
-                      Admin
-                    </Badge>
-                )}
-              </div>
+                    <Button
+                        onClick={() => setIsDarkMode(true)}
+                        size="sm"
+                        className={cn(
+                            "h-9 px-3 text-sm rounded-full transition-all",
+                            isDarkMode
+                                ? "dark-mode-moon text-orange-500 shadow-inner"
+                                : "text-muted-foreground"
+                        )}
+                    >
+                        <Moon className="h-4 w-4" />
+                    </Button>
+
+
+                </div>
             </div>
 
-            <div className="flex items-center space-x-3">
-              <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setFeedbackDialogOpen(true)}
-                  className="h-9 px-4 text-sm text-adaptive btn-ghost"
-              >
-                <HelpCircle className="h-4 w-4 mr-2" />
-              </Button>
-
-              <Separator orientation="vertical" className="h-6" />
-
               <div className="flex items-center space-x-2">
-                <ImageWithFallback
-                    src="/gracie-for-qs.png"
-                    alt="Profile"
+                  <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setFeedbackDialogOpen(true)}
+                      className="h-9 text-sm text-adaptive btn-ghost"
+                  >
+                      <HelpCircle className="h-4 w-4"/>
+                  </Button>
+
+                  <Separator orientation="vertical" className="h-6"/>
+
+                  <div className="flex items-center space-x-2">
+                      <ImageWithFallback
+                          src="/gracie-for-qs.png"
+                          alt="Profile"
                     className="h-[38px] w-[38px] profile-image"
                     fallback={
                       <div className="h-12 w-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-soft">
