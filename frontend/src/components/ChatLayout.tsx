@@ -110,15 +110,22 @@ onSwitchToAdmin,switchDarkMode
   return (
       <div className={`flex h-screen bg-background sidebar-background`}>
         {/* Sidebar */}
-        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 border-r border-sidebar-border bg-sidebar overflow-hidden shadow-soft`}>
+        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 sidebar-border bg-sidebar overflow-hidden shadow-soft`}>
           <div className="flex flex-col h-full">
             {/* Sidebar Header */}
             <div className="p-6 border-header-border">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="font-medium text-adaptive text-xl">Recent Chats</h2>
-                <Button
-                    variant="ghost"
-                    size="sm"
+                  <div className={"flex gap-2 items-center justify-center"}>
+                      <ImageWithFallback
+                          src={"/gracie-logo.png"}
+                          alt="GRACIE AI"
+                          className="h-[48px] w-[48px] object-contain z-10"
+                      />
+                      <h2 className="sidebar-gracie-name">GRACIE AI</h2>
+                  </div>
+                  <Button
+                      variant="ghost"
+                      size="sm"
                     onClick={toggleSidebar}
                     className="h-9 w-9 p-0 btn-ghost"
                 >
@@ -162,7 +169,7 @@ onSwitchToAdmin,switchDarkMode
             </div>
 
             {/* Sidebar Footer */}
-            <div className="flex flex-col gap-1 p-4 border-t border-sidebar-border">
+            <div className="flex flex-col gap-1 p-4 sidebar-footer-border ">
               {/* Admin Access Button */}
               {isAdmin && onSwitchToAdmin && (
                   <div className={"flex items-center gap-1"}>
@@ -255,17 +262,17 @@ onSwitchToAdmin,switchDarkMode
                             />
                       </div>
 
-                {isAdmin && onSwitchToAdmin && (
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={onSwitchToAdmin}
-                        className="h-9 w-9 p-0 btn-ghost text-bcg-orange hover:text-bcg-orange"
-                        title="Admin Dashboard"
-                    >
-                      <Crown className="h-4 w-4" />
-                    </Button>
-                )}
+                {/*{isAdmin && onSwitchToAdmin && (*/}
+                {/*    <Button*/}
+                {/*        variant="ghost"*/}
+                {/*        size="sm"*/}
+                {/*        onClick={onSwitchToAdmin}*/}
+                {/*        className="h-9 w-9 p-0 btn-ghost text-bcg-orange hover:text-bcg-orange"*/}
+                {/*        title="Admin Dashboard"*/}
+                {/*    >*/}
+                {/*      <Crown className="h-4 w-4" />*/}
+                {/*    </Button>*/}
+                {/*)}*/}
 
                 <Button
                     variant="ghost"

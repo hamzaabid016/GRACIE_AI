@@ -3138,6 +3138,16 @@ html {
     color: var(--foreground) !important;
   }
 
+  .sidebar-gracie-name {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 700;
+    background: linear-gradient(87deg, #FFB69D 23.99%, #FFCBCC 35.59%, #D3C1FF 49.07%, #EAF5FF 94.03%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
   .auth-gracie-gradient-text {
     font-size: 48px;
     font-weight: 700;
@@ -3162,11 +3172,15 @@ html {
   }
 
   .sidebar-border {
-    border-right: var(--header-border) !important;
+    border-right: 1px solid var(--header-border) !important;
+  }
+
+  .sidebar-footer-border {
+    border-top: 1px solid var(--header-border) !important;
   }
 
   .sidebar-background {
-  background: hsl(var(--header-background)) !important;
+    background: hsl(var(--header-background)) !important;
   }
 
   .text-adaptive-muted {

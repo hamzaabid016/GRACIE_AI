@@ -435,28 +435,29 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
       {/* Enhanced Input Area - always at the bottom */}
       <div className=" input-area-enhanced">
         <div className="max-w-4xl mx-auto">
-          <div className="flex space-x-4 items-end input-container-enhanced">
-            <div className="flex-1">
+          <div className="flex space-x-4 items-end input-container-enhanced relative">
+            <div className="flex-1 relative">
               <Textarea
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Ask about policies, request access, find contacts, or get help with processes..."
-                  className="textarea-enhanced"
+                  className="textarea-enhanced pr-10" // Add padding for button
                   disabled={isTyping || isSubmitting}
                   rows={3}
               />
+              <button
+                  onClick={handleSendMessage}
+                  disabled={!inputValue.trim() || isTyping || isSubmitting}
+                  className="absolute right-2 bottom-2 h-8 w-8 bg-[#FA541C] hover:bg-[#fa5f30] text-white rounded-full flex items-center justify-center shadow-md"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
             </div>
-            <button
-                onClick={handleSendMessage}
-                disabled={!inputValue.trim() || isTyping || isSubmitting}
-                className="absolute right-[34px] bottom-[75px] h-8 w-8 bg-[#FA541C] hover:bg-[#fa5f30] text-white rounded-full flex items-center justify-center shadow-md"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
           </div>
+
           <div className="mt-4 text-sm text-adaptive-muted help-text-enhanced">
             GRACIE helps with internal company resources and processes. Press Enter to send, Shift+Enter for new line.
             <span className="ml-2 ">• Can't find what you need? Use "Report issue" to get help.</span>

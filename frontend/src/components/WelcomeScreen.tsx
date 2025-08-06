@@ -40,7 +40,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
   return (
     <div className="flex flex-col h-full  items-center p-8 chat-layout-window">
 
-      <div className={"w-full h-[133px] "}>
+      <div className={"w-full h-[133px] flex justify-center"}>
         {/*<h1 className={"welcome-banner-title"}>Welcome to Gracie</h1>*/}
         {/*<p className={"welcome-banner-text"}>Your Born Creators Group Assistant </p>*/}
         {/*<p className={"welcome-banner-text"}>GRACIE helps with internal company resources and processes.</p>*/}
