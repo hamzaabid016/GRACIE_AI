@@ -284,12 +284,12 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
             >
               <div className="flex space-x-4">
                 <div className="flex-shrink-0">
-                  <div className={`avatar-container ${
+                  <div className={`${
                     message.sender === 'assistant' 
-                      ? 'avatar-assistant' 
-                      : 'avatar-user'
+                      ? 'avatar-container avatar-assistant' 
+                      : ''
                   }`}>
-                    {message.sender === 'assistant' ? (
+                    {message.sender === 'assistant' && (
                       <div className="h-8 w-8 rounded-lg  flex items-center justify-center">
                         <ImageWithFallback
                           src={"/gracie-grad-logo.png"}
@@ -297,24 +297,28 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                           className="h-6 w-6 object-contain"
                         />
                       </div>
-                    ) : (
-                      <User className="h-5 w-5" />
-                    )}
+                    )
+                    }
                   </div>
                 </div>
                 <div className="flex-1 space-y-3 message-content-wrapper">
                   <div className="flex items-center space-x-3">
-                    <span className="font-medium text-base text-adaptive message-sender">
+                    <span className={`font-medium text-base text-adaptive message-sender ${
+                        message.sender === 'assistant'
+                            ? ''
+                            : 'user-message-init'
+                    }`}>
                       {message.sender === 'assistant' ? 'GRACIE AI' : 'You'}
                     </span>
-                    <span className="text-sm text-adaptive-muted message-timestamp">
-                      {message.timestamp}
-                    </span>
-                  </div>
-                  <div className={`message-bubble-enhanced ${
-                    message.sender === 'assistant' ? 'bubble-assistant' : 'bubble-user'
-                  }`}>
-                    {/* <p className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
+
+                    {/*  <span className="text-sm text-adaptive-muted message-timestamp">*/}
+                    {/*  {message.timestamp}*/}
+                    {/*</span>*/}
+                    </div>
+                    <div className={`message-bubble-enhanced ${
+                        message.sender === 'assistant' ? 'bubble-assistant' : 'bubble-user'
+                    }`}>
+                      {/* <p className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
                       {message.content}
                     </p> */}
                     <div className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
@@ -336,6 +340,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                     </ReactMarkdown>
                     </div>
                   </div>
+
 
                   {/* Enhanced Feedback buttons for assistant messages (skip the first welcome message) */}
                   {message.sender === 'assistant' && index > 0 && (
@@ -374,6 +379,18 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                     </div>
                   )}
                 </div>
+                {message.sender !== 'assistant' && (
+                    <div className={"avatar-assistant w-[40px] h-[40px] flex items-center justify-center rounded-[50%]"}>
+                    <div className="h-8 w-8 rounded-lg  flex items-center justify-center">
+                      <ImageWithFallback
+                          src={"/gracie-for-qs.png"}
+                          alt="Gracie AI"
+                          className="h-6 w-6 object-contain"
+                      />
+                    </div>
+                    </div>
+                )
+                }
               </div>
             </div>
           ))}
@@ -396,7 +413,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                 <div className="flex-1 space-y-3">
                   <div className="flex items-center space-x-3">
                     <span className="font-medium text-base text-adaptive">GRACIE AI</span>
-                    <span className="text-sm text-bcg-blue typing-status">typing...</span>
+                    <span className="text-sm text-bcg-orange typing-status">typing...</span>
                   </div>
                   <div className="typing-dots-enhanced">
                     <div className="flex space-x-1">
@@ -421,22 +438,24 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
           <div className="flex space-x-4 items-end input-container-enhanced">
             <div className="flex-1">
               <Textarea
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={handleKeyPress}
-                placeholder="Ask about policies, request access, find contacts, or get help with processes..."
-                className="textarea-enhanced"
-                disabled={isTyping || isSubmitting}
-                rows={3}
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  placeholder="Ask about policies, request access, find contacts, or get help with processes..."
+                  className="textarea-enhanced"
+                  disabled={isTyping || isSubmitting}
+                  rows={3}
               />
             </div>
-            <Button
-              onClick={handleSendMessage}
-              disabled={!inputValue.trim() || isTyping || isSubmitting}
-              className="btn-send-enhanced"
+            <button
+                onClick={handleSendMessage}
+                disabled={!inputValue.trim() || isTyping || isSubmitting}
+                className="absolute right-[34px] bottom-[75px] h-8 w-8 bg-[#FA541C] hover:bg-[#fa5f30] text-white rounded-full flex items-center justify-center shadow-md"
             >
-              <Send className={`h-5 w-5 ${isSubmitting ? 'animate-pulse' : ''}`} />
-            </Button>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
           </div>
           <div className="mt-4 text-sm text-adaptive-muted help-text-enhanced">
             GRACIE helps with internal company resources and processes. Press Enter to send, Shift+Enter for new line.
@@ -447,10 +466,10 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
 
       {/* Feedback Dialog */}
       <FeedbackDialog
-        isOpen={feedbackDialogOpen}
-        onClose={() => setFeedbackDialogOpen(false)}
-        messageContent={selectedMessageContent}
-        userEmail={userEmail}
+          isOpen={feedbackDialogOpen}
+          onClose={() => setFeedbackDialogOpen(false)}
+          messageContent={selectedMessageContent}
+          userEmail={userEmail}
       />
     </div>
   );

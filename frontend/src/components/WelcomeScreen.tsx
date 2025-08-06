@@ -38,7 +38,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
   };
 
   return (
-    <div className="flex flex-col h-full  items-center p-8 welcome-container">
+    <div className="flex flex-col h-full  items-center p-8 chat-layout-window">
 
       <div className={"w-full h-[133px] "}>
         {/*<h1 className={"welcome-banner-title"}>Welcome to Gracie</h1>*/}
@@ -58,32 +58,34 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
         <div className="!w-full">
           <form onSubmit={handleSearch} className="relative">
             <div className="relative flex items-center shadow-strong rounded-[30px] overflow-hidden">
-              <div className="absolute left-8 flex items-center justify-center">
-                <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">
-                  <ImageWithFallback
-                    src={"/"}
-                    alt="Gracie AI"
-                    className="h-6 w-6 object-contain"
-                  />
-                </div>
-              </div>
+              {/*<div className="absolute left-8 flex items-center justify-center">*/}
+              {/*  <div className="h-8 w-8 rounded-lg bg-bcg-blue/10 flex items-center justify-center">*/}
+              {/*    <ImageWithFallback*/}
+              {/*      src={"/"}*/}
+              {/*      alt="Gracie AI"*/}
+              {/*      className="h-6 w-6 object-contain"*/}
+              {/*    />*/}
+              {/*  </div>*/}
+              {/*</div>*/}
               <div className={"w-full"}>
-              <Input
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyPress={handleKeyPress}
-                placeholder="Ask about policies, request access, find contacts, or get help with processes..."
-                className="pl-20 pr-32 h-24  input-search shadow-none input-text !text-chat-question  border-1"
-                style={{ borderRadius: '30px' }}
-              />
-              <Button
-                type="submit"
-                size="lg"
-                disabled={!searchQuery.trim()}
-                className="absolute right-4 h-20 px-8 btn-send text-lg"
-              >
-                <Sparkles className="h-6 w-6" />
-              </Button>
+                <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    placeholder="Ask about policies, request access, find contacts, or get help with processes..."
+                    className="pl-20 pr-32 h-24  input-search shadow-none input-text !text-chat-question  border-1"
+                    style={{borderRadius: '30px'}}
+                />
+                <button
+                    type="submit"
+                    disabled={!searchQuery.trim()}
+                    className="absolute right-4 bottom-3 h-8 w-8 bg-[#FA541C] hover:bg-[#fa5f30] text-white rounded-full flex items-center justify-center shadow-md"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </button>
+
               </div>
             </div>
           </form>
@@ -92,7 +94,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
         {/* Footer */}
         <div className="text-center space-y-4">
           <div className="flex items-center justify-center space-x-2 text-sm text-adaptive-muted">
-            <HelpCircle className="h-4 w-4" />
+            <HelpCircle className="h-4 w-4"/>
             <span>Can't find what you need? Use the "Need Help?" button to report issues or request assistance.</span>
           </div>
         </div>

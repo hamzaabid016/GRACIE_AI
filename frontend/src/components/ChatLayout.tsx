@@ -241,17 +241,19 @@ onSwitchToAdmin,switchDarkMode
 
                   <Separator orientation="vertical" className="h-6"/>
 
-                  <div className="flex items-center space-x-2">
-                      <ImageWithFallback
-                          src="/gracie-for-qs.png"
-                          alt="Profile"
-                    className="h-[38px] w-[38px] profile-image"
-                    fallback={
-                      <div className="h-12 w-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-soft">
-                        <span className="text-base font-medium">{getInitials(userEmail)}</span>
+                  <div className="flex items-center  space-x-2">
+                      <div className={"avatar-assistant rounded-[50%]"}>
+                          <ImageWithFallback
+                              src="/gracie-for-qs.png"
+                              alt="Profile"
+                            className="h-[38px] w-[38px] profile-image"
+                            fallback={
+                              <div className="h-12 w-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-soft">
+                                <span className="text-base font-medium">{getInitials(userEmail)}</span>
+                              </div>
+                            }
+                            />
                       </div>
-                    }
-                />
 
                 {isAdmin && onSwitchToAdmin && (
                     <Button

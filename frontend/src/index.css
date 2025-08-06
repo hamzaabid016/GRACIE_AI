@@ -102,7 +102,7 @@
   --bcg-orange: #FF4D24;
 
   --chat-window: linear-gradient(326deg, rgba(255, 182, 157, 0.20) 27.55%, rgba(211, 193, 255, 0.20) 50.76%, rgba(234, 245, 255, 0.20) 69.89%), #000;
-  --chat-question: #BDBDBD,
+  --chat-question: #BDBDBD;
 
   /* Chat Specific Colors (same in dark mode) */
   --chat-new-button: #F46C21;
@@ -964,7 +964,15 @@ html {
   }
 
   .message-user {
-    margin-left: 2rem;
+    /*margin-left: 2rem;*/
+    display: flex;
+    width: 100%;
+    justify-content: end;
+  }
+  .user-message-init {
+    display: flex;
+    width: 100%;
+    justify-content: end;
   }
 
   .message-assistant {
@@ -997,7 +1005,6 @@ html {
   }
 
   .avatar-container:hover {
-    transform: scale(1.05);
     box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
   }
 
@@ -1620,13 +1627,13 @@ html {
 
   .input-search:focus {
     border: 1.5px solid #FFB69D;
-    box-shadow: 0 0 0 3px rgba(255, 77, 36, 0.2);
+    box-shadow: 0 0 0 0px rgba(255, 77, 36, 0.2);
   }
 
   .input-search:hover {
     border: 1.5px solid #FFB69D;
     border-color: #FFB69D;
-    box-shadow: 0 2px 4px 0 rgba(255, 77, 36, 0.15);
+    box-shadow: 0 0px 0px 0 rgba(255, 77, 36, 0.15);
   }
 
   .input-text {
@@ -2282,6 +2289,12 @@ html {
     position: relative;
   }
 
+
+  .message-user,
+  .message-assistant {
+    /* remove any conflicting float styles */
+    float: none !important;
+  }
   .verification-progress::after {
     content: '';
     position: absolute;
