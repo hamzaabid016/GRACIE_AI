@@ -40,7 +40,7 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
           user_email:userEmail,
         }),
       });
-  
+
       if (!response.ok) {
         throw new Error('Submission failed');
       }
@@ -50,7 +50,7 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      
+
       // Reset form and close after showing success
       setTimeout(() => {
         setIsSubmitted(false);
@@ -96,14 +96,14 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
                     <p className="text-white/80 text-base mt-1">We're here to help improve your GRACIE experience</p>
                   </div>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={resetAndClose}
-                  className="h-8 w-8 p-0 text-white hover:bg-white/20"
-                >
-                  <X className="h-4 w-4" />
-                </Button>
+                {/*<Button*/}
+                {/*  variant="ghost"*/}
+                {/*  size="sm"*/}
+                {/*  onClick={resetAndClose}*/}
+                {/*  className="h-8 w-8 p-0 text-white hover:bg-white/20"*/}
+                {/*>*/}
+                {/*  <X className="h-4 w-4" />*/}
+                {/*</Button>*/}
               </div>
             </div>
 
@@ -119,8 +119,8 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
                 <div className="space-y-2">
                   <Label htmlFor="feedback-type" className="text-base font-medium text-adaptive">Issue Type *</Label>
                   <Select value={feedbackType} onValueChange={setFeedbackType} required>
-                    <SelectTrigger id="feedback-type" className="h-12 text-adaptive border-2 hover:border-bcg-orange/50 focus:border-bcg-orange">
-                      <SelectValue placeholder="Select issue type" />
+                    <SelectTrigger id="feedback-type" className="h-12 border-2 hover:border-bcg-orange/50 focus:border-bcg-orange">
+                      <SelectValue placeholder="Select issue type" className={"text-bcg-orange"}/>
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="incorrect-response">Incorrect or Unhelpful Response</SelectItem>
@@ -136,8 +136,8 @@ export function FeedbackDialog({ isOpen, onClose, messageContent, userEmail }: F
                 <div className="space-y-2">
                   <Label htmlFor="priority" className="text-base font-medium text-adaptive">Priority</Label>
                   <Select value={priority} onValueChange={setPriority}>
-                    <SelectTrigger id="priority" className="h-12 text-adaptive border-2 hover:border-bcg-orange/50 focus:border-bcg-orange">
-                      <SelectValue />
+                    <SelectTrigger id="priority" className="h-12  border-2 hover:border-bcg-orange/50 focus:border-bcg-orange">
+                      <SelectValue className={"text-bcg-orange"}/>
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="low">

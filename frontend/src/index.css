@@ -1105,7 +1105,6 @@ html {
     border: 1px solid currentColor;
     font-weight: var(--font-weight-medium);
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
   }
 
   .feedback-positive {
@@ -2323,7 +2322,7 @@ html {
   }
 
   .feedback-header {
-    background: linear-gradient(135deg, var(--bcg-orange) 0%, color-mix(in srgb, var(--bcg-orange) 80%, black) 100%);
+    background: #282828;
     color: #ffffff;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
@@ -3311,7 +3310,7 @@ html {
   input,
   textarea,
   select {
-    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-property: color, background-color, border-color, transform;
   }
 }
 
