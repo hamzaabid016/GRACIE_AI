@@ -478,6 +478,7 @@ const Index  = () => {
                     isAdmin={state.isAdmin}
                     onSwitchToAdmin={handleSwitchToAdmin}
                     switchDarkMode={(val)=> setIsDarkMode(val)}
+                    activeConversation={state.activeConversation}
                 >
                     {/* Enhanced Content Container with Smooth Transitions */}
                     <div className="h-full flex flex-col relative overflow-hidden chat-layout-window">

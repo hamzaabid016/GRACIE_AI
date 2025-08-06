@@ -17,7 +17,6 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
 
   // const isDarkMode = localStorage.getItem("toggleMode")
   const isActuallyDarkMode = document.documentElement.classList.contains('dark');
-  console.log("DarkMOdeStorage==>",isDarkMode, isActuallyDarkMode)
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

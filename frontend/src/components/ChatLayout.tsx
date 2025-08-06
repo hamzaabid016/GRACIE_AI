@@ -17,7 +17,7 @@ import {
   HelpCircle,
   Crown
 } from 'lucide-react';
-import {GridIcon} from "@/svgs";
+import {GridIcon, HelpCircleIcon, PinIcon, SidebarLock} from "@/svgs";
 import {cn} from "@/components/ui/utils.ts";
 
 export interface Chat {
@@ -39,6 +39,7 @@ interface ChatLayoutProps {
   isAdmin?: boolean;
   onSwitchToAdmin?: () => void;
   switchDarkMode?: (val:boolean) => void
+    activeConversation?: number | null
 }
 
 export function ChatLayout({
@@ -48,13 +49,17 @@ onSignOut,
 onNewChat,
 onSelectChat,
 isAdmin = false,
-onSwitchToAdmin,switchDarkMode
+onSwitchToAdmin,
+switchDarkMode,
+    activeConversation
+
 }: ChatLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
     const [isDarkMode, setIsDarkMode] = useState(() => {
         return localStorage.getItem("toggleMode") === "true";
     });
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
+  // const [selectedChat, setSelectedChat] = useState<string | null>(null)
 
   const [recentChats, setRecentChats] = useState<Chat[]>([])
 
@@ -113,7 +118,7 @@ onSwitchToAdmin,switchDarkMode
         <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 sidebar-border bg-sidebar overflow-hidden shadow-soft`}>
           <div className="flex flex-col h-full">
             {/* Sidebar Header */}
-            <div className="p-6 border-header-border">
+            <div className="p-4 border-header-border">
               <div className="flex items-center justify-between mb-6">
                   <div className={"flex gap-2 items-center justify-center"}>
                       <ImageWithFallback
@@ -125,11 +130,10 @@ onSwitchToAdmin,switchDarkMode
                   </div>
                   <Button
                       variant="ghost"
-                      size="sm"
-                    onClick={toggleSidebar}
-                    className="h-9 w-9 p-0 btn-ghost"
-                >
-                  <X className="h-5 w-5" />
+                      onClick={toggleSidebar}
+                      className="h-9 w-9 !p-0 btn-ghost"
+                    >
+                    <SidebarLock fill={isDarkMode ? "white" :"black"} />
                 </Button>
               </div>
               <Button
@@ -148,19 +152,23 @@ onSwitchToAdmin,switchDarkMode
 
             {/* Recent Chats List */}
             <div className="flex-1 overflow-y-auto custom-scrollbar">
-            <ScrollArea className="flex-1 p-3 custom-scrollbar">
+            <ScrollArea className="flex-1 pl-3 pt-3 pb-3  custom-scrollbar">
               <div className="space-y-0.5">
                 {recentChats.map((chat) => (
                     <div
                         key={chat.id}
-                        className="sidebar-item p-2 rounded-0 chat-history"
-                        onClick={() => onSelectChat(+chat.id)}
+                        className={`sidebar-item p-3 rounded-0 chat-history ${Number(chat.id) === activeConversation ? "active-chat":""}`}
+                        onClick={() => {
+                            onSelectChat(+chat.id)
+                            // setSelectedChat(chat.id)
+                        }}
                     >
                       <div className="flex items-center justify-between">
                         <h3 className="font-medium text-base truncate  flex-1 min-w-0 mr-2">{chat.title}</h3>
                         <span className="text-xs chat-timestamp whitespace-nowrap">
-                      {chat.timestamp}
-                    </span>
+
+                            <PinIcon fill={Number(chat.id) === activeConversation ? "#F34F1A": "#1A1A1A"}/>
+                        </span>
                       </div>
                     </div>
                 ))}
@@ -243,7 +251,7 @@ onSwitchToAdmin,switchDarkMode
                       onClick={() => setFeedbackDialogOpen(true)}
                       className="h-9 text-sm text-adaptive btn-ghost"
                   >
-                      <HelpCircle className="h-4 w-4"/>
+                      <HelpCircleIcon stroke={isDarkMode ? "#E0E0E0" :"#000"} />
                   </Button>
 
                   <Separator orientation="vertical" className="h-6"/>

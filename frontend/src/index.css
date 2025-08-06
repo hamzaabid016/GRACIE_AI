@@ -1584,12 +1584,12 @@ html {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     transition: all 0.2s ease;
   }
 
   .card-elevated:hover {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 0px 0px 0px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     transform: translateY(-1px);
   }
 
@@ -1598,13 +1598,13 @@ html {
     background: var(--input-background);
     border: 1px solid var(--border);
     border-radius: calc(var(--radius) - 2px);
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0x 0px 0 rgba(0, 0, 0, 0.05);
     transition: all 0.2s ease;
   }
 
   .input-styled:focus {
     border-color: var(--ring);
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.1);
   }
 
   .light-mode-sun {
@@ -1620,7 +1620,7 @@ html {
     background: var(--input-background);
     border: 1.5px solid #FFB69D;
     border-radius: 30px;
-    box-shadow: 0 1px 2px 0 rgba(255, 77, 36, 0.1);
+    box-shadow: 0 0.5px 0px 0 rgba(255, 77, 36, 0.1);
     transition: all 0.2s ease;
   }
 
@@ -1647,7 +1647,7 @@ html {
     background: var(--input-background);
     border: 2px solid var(--border);
     border-radius: calc(var(--radius) - 2px);
-    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0.05);
     transition: all 0.2s ease;
     height: 48px;
     font-size: 16px;
@@ -1655,12 +1655,12 @@ html {
 
   .input-auth:focus {
     border-color: var(--bcg-blue);
-    box-shadow: 0 0 0 3px rgba(0, 53, 162, 0.15);
+    box-shadow: 0 0 0 0px rgba(0, 53, 162, 0.15);
   }
 
   .input-auth:hover {
     border-color: color-mix(in srgb, var(--border) 70%, var(--bcg-blue));
-    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0.08);
   }
 
   /* Enhanced Authentication Input Styles */
@@ -1669,7 +1669,7 @@ html {
     background: var(--input-background);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0.05);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     height: 48px;
     font-size: 16px;
@@ -1678,13 +1678,13 @@ html {
 
   .input-auth-enhanced:focus {
     /*border-color: var(--bcg-blue);*/
-    box-shadow: 0 0 0 3px rgba(0, 53, 162, 0.15), 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 0px rgba(0, 53, 162, 0.15), 0 4px 12px 0 rgba(0, 0, 0, 0.1);
     transform: translateY(-1px);
   }
 
   .input-auth-enhanced:hover:not(:focus) {
     /*border-color: color-mix(in srgb, var(--border) 70%, var(--bcg-blue));*/
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0.08);
     transform: translateY(-1px);
   }
 
@@ -1700,7 +1700,7 @@ html {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1rem;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0.05);
   }
 
   .message-bubble.assistant {
@@ -1717,13 +1717,13 @@ html {
     background: var(--sidebar-accent);
     transform: translateX(2px);
     color: var(--bcg-orange) !important;
+    border-right: 3px solid var(--bcg-orange);
   }
 
   .active-chat {
     background: var(--sidebar-accent) !important;
     color: var(--bcg-orange) !important;
-
-    /*border-right: 2px solid var(--bcg-orange);*/
+    border-right: 3px solid var(--bcg-orange);
   }
   .active-chat:hover{
     /*border-right: 2px solid var(--bcg-orange);*/
@@ -1740,14 +1740,18 @@ html {
     font-size: 15px;
     font-weight: 400;
   }
-  .active-chat {
-    color: var(--bcg-orange) !important;
-    font-size: 15px;
-    font-weight: 400;
-  }
+
+  /*.active-chat {*/
+  /*  color: var(--bcg-orange) !important;*/
+  /*  font-size: 15px;*/
+  /*  font-weight: 400;*/
+  /*  box-shadow: 10.5px 12.75px 40px 3px rgba(243, 79, 26, 0.05) !important*/
+  /*}*/
+
   .chat-layout-window {
     background: var(--chat-window) !important;
   }
+
   .chat-history:hover {
     color: var(--bcg-orange) !important;
     font-size: 15px;
