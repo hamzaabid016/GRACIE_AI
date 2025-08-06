@@ -39,14 +39,14 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
   return (
     <div className="flex flex-col h-full  items-center p-8 chat-layout-window">
 
-      <div className={"w-full h-[133px] flex justify-center"}>
+      <div className={"w-full max-w-[996px] h-[175px] flex justify-center"}>
         {/*<h1 className={"welcome-banner-title"}>Welcome to Gracie</h1>*/}
         {/*<p className={"welcome-banner-text"}>Your Born Creators Group Assistant </p>*/}
         {/*<p className={"welcome-banner-text"}>GRACIE helps with internal company resources and processes.</p>*/}
         <ImageWithFallback
             src={`/${isActuallyDarkMode  ? "dark-chat-card.png" :"chat-card.png"}`}
             alt="Gracie AI"
-            className=" object-contain"
+            className=" object-cover"
         />
       </div>
       <div className="max-w-4xl !h-full flex flex-col w-full space-y-2 justify-center items-center animate-fade-in">
