@@ -2322,7 +2322,7 @@ html {
   }
 
   .feedback-header {
-    background: #282828;
+    background: linear-gradient(135deg, var(--bcg-orange) 0%, color-mix(in srgb, var(--bcg-orange) 80%, black) 100%);
     color: #ffffff;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
