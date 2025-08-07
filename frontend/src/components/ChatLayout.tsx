@@ -115,107 +115,115 @@ switchDarkMode,
   return (
       <div className={`flex h-screen bg-background sidebar-background`}>
         {/* Sidebar */}
-        <div className={`${sidebarOpen ? 'w-80' : 'w-0'} transition-all duration-300 sidebar-border bg-sidebar overflow-hidden shadow-soft`}>
-          <div className="flex flex-col h-full">
+        <div className={`${sidebarOpen ? 'w-80' : 'w-[70px]'} transition-all duration-300 sidebar-border bg-sidebar overflow-hidden shadow-soft`}>
+          <div className={`flex flex-col h-full ${sidebarOpen ? "": "justify-between"}`}>
             {/* Sidebar Header */}
-            <div className="p-4 border-header-border">
-              <div className="flex items-center justify-between mb-6">
-                  <div className={"flex gap-2 items-center justify-center"}>
-                      <ImageWithFallback
-                          src={"/gracie-logo.png"}
-                          alt="GRACIE AI"
-                          className="h-[48px] w-[48px] object-contain z-10"
-                      />
-                      <h2 className="sidebar-gracie-name">GRACIE AI</h2>
+              <div className={`p-4 border-header-border ${sidebarOpen ? "" : "mt-2"}`}>
+                  <div className="flex items-center justify-between mb-6">
+                      {sidebarOpen && (
+                          <div className="flex ml-4 mb-1 gap-2 items-center justify-center">
+                              <ImageWithFallback
+                                  src={"/gracie-logo.png"}
+                                  alt="GRACIE AI"
+                                  className="h-[48px] w-[48px] object-contain z-10"
+                              />
+                              <h2 className="sidebar-gracie-name">GRACIE AI</h2>
+                          </div>
+                      )}
+
+                      <Button
+                          variant="ghost"
+                          onClick={toggleSidebar}
+                          className="h-9 w-9 !p-0 btn-ghost"
+                      >
+                          <SidebarLock fill={isDarkMode ? "white" : "black"}/>
+                      </Button>
                   </div>
-                  <Button
-                      variant="ghost"
-                      onClick={toggleSidebar}
-                      className="h-9 w-9 !p-0 btn-ghost"
-                    >
-                    <SidebarLock fill={isDarkMode ? "white" :"black"} />
-                </Button>
+
+                  {sidebarOpen && (
+                      <Button
+                          className="w-full text-base h-11 shadow-soft btn-new-chat rounded-[8px]"
+                          onClick={() =>
+                              onNewChat({
+                                  setRecentChats,
+                                  userEmail: userEmail
+                              })
+                          }
+                      >
+                          <Plus className="h-5 w-5 mr-2" />
+                          New Chat
+                      </Button>
+                  )}
               </div>
-              <Button
-                  className="w-full text-base h-11 shadow-soft btn-new-chat rounded-[8px]"
-                  onClick={() =>
-                      onNewChat({
-                        setRecentChats,
-                        userEmail: userEmail
-                      })
-                  }
-              >
-                <Plus className="h-5 w-5 mr-2" />
-                New Chat
-              </Button>
-            </div>
 
             {/* Recent Chats List */}
-            <div className="flex-1 overflow-y-auto custom-scrollbar">
-            <ScrollArea className="flex-1 pl-3 pt-3 pb-3  custom-scrollbar">
-              <div className="space-y-0.5">
-                {recentChats.map((chat) => (
-                    <div
-                        key={chat.id}
-                        className={`sidebar-item p-3 rounded-0 chat-history ${Number(chat.id) === activeConversation ? "active-chat":""}`}
-                        onClick={() => {
-                            onSelectChat(+chat.id)
-                            // setSelectedChat(chat.id)
-                        }}
-                    >
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-medium text-base truncate  flex-1 min-w-0 mr-2">{chat.title}</h3>
-                        <span className="text-xs chat-timestamp whitespace-nowrap">
-
-                            <PinIcon fill={Number(chat.id) === activeConversation ? "#F34F1A": "#1A1A1A"}/>
-                        </span>
-                      </div>
-                    </div>
-                ))}
-              </div>
-            </ScrollArea>
-            </div>
-
-            {/* Sidebar Footer */}
-            <div className="flex flex-col gap-1 p-4 sidebar-footer-border ">
-              {/* Admin Access Button */}
-              {isAdmin && onSwitchToAdmin && (
-                  <div className={"flex items-center gap-1"}>
-                    {isDarkMode ? <GridIcon /> : <GridIcon fill={"black"}/>}
-                    <h1 className={"cursor-pointer text-adaptive !text-[15px] font-normal hover:text-bcg-orange"}  onClick={onSwitchToAdmin}>
-                      Admin Dashboard
-                    </h1>
+              {sidebarOpen && (
+                  <div className="flex-1 overflow-y-auto custom-scrollbar">
+                      <ScrollArea className="flex-1 pl-3 pt-3 pb-3  custom-scrollbar">
+                          <div className="space-y-0.5">
+                              {recentChats.map((chat) => (
+                                  <div
+                                      key={chat.id}
+                                      className={`sidebar-item p-3 rounded-0 chat-history ${Number(chat.id) === activeConversation ? "active-chat":""}`}
+                                      onClick={() => {
+                                          onSelectChat(+chat.id)
+                                      }}
+                                  >
+                                      <div className="flex items-center justify-between">
+                                          <h3 className="font-medium text-base truncate flex-1 min-w-0 mr-2">{chat.title}</h3>
+                                          <span className="text-xs chat-timestamp whitespace-nowrap">
+                                            <PinIcon fill={Number(chat.id) === activeConversation ? "#F34F1A": "#1A1A1A"} />
+                                          </span>
+                                      </div>
+                                  </div>
+                              ))}
+                          </div>
+                      </ScrollArea>
                   </div>
               )}
-              <div
-                  onClick={() => setFeedbackDialogOpen(true)}
-                  className="cursor-pointer w-full flex gap-1 items-center !text-[15px] font-normal text-adaptive h-10 hover:text-bcg-orange "
-              >
-                <HelpCircle className="h-[23px] w-[23px] mr-2" />
-                Need Help or Report Issue
+
+            {/* Sidebar Footer */}
+            <div className="flex flex-col gap-1 p-4 sidebar-footer-border">
+                  {isAdmin && onSwitchToAdmin && (
+                      <div className="flex items-center gap-2 cursor-pointer" onClick={onSwitchToAdmin}>
+                          <GridIcon fill={isDarkMode ? "white" : "black"}/>
+                          {sidebarOpen && (
+                              <h1 className="text-adaptive !text-[15px] font-normal hover:text-bcg-orange">
+                                  Admin Dashboard
+                              </h1>
+                          )}
+                      </div>
+                  )}
+
+                  <div
+                      onClick={() => setFeedbackDialogOpen(true)}
+                      className="cursor-pointer w-full flex gap-2 items-center !text-[15px] font-normal text-adaptive h-10 hover:text-bcg-orange"
+                  >
+                      <HelpCircle className="h-[23px] w-[23px]"/>
+                      {sidebarOpen && <span>Need Help or Report Issue</span>}
+                  </div>
               </div>
-            </div>
           </div>
         </div>
 
-        {/* Main Content */}
-        <div className="flex-1 flex flex-col">
-          {/* Top Navigation */}
-          <div className="nav-bar h-18 px-8 py-5 flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              {!sidebarOpen && (
-                  <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={toggleSidebar}
-                      className="h-9 w-9 p-0 btn-ghost"
-                  >
-                    <Menu className="h-5 w-5" />
-                  </Button>
-              )}
-                <div className="flex items-center space-x-3">
-                    <Button
-                        onClick={() => setIsDarkMode(false)}
+          {/* Main Content */}
+          <div className="flex-1 flex flex-col">
+              {/* Top Navigation */}
+              <div className={`nav-bar h-18 px-8 py-5 flex items-center justify-between`}>
+                  <div className="flex items-center space-x-4">
+                      {/*{!sidebarOpen && (*/}
+                      {/*    <Button*/}
+                      {/*        variant="ghost"*/}
+                      {/*        size="sm"*/}
+                      {/*        onClick={toggleSidebar}*/}
+                      {/*        className="h-9 w-9 p-0 btn-ghost"*/}
+                      {/*    >*/}
+                      {/*        <Menu className="h-5 w-5"/>*/}
+                      {/*    </Button>*/}
+                      {/*)}*/}
+                      <div className="flex items-center space-x-3">
+                          <Button
+                              onClick={() => setIsDarkMode(false)}
                         size="sm"
                         className={cn(
                             "h-9 px-3 text-sm rounded-full transition-all",
