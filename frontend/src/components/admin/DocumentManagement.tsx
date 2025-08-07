@@ -13,7 +13,7 @@ import {
   Search,
   Edit3,
   Eye,
-  Plus
+  Plus, Users
 } from "lucide-react"
 import { toast } from "sonner"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs"
@@ -281,7 +281,7 @@ export function DocumentManagement() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className={"pt-1"}>
         <h2 className="text-2xl font-semibold mb-2">Document Management</h2>
         <p className="text-muted-foreground">
           Manage the knowledge base documents that power Gracie AI's responses.
@@ -300,65 +300,67 @@ export function DocumentManagement() {
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             <Card className="card-elevated">
               <CardContent className="p-4">
-                <div className="flex items-center space-x-3">
-                  <FileText className="h-5 w-5 text-bcg-blue" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">
-                      Total Documents
-                    </p>
-                    <p className="text-2xl font-bold">{stats.total}</p>
+                <div className="!flex flex-col gap-4">
+                  <div className={"flex justify-between items-center"}>
+                    <p className="text-sm text-muted-foreground"> Total Documents</p>
+                    <FileText className="h-5 w-5 text-bcg-orange"/>
                   </div>
+                  <p className="text-2xl font-bold">{stats.total}</p>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="card-elevated">
               <CardContent className="p-4">
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="h-5 w-5 text-green-600" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Active</p>
-                    <p className="text-2xl font-bold">{stats.active}</p>
+
+                <div className="!flex flex-col gap-4">
+                  <div className={"flex justify-between items-center"}>
+                    <p className="text-sm text-muted-foreground"> Active</p>
+                    <CheckCircle className="h-5 w-5 text-bcg-orange"/>
                   </div>
+                  <p className="text-2xl font-bold">{stats.active}</p>
+                </div>
+
+              </CardContent>
+            </Card>
+
+            <Card className="card-elevated">
+              <CardContent className="p-4">
+                <div className="!flex flex-col gap-4">
+                  <div className={"flex justify-between items-center"}>
+                    <p className="text-sm text-muted-foreground"> Processing</p>
+                    <Clock className="h-5 w-5 text-bcg-orange"/>
+                  </div>
+                  <p className="text-2xl font-bold">{stats.processing}</p>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="card-elevated">
               <CardContent className="p-4">
-                <div className="flex items-center space-x-3">
-                  <Clock className="h-5 w-5 text-yellow-600" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Processing</p>
-                    <p className="text-2xl font-bold">{stats.processing}</p>
+
+                <div className="!flex flex-col gap-4">
+                  <div className={"flex justify-between items-center"}>
+                    <p className="text-sm text-muted-foreground"> Total Words</p>
+                    <Database className="h-5 w-5 text-bcg-orange"/>
                   </div>
+                  <p className="text-2xl font-bold">{stats.totalWords.toLocaleString()}</p>
                 </div>
+
               </CardContent>
             </Card>
 
             <Card className="card-elevated">
               <CardContent className="p-4">
-                <div className="flex items-center space-x-3">
-                  <Database className="h-5 w-5 text-bcg-orange" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Words</p>
-                    <p className="text-2xl font-bold">
-                      {stats.totalWords.toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
 
-            <Card className="card-elevated">
-              <CardContent className="p-4">
-                <div className="flex items-center space-x-3">
-                  <Upload className="h-5 w-5 text-bcg-lime" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Size</p>
-                    <p className="text-2xl font-bold">{stats.totalSize} MB</p>
+                <div className="!flex flex-col gap-4">
+                  <div className={"flex justify-between items-center"}>
+                    <p className="text-sm text-muted-foreground"> Total Size</p>
+                    <Upload className="h-5 w-5 text-bcg-orange"/>
                   </div>
+                  <p className="text-2xl font-bold">{stats.totalSize} MB</p>
                 </div>
+
               </CardContent>
             </Card>
           </div>

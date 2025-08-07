@@ -302,7 +302,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className={"pt-1"}>
         <h2 className="text-2xl font-semibold mb-2">Team Management</h2>
         <p className="text-muted-foreground">
           Manage team member access, roles, and permissions for Gracie AI.
