@@ -376,7 +376,7 @@ export function DocumentManagement() {
                     onChange={(e) => {
                       setSearchTerm(e.target.value)
                     }}
-                    className="w-full sm:w-64"
+                    className="w-full sm:w-64  bg-[#ff4d240d] rounded-[10px] border border-transparent placeholder:!text-[#F34F1A]"
                   />
                   <Select value={filterType} onValueChange={setFilterType}>
                     <SelectTrigger className="w-full sm:w-36">
