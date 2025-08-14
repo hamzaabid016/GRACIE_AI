@@ -289,10 +289,79 @@ export function DocumentManagement() {
       </div>
 
       <Tabs defaultValue="documents" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="documents">Documents</TabsTrigger>
-          <TabsTrigger value="sync">Knowledge Base Sync</TabsTrigger>
-          <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsList
+            className="
+      w-full
+      bg-white/95
+      backdrop-blur
+      rounded-[20px]
+      p-2
+      h-[44px]
+      border border-black/5
+      shadow-[0_1px_0_0_rgba(0,0,0,0.06),0_8px_20px_-10px_rgba(0,0,0,0.15)]
+      flex items-center gap-2
+    "
+        >
+          <TabsTrigger
+              value="documents"
+              className="
+        flex-1
+        rounded-[12px]
+        px-5 py-2
+        h-[31px]
+        text-xs font-semibold tracking-wide
+        text-[#141414]
+        data-[state=active]:bg-black
+        data-[state=active]:text-white
+        data-[state=active]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)]
+        transition-all
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-black/20
+      "
+          >
+            Documents
+          </TabsTrigger>
+
+          <TabsTrigger
+              value="sync"
+              className="
+        flex-1
+        rounded-[12px]
+        px-5 py-2
+        text-[#141414]
+        data-[state=active]:bg-black
+        data-[state=active]:text-white
+        data-[state=active]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)]
+        transition-all
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-black/20
+      "
+          >
+            Knowledge Base Sync
+          </TabsTrigger>
+
+          <TabsTrigger
+              value="analytics"
+              className="
+        flex-1
+        rounded-[12px]
+        px-5 py-2
+        h-[31px]
+        text-xs font-semibold tracking-wide
+        text-[#141414]
+        data-[state=active]:bg-black
+        data-[state=active]:text-white
+        data-[state=active]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)]
+        transition-all
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-black/20
+      "
+          >
+            Analytics
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="documents" className="space-y-6">
@@ -504,7 +573,7 @@ export function DocumentManagement() {
                             onClick={() => {
                               setIsUploadDialogOpen(false)
                             }}
-                            className={"p-2 rounded-[10px]"}
+                            className={"p-2 rounded-[10px] w-[50%]"}
 
                           >
                             Cancel
@@ -512,7 +581,7 @@ export function DocumentManagement() {
                           <Button
                             onClick={handleUploadDocument}
                             disabled={isUploading}
-                            className={"p-2 bg-bcg-orange rounded-[10px] text-white"}
+                            className={"p-2 bg-bcg-orange rounded-[10px] text-white w-[50%]"}
                           >
                             {isUploading ? "Uploading..." : "Upload"}
                           </Button>
@@ -619,75 +688,82 @@ export function DocumentManagement() {
         </TabsContent>
 
         <TabsContent value="sync" className="space-y-6">
-          <Card className="card-elevated">
-            <CardHeader>
-              <CardTitle>Knowledge Base Synchronization</CardTitle>
-              <CardDescription>
-                Sync documents with the AI knowledge base to update Gracie's
-                responses.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {isSyncing && (
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span>Synchronizing knowledge base...</span>
-                    <span>{syncProgress}%</span>
+          <div>
+            <p className={"text-[#1A1A1A] text-[15px] font-bold"}> Knowledge Base Synchronization</p>
+            <p className={"!m-0 text-[14px] text-[#828282] font-normal"}> Sync documents with the AI knowledge base to update Gracie's
+              responses.
+            </p>
+          </div>
+          <div className={"flex gap-4 !w-full"}>
+            <Card className="card-elevated w-[50%]">
+              <CardContent className="space-y-6 p-4">
+                {isSyncing && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span>Synchronizing knowledge base...</span>
+                      <span>{syncProgress}%</span>
+                    </div>
+                    <Progress value={syncProgress} />
                   </div>
-                  <Progress value={syncProgress} />
-                </div>
-              )}
+                )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <h4 className="font-medium">Sync Status</h4>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span>Last Sync</span>
-                      <span className="text-sm text-muted-foreground">
-                        2 minutes ago
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Documents Processed</span>
-                      <span className="text-sm">
-                        {stats.active} / {stats.total}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Knowledge Base Version</span>
-                      <span className="text-sm">v2024.07.13</span>
+                <div className="grid grid-cols-1  gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-medium">Sync Status</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Last Sync</span>
+                        <span className="text-sm text-[#4F4F4F]">
+                          2 minutes ago
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Documents Processed</span>
+                        <span className="text-sm text-[#4F4F4F]">
+                          {stats.active} / {stats.total}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Knowledge Base Version</span>
+                        <span className="text-sm text-[#4F4F4F]">v2024.07.13</span>
+                      </div>
                     </div>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
 
-                <div className="space-y-4">
-                  <h4 className="font-medium">Pending Changes</h4>
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-2">
-                      <Badge className="bg-blue-100 text-blue-800">+1</Badge>
-                      <span className="text-sm">New documents to process</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Badge className="bg-orange-100 text-orange-800">2</Badge>
-                      <span className="text-sm">Updated documents</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Badge className="bg-red-100 text-red-800">0</Badge>
-                      <span className="text-sm">Deleted documents</span>
+            <Card className="card-elevated w-[50%]">
+              <CardContent className="space-y-6 p-4">
+                <div className="grid grid-cols-1  gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-medium">Pending Changes</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <Badge className="bg-blue-100 text-blue-800">+1</Badge>
+                        <span className="text-sm">New documents to process</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge className="bg-orange-100 text-orange-800">2</Badge>
+                        <span className="text-sm">Updated documents</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge className="bg-red-100 text-red-800">0</Badge>
+                        <span className="text-sm">Deleted documents</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
 
         <TabsContent value="analytics" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card className="card-elevated">
               <CardHeader>
-                <CardTitle>Document Categories</CardTitle>
+                <CardTitle className={" text-[15px] font-bold"}>Document Categories</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -698,14 +774,14 @@ export function DocumentManagement() {
                     "Customer Service"
                   ].map((category) => {
                     const count = documents.filter(
-                      (d) => d.category === category
+                        (d) => d.category === category
                     ).length
                     const percentage = (count / documents.length) * 100
                     return (
-                      <div key={category} className="space-y-1">
+                        <div key={category} className="space-y-1">
                         <div className="flex justify-between text-sm">
                           <span>{category}</span>
-                          <span>{count} docs</span>
+                          <span className={"text-[#4F4F4F]"}>{count} docs</span>
                         </div>
                         <Progress value={percentage} className="h-2" />
                       </div>
@@ -717,12 +793,12 @@ export function DocumentManagement() {
 
             <Card className="card-elevated">
               <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
+                <CardTitle className={"text-[15px] font-bold"}>Recent Activity</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
-                    <Upload className="h-4 w-4 text-blue-500" />
+                    <Upload className="h-4 w-4 text-orange-500" />
                     <div className="flex-1">
                       <p className="text-sm font-medium">Document uploaded</p>
                       <p className="text-xs text-muted-foreground">
@@ -731,7 +807,7 @@ export function DocumentManagement() {
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <RefreshCw className="h-4 w-4 text-green-500" />
+                    <RefreshCw className="h-4 w-4 text-orange-500" />
                     <div className="flex-1">
                       <p className="text-sm font-medium">
                         Knowledge base synced

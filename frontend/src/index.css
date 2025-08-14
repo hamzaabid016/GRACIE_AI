@@ -1581,9 +1581,10 @@ html {
   /* Enhanced Card Styles */
   .card-elevated {
     background: var(--card);
-    border: 1px solid var(--border);
+    /*border: 1px solid var(--border);*/
     border-radius: var(--radius);
     transition: all 0.2s ease;
+    box-shadow: 5px 5px 40px 0 rgba(0, 0, 0, 0.05)
   }
 
   .card-elevated:hover {
