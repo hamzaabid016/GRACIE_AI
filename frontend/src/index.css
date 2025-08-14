@@ -3367,3 +3367,11 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+.placeholder-top::placeholder {
+  position: absolute;
+  top: 12px;
+  transform: none;
+  line-height: 1.4;
+}
+

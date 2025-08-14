@@ -72,7 +72,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyPress={handleKeyPress}
                     placeholder="Ask about policies, request access, find contacts, or get help with processes..."
-                    className="pl-20 pr-32 h-24  input-search shadow-none input-text !text-chat-question  border-1"
+                    className="p-4 h-[106px] input-search shadow-none input-text !text-chat-question placeholder-top border-1"
                     style={{borderRadius: '30px'}}
                 />
                 <button

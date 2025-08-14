@@ -304,7 +304,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
     <div className="space-y-6">
       <div className={"pt-1"}>
         <h2 className="text-2xl font-semibold mb-2">Team Management</h2>
-        <p className="text-muted-foreground">
+        <p className="text-[#828282] text-[14px]">
           Manage team member access, roles, and permissions for Gracie AI.
         </p>
       </div>
@@ -373,10 +373,10 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                 onChange={(e) => {
                   setSearchTerm(e.target.value)
                 }}
-                className="w-full sm:w-64 bg-[#ff4d240d] rounded-[10px] border border-transparent placeholder:!text-[#F34F1A]"
+                className="w-full sm:w-64 bg-[#ff4d240d] h-[31px] rounded-[10px] border border-transparent placeholder:!text-[#F34F1A]"
               />
               <Select value={filterRole} onValueChange={setFilterRole}>
-                <SelectTrigger className="w-full sm:w-32">
+                <SelectTrigger className="w-full sm:w-32 !h-[31px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -387,7 +387,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                 </SelectContent>
               </Select>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
-               <SelectTrigger className="w-full sm:w-32">
+               <SelectTrigger className="w-full sm:w-32 !h-[31px]">
                  <SelectValue />
                </SelectTrigger>
                <SelectContent>
@@ -404,7 +404,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
               onOpenChange={setIsInviteDialogOpen}
             >
               <DialogTrigger asChild>
-                <Button className="btn-invite ">
+                <Button className="btn-invite h-[31px]">
                   <UserPlus className="h-4 w-4 mr-2" />
                   Invite Member
                 </Button>

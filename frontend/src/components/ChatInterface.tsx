@@ -286,7 +286,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                 <div className="flex-shrink-0">
                   <div className={`${
                     message.sender === 'assistant' 
-                      ? 'avatar-container avatar-assistant' 
+                      ? '' 
                       : ''
                   }`}>
                     {message.sender === 'assistant' && (
@@ -294,7 +294,7 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                         <ImageWithFallback
                           src={"/gracie-grad-logo.png"}
                           alt="Gracie AI"
-                          className="h-6 w-6 object-contain"
+                          className="h-12 w-12 object-contain"
                         />
                       </div>
                     )
@@ -380,14 +380,12 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                   )}
                 </div>
                 {message.sender !== 'assistant' && (
-                    <div className={"avatar-assistant w-[40px] h-[40px] flex items-center justify-center rounded-[50%]"}>
-                    <div className="h-8 w-8 rounded-lg  flex items-center justify-center">
+                    <div className="h-8 w-8 rounded-[50%] avatar-assistant  flex items-center justify-center">
                       <ImageWithFallback
                           src={"/gracie-for-qs.png"}
                           alt="Gracie AI"
                           className="h-6 w-6 object-contain"
                       />
-                    </div>
                     </div>
                 )
                 }
@@ -458,9 +456,8 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
             </div>
           </div>
 
-          <div className="mt-4 text-sm text-adaptive-muted help-text-enhanced">
-            GRACIE helps with internal company resources and processes. Press Enter to send, Shift+Enter for new line.
-            <span className="ml-2 ">• Can't find what you need? Use "Report issue" to get help.</span>
+          <div className="mt-4 !text-[14px] text-center text-adaptive-muted help-text-enhanced">
+            Can’t find what you need? Use the “Need Help”? button to report issues or request assistance.
           </div>
         </div>
       </div>

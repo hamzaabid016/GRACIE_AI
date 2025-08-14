@@ -283,7 +283,7 @@ export function DocumentManagement() {
     <div className="space-y-6">
       <div className={"pt-1"}>
         <h2 className="text-2xl font-semibold mb-2">Document Management</h2>
-        <p className="text-muted-foreground">
+        <p className="text-[#828282] text-[14px]">
           Manage the knowledge base documents that power Gracie AI's responses.
         </p>
       </div>
@@ -376,10 +376,10 @@ export function DocumentManagement() {
                     onChange={(e) => {
                       setSearchTerm(e.target.value)
                     }}
-                    className="w-full sm:w-64  bg-[#ff4d240d] rounded-[10px] border border-transparent placeholder:!text-[#F34F1A]"
+                    className="w-full sm:w-64 h-[31px] bg-[#ff4d240d] rounded-[10px] border border-transparent placeholder:!text-[#F34F1A]"
                   />
                   <Select value={filterType} onValueChange={setFilterType}>
-                    <SelectTrigger className="w-full sm:w-36">
+                    <SelectTrigger className="w-full sm:w-36 !h-[31px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -394,7 +394,7 @@ export function DocumentManagement() {
                     </SelectContent>
                   </Select>
                   <Select value={filterStatus} onValueChange={setFilterStatus}>
-                    <SelectTrigger className="w-full sm:w-32">
+                    <SelectTrigger className="w-full sm:w-32 !h-[31px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -411,7 +411,7 @@ export function DocumentManagement() {
                   <Button
                     onClick={handleSyncKnowledgeBase}
                     disabled={isSyncing}
-                    className={"syncing-doc"}
+                    className={"syncing-doc  h-[31px]"}
                   >
                     {isSyncing ? (
                       <>
@@ -431,7 +431,7 @@ export function DocumentManagement() {
                     onOpenChange={setIsUploadDialogOpen}
                   >
                     <DialogTrigger asChild>
-                      <Button className="btn-invite">
+                      <Button className="btn-invite h-[31px]">
                         <Upload className="h-4 w-4 mr-2" />
                         Upload Document
                       </Button>
