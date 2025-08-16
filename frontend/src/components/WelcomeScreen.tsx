@@ -94,7 +94,7 @@ export function WelcomeScreen({ onPromptSelect, userEmail, isDarkMode }: Welcome
         <div className="text-center space-y-4">
           <div className="flex items-center justify-center space-x-2 text-sm text-adaptive-muted">
             <HelpCircle className="h-4 w-4"/>
-            <span>Can't find what you need? Use the <a href={"/"} className={"text-underline"}>"Need Help?"</a> button to report issues or request assistance.</span>
+            <span className={"cursor-pointer"}>Can't find what you need? Use the <a href={"/"} className={"text-underline"}>"Need Help?"</a> button to report issues or request assistance.</span>
           </div>
         </div>
       </div>
