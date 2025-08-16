@@ -409,14 +409,14 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                   Invite Member
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                  <DialogTitle>Invite Team Member</DialogTitle>
-                  <DialogDescription>
+              <DialogContent className="sm:max-w-lg !p-0">
+                <DialogHeader className={"p-6 bg-[#282828] rounded-tl-[10px] rounded-tr-[10px]"}>
+                  <DialogTitle className={"text-[22px] font-bold !text-white"}>Invite Team Member</DialogTitle>
+                  <DialogDescription className={"text-[14px] font-normal !text-[#E0E0E0]"}>
                     Send an invitation to join the Gracie AI platform.
                   </DialogDescription>
                 </DialogHeader>
-                <div className="space-y-4">
+                <div className="space-y-4 p-6">
                   <div className="space-y-2">
                     <Label htmlFor="invite-email">Email Address *</Label>
                     <Input
@@ -427,6 +427,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                       onChange={(e) => {
                         setInviteEmail(e.target.value)
                       }}
+                      className={"!rounded-[10px]"}
                     />
                   </div>
 
@@ -439,35 +440,38 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                       onChange={(e) => {
                         setInviteName(e.target.value)
                       }}
+                      className={"!rounded-[10px]"}
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="invite-role">Role</Label>
-                    <Select
-                      value={inviteRole}
-                      onValueChange={(value: "admin" | "user" | "viewer") => {
-                        setInviteRole(value)
-                      }}
-                    >
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {/*<SelectItem value="viewer">*/}
-                        {/*  Viewer - Read-only access*/}
-                        {/*</SelectItem>*/}
-                        <SelectItem value="user">
-                          User - Full access to chat
-                        </SelectItem>
-                        <SelectItem value="admin">
-                          Admin - Full system access
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  <div className={"flex gap-2 w-full"}>
 
-                  <div className="space-y-2">
+                    <div className="space-y-2 w-[50%]">
+                      <Label htmlFor="invite-role">Role</Label>
+                      <Select
+                        value={inviteRole}
+                        onValueChange={(value: "admin" | "user" | "viewer") => {
+                          setInviteRole(value)
+                        }}
+                      >
+                        <SelectTrigger className={"bg-transparent text-black"}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {/*<SelectItem value="viewer">*/}
+                          {/*  Viewer - Read-only access*/}
+                          {/*</SelectItem>*/}
+                          <SelectItem value="user">
+                            User - Full access to chat
+                          </SelectItem>
+                          <SelectItem value="admin">
+                            Admin - Full system access
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2 w-[50%]">
                     <Label htmlFor="invite-department">Department</Label>
                     <Input
                       id="invite-department"
@@ -476,12 +480,14 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                       onChange={(e) => {
                         setInviteDepartment(e.target.value)
                       }}
+                      className={"!rounded-[10px]"}
                     />
+                  </div>
                   </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="invite-message">
-                      Personal Message (Optional)
+                      Personal Description (Optional)
                     </Label>
                     <Textarea
                       id="invite-message"
@@ -491,20 +497,20 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                         setInviteMessage(e.target.value)
                       }}
                       rows={3}
+                      className={"placeholder:!text-[#1A1A1A]"}
                     />
                   </div>
 
                   <div className="flex justify-end space-x-2 pt-4">
                     <Button
-                      variant="outline"
                       onClick={() => {
                         setIsInviteDialogOpen(false)
                       }}
-                      className={"p-2 rounded-[10px]"}
+                      className={"py-[9px] px-[16px] rounded-[10px] w-[50%]"}
                     >
                       Cancel
                     </Button>
-                    <Button className="p-2 bg-bcg-orange rounded-[10px] text-white" onClick={handleInviteMember}>
+                    <Button className="py-[9px] px-[16px] bg-bcg-orange rounded-[10px] text-white w-[50%]" onClick={handleInviteMember}>
                       Send Invitation
                     </Button>
                   </div>
