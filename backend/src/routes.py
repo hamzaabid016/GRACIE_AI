@@ -52,6 +52,7 @@ async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONRespo
         rag_service = RAGService()
         graph = rag_service.build_graph()
         result = graph.invoke(state)
+        print(result)
         answer = result["answer"]
 
         assistant_msg = Message(

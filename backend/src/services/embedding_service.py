@@ -1,13 +1,11 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import UnstructuredPDFLoader
 from .base import BaseService
 
 class EmbeddingService(BaseService):
     async def create_embeddings(self, file_path):
-            loader = PyPDFLoader(file_path)
-            pages = []
-            async for page in loader.alazy_load():
-                pages.append(page)
+            loader = UnstructuredPDFLoader(file_path)
+            pages = loader.load() 
             text_splitter = RecursiveCharacterTextSplitter(
                             chunk_size=1500,
                             chunk_overlap=200,
