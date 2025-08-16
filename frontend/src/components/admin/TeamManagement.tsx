@@ -480,7 +480,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                       onChange={(e) => {
                         setInviteDepartment(e.target.value)
                       }}
-                      className={"!rounded-[10px]"}
+                      className={"!rounded-[10px] placeholder:!text-black"}
                     />
                   </div>
                   </div>
