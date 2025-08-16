@@ -505,32 +505,49 @@ export function DocumentManagement() {
                         Upload Document
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="sm:max-w-md">
-                      <DialogHeader>
-                        <DialogTitle>Upload Document</DialogTitle>
-                        <DialogDescription>
+                    <DialogContent className="sm:max-w-md !p-0">
+                      <DialogHeader className={"p-6 bg-[#282828] rounded-tl-[10px] rounded-tr-[10px]"}>
+                        <DialogTitle className={"text-[22px] font-bold !text-white"}>Upload Document</DialogTitle>
+                        <DialogDescription className={"text-[14px] font-normal !text-[#E0E0E0]"}>
                           Upload a new document to the knowledge base.
                         </DialogDescription>
                       </DialogHeader>
-                      <div className="space-y-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="document-file">Document File</Label>
-                          <Input
-                            id="document-file"
-                            type="file"
-                            accept=".pdf,.doc,.docx,.txt"
-                            onChange={(e) => {
-                              const file = e.target.files?.[0]
-                              if (file) setSelectedFile(file)
-                            }}
+                      <div className="space-y-4 p-6">
+                        <div className="flex items-center justify-between w-full border border-[#E0E0E0] rounded-[10px] p-1.5 overflow-hidden">
+                          {/* File input (hidden) */}
+                          <input
+                              id="document-file"
+                              type="file"
+                              accept=".pdf,.doc,.docx,.txt"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0]
+                                if (file) setSelectedFile(file)
+                              }}
+                              className="hidden h-[55px]"
                           />
+
+                          {/* Label to display selected file name */}
+                          <label
+                              htmlFor="document-file"
+                              className="flex-1 px-3 py-2 text-gray-500 truncate cursor-pointer"
+                          >
+                            {selectedFile ? selectedFile.name : "No file selected"}
+                          </label>
+
+                          {/* Custom Browse button on right */}
+                          <label
+                              htmlFor="document-file"
+                              className="flex justify-center h-[47px] items-center px-[34px] pt-[14px] pb-[17px] bg-[#1A1A1A] text-white rounded-[10px] cursor-pointer"
+                          >
+                            Browse
+                          </label>
                         </div>
 
                         <div className="space-y-2">
                           <Label htmlFor="document-type">Document Type</Label>
-                          <Select  onValueChange={(value) => setUploadFileType(value as Document["type"])}>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select type" />
+                          <Select onValueChange={(value) => setUploadFileType(value as Document["type"])}>
+                            <SelectTrigger className={"!bg-transparent !border-[#E0E0E0] text-black"}>
+                              <SelectValue placeholder="Select type"/>
                             </SelectTrigger>
                             <SelectContent>
                               <SelectItem value="policy">Policy</SelectItem>
@@ -551,37 +568,37 @@ export function DocumentManagement() {
                             Description
                           </Label>
                           <Textarea
-                            id="document-description"
-                            placeholder="Brief description of the document content..."
-                            rows={3}
+                              id="document-description"
+                              placeholder="Brief description of the document content..."
+                              rows={3}
+                              className={"border-![#E0E0E0]"}
                           />
                         </div>
 
                         {isUploading && (
-                          <div className="space-y-2">
-                            <Label>Upload Progress</Label>
-                            <Progress value={uploadProgress} />
-                            <p className="text-sm text-muted-foreground">
-                              {uploadProgress}% completed
-                            </p>
-                          </div>
+                            <div className="space-y-2">
+                              <Label>Upload Progress</Label>
+                              <Progress value={uploadProgress}/>
+                              <p className="text-sm text-muted-foreground">
+                                {uploadProgress}% completed
+                              </p>
+                            </div>
                         )}
 
                         <div className="flex justify-end space-x-2 pt-4">
                           <Button
-                            variant="outline"
-                            onClick={() => {
-                              setIsUploadDialogOpen(false)
-                            }}
-                            className={"p-2 rounded-[10px] w-[50%]"}
+                              onClick={() => {
+                                setIsUploadDialogOpen(false)
+                              }}
+                              className={"py-[9px] px-[16px] rounded-[10px] w-[50%]"}
 
                           >
                             Cancel
                           </Button>
                           <Button
-                            onClick={handleUploadDocument}
-                            disabled={isUploading}
-                            className={"p-2 bg-bcg-orange rounded-[10px] text-white w-[50%]"}
+                              onClick={handleUploadDocument}
+                              disabled={isUploading}
+                              className={"py-[9px] px-[16px] bg-bcg-orange rounded-[10px] text-white w-[50%]"}
                           >
                             {isUploading ? "Uploading..." : "Upload"}
                           </Button>

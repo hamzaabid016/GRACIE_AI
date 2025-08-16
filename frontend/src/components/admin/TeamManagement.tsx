@@ -454,7 +454,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                           setInviteRole(value)
                         }}
                       >
-                        <SelectTrigger className={"bg-transparent text-black"}>
+                        <SelectTrigger className={"!bg-transparent !border-[#E0E0E0] text-black"}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -497,7 +497,7 @@ export function TeamManagement( {userEmail}: TeamManagementProps) {
                         setInviteMessage(e.target.value)
                       }}
                       rows={3}
-                      className={"placeholder:!text-[#1A1A1A]"}
+                      className={"placeholder:!text-[#1A1A1A] !border-[#E0E0E0]"}
                     />
                   </div>
 
