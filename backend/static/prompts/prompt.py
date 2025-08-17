@@ -30,7 +30,7 @@ Answer- Here are the color types and their colors, mentioned below:
      - Coral — C:0 M:90 Y:100 K:0 — #FF4D24
      - Blue — C:100 M:89 Y:0 K:0 — #0035A2
 Question 2: Tell me about Mark Stanton
-Answer:
+Answer: - Here is the information about Mark Stanton:
 - **Mark Stanton** — Group Chief Financial Officer (Part-Time)
 - **Email:** mark.stanton@borncreators.com.a
 
