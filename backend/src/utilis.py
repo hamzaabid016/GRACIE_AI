@@ -1,3 +1,5 @@
+import re
+
 import smtplib
 from email.message import EmailMessage
 import os
@@ -60,3 +62,8 @@ def send_invite_email(to_email: str, name: str, invited_by: str, role: str, depa
         smtp.starttls()
         smtp.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
         smtp.send_message(msg)
+
+def normalize_response(answer: str):
+    formatted_answer = re.sub(r'\n\s*\n', '\n', answer).strip()
+
+    return formatted_answer

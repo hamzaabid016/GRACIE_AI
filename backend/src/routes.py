@@ -11,7 +11,7 @@ from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
 from .models import FileModel, User, Conversation, Message
 from .database.db import get_db
-from .utilis import send_support_email, send_invite_email
+from .utilis import send_support_email, send_invite_email, normalize_response
 
 router = APIRouter()
 
@@ -55,7 +55,8 @@ async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONRespo
         graph = rag_service.build_graph()
         result = graph.invoke(state)
         print(result)
-        answer = result["answer"]
+
+        answer = normalize_response(result["answer"])
 
         assistant_msg = Message(
             conversation_id=conversation_id,
@@ -116,7 +117,7 @@ async def embeddings(
             db.add(new_file)
             db.commit()
             db.refresh(new_file)
-            embedding_service = EmbeddingService()
+            
             result = await embedding_service.create_embeddings(file_path)
             return {
                 "result": result,
