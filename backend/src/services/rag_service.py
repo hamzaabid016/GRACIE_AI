@@ -12,27 +12,21 @@ from static.prompts.prompt import SYSTEM_PROMPT
 
 load_dotenv()
 
-GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 class RAGService(BaseService):
     def __init__(self):
-        self.api_key = os.getenv("GEMINI_API_KEY")
         self.vector_store = self._get_vector_store()
-        self.llm = self._get_gemini_llm()
-
-    def _get_gemini_llm(self):
-        return init_chat_model(
-            "gemini-2.0-flash",
-            model_provider="google_genai",
-        )
+        self.llm = self._get_openai_llm()
 
     def _get_openai_llm(self):
-        return init_chat_model(
-            model = init_chat_model("gpt-4o-mini", model_provider="openai")
-        )
+        return init_chat_model("gpt-4o-mini", model_provider="openai")
+
     def retrieve(self, state: State):
         retrieved_docs = self.vector_store.similarity_search(state["question"], k=4)
-        return {"context": retrieved_docs}
+        if not retrieved_docs:
+            return {"context": [], "file_path": None}
+        file_path = retrieved_docs[0].metadata.get("file_path")
+        return {"context": retrieved_docs, "file_path": file_path}
 
     def _get_prompt(self, question, context, history: List[dict]):
         template = ChatPromptTemplate.from_template(SYSTEM_PROMPT)

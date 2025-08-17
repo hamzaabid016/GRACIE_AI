@@ -13,7 +13,7 @@ class State(TypedDict):
     context: List[Document]
     history: List[dict]
     answer: str
-
+    file_path: str
 
 class UserCreate(BaseModel):
     name: str

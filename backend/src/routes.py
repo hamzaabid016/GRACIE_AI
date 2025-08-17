@@ -11,10 +11,12 @@ from .services.rag_service import  RAGService
 from .services.embedding_service import EmbeddingService
 from .models import FileModel, User, Conversation, Message
 from .database.db import get_db
-from .utilis import send_support_email, send_invite_email
+from .utilis import send_support_email, send_invite_email, normalize_response
 
 router = APIRouter()
 
+embedding_service = EmbeddingService()
+rag_service = RAGService()
 
 @router.post("/ask")
 async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONResponse:
@@ -49,10 +51,12 @@ async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONRespo
             "question": query,
             "history": history,
         }
-        rag_service = RAGService()
+        
         graph = rag_service.build_graph()
         result = graph.invoke(state)
-        answer = result["answer"]
+        print(result)
+
+        answer = normalize_response(result["answer"])
 
         assistant_msg = Message(
             conversation_id=conversation_id,
@@ -113,7 +117,7 @@ async def embeddings(
             db.add(new_file)
             db.commit()
             db.refresh(new_file)
-            embedding_service = EmbeddingService()
+            
             result = await embedding_service.create_embeddings(file_path)
             return {
                 "result": result,
@@ -139,7 +143,6 @@ async def delete_embeddings(file_id: int, db: Session = Depends(get_db)):
 
         file_path = file_record.filepath
 
-        embedding_service = EmbeddingService()
         deletion_result = await embedding_service.delete_embeddings(file_path)
         if deletion_result.get("status") != "success":
             raise HTTPException(status_code=500, detail=f"Embedding deletion failed: {deletion_result.get('message')}")
@@ -164,7 +167,6 @@ async def create_embeddings_batch():
         if not os.path.exists(docs_folder):
             raise HTTPException(status_code=404, detail="Docs folder not found.")
 
-        embedding_service = EmbeddingService()
         results = []
         for filename in os.listdir(docs_folder):
             file_path = os.path.join(docs_folder, filename)
