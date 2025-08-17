@@ -11,6 +11,6 @@ python-multipart
 psycopg2-binary
 langchain-openai
 pydantic[email]
-unstructured[local-inference]
+unstructured
 python-magic
 rank-bm25
