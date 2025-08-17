@@ -15,6 +15,8 @@ from .utilis import send_support_email, send_invite_email
 
 router = APIRouter()
 
+embedding_service = EmbeddingService()
+rag_service = RAGService()
 
 @router.post("/ask")
 async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONResponse:
@@ -49,7 +51,7 @@ async def ask(request: QueryRequest, db: Session = Depends(get_db)) -> JSONRespo
             "question": query,
             "history": history,
         }
-        rag_service = RAGService()
+        
         graph = rag_service.build_graph()
         result = graph.invoke(state)
         print(result)
@@ -140,7 +142,6 @@ async def delete_embeddings(file_id: int, db: Session = Depends(get_db)):
 
         file_path = file_record.filepath
 
-        embedding_service = EmbeddingService()
         deletion_result = await embedding_service.delete_embeddings(file_path)
         if deletion_result.get("status") != "success":
             raise HTTPException(status_code=500, detail=f"Embedding deletion failed: {deletion_result.get('message')}")
@@ -165,7 +166,6 @@ async def create_embeddings_batch():
         if not os.path.exists(docs_folder):
             raise HTTPException(status_code=404, detail="Docs folder not found.")
 
-        embedding_service = EmbeddingService()
         results = []
         for filename in os.listdir(docs_folder):
             file_path = os.path.join(docs_folder, filename)
