@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { ScrollArea } from './ui/scroll-area';
@@ -58,10 +58,56 @@ switchDarkMode,
     const [isDarkMode, setIsDarkMode] = useState(() => {
         return localStorage.getItem("toggleMode") === "true";
     });
-  const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
+    const [pinned, setPinned] = useState<Record<string, number>>({});
+
+    const PINS_KEY = `pinned:${userEmail}`;
+
+    useEffect(() => {
+        try {
+            const raw = localStorage.getItem(PINS_KEY);
+            if (raw) setPinned(JSON.parse(raw));
+        } catch {}
+    }, [userEmail]);
+
+
+    const savePins = (next: Record<string, number>) => {
+        setPinned(next);
+        try { localStorage.setItem(PINS_KEY, JSON.stringify(next)); } catch {}
+    }
+
+    const sortChats = (chats: Chat[], pinMap: Record<string, number>) => {
+        const indexMap = new Map(chats.map((c, i) => [c.id, i]));
+        return [...chats].sort((a, b) => {
+            const pa = pinMap[a.id] ?? 0;
+            const pb = pinMap[b.id] ?? 0;
+
+            if (pa && pb) return pb - pa;   // both pinned → most recently pinned first
+            if (pa) return -1;              // a pinned, b not → a first
+            if (pb) return 1;               // b pinned, a not → b first
+
+            // neither pinned → preserve original order
+            return (indexMap.get(a.id)! - indexMap.get(b.id)!);
+        });
+    };
+
+    const togglePin = (chatId: string) => {
+        setPinned(prev => {
+            const next = { ...prev };
+            if (next[chatId]) delete next[chatId];
+            else next[chatId] = Date.now();
+            try { localStorage.setItem(PINS_KEY, JSON.stringify(next)); } catch {}
+            return next; // ✅ no setRecentChats here
+        });
+    };
+
+    const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
   // const [selectedChat, setSelectedChat] = useState<string | null>(null)
 
   const [recentChats, setRecentChats] = useState<Chat[]>([])
+
+    useEffect(() => {
+        setRecentChats(curr => sortChats(curr, pinned));
+    }, [pinned]);
 
   useEffect(() => {
     const fetchConversations = async () => {
@@ -84,7 +130,7 @@ switchDarkMode,
           lastMessage: conv.lastMessage || "No messages yet",
           timestamp: formatDistanceToNowStrict(new Date(conv.created_at), { addSuffix: true }),
         }));
-        setRecentChats(chats)
+          setRecentChats(sortChats(chats, pinned))
       } catch (error) {
         console.error("Failed to load conversations", error)
       }
@@ -93,6 +139,11 @@ switchDarkMode,
     fetchConversations()
   }, [userEmail])
 
+
+    const sortedChats = useMemo(
+        () => sortChats(recentChats, pinned),
+        [recentChats, pinned]
+    )
 
     useEffect(() => {
         document.documentElement.classList.toggle("dark", isDarkMode);
@@ -161,22 +212,38 @@ switchDarkMode,
                   <div className="flex-1 overflow-y-auto custom-scrollbar">
                       <ScrollArea className="flex-1 pl-3 pt-3 pb-3  custom-scrollbar">
                           <div className="space-y-0.5">
-                              {recentChats.map((chat) => (
-                                  <div
-                                      key={chat.id}
-                                      className={`sidebar-item p-3 rounded-0 chat-history ${Number(chat.id) === activeConversation ? "active-chat":""}`}
-                                      onClick={() => {
-                                          onSelectChat(+chat.id)
-                                      }}
-                                  >
-                                      <div className="flex items-center justify-between">
-                                          <h3 className="font-medium text-base truncate flex-1 min-w-0 mr-2">{chat.title}</h3>
-                                          <span className="text-xs chat-timestamp whitespace-nowrap">
-                                            <PinIcon fill={Number(chat.id) === activeConversation ? "#F34F1A": "#1A1A1A"} />
-                                          </span>
+                              {sortedChats.map((chat) => {
+                                  const isActive = Number(chat.id) === activeConversation;
+                                  const isPinned = !!pinned[chat.id];
+
+                                  return (
+                                      <div
+                                          key={chat.id}
+                                          className={cn(
+                                              "sidebar-item p-3 rounded-0 chat-history",
+                                              isActive && "active-chat",
+                                              isPinned && "pinned-chat"
+                                          )}
+                                          onClick={() => { onSelectChat(+chat.id) }}
+                                      >
+                                          <div className="flex items-center justify-between">
+                                              <h3 className="font-medium text-base truncate flex-1 min-w-0 mr-2">{chat.title}</h3>
+
+                                              <button
+                                                  onClick={(e) => {
+                                                      e.stopPropagation();
+                                                      togglePin(chat.id);
+                                                  }}
+                                                  className="ml-2 inline-flex items-center justify-center h-6 w-6 rounded hover:opacity-80"
+                                                  title={isPinned ? "Unpin chat" : "Pin chat"}
+                                              >
+                                                  <PinIcon fill={isPinned ? "#F34F1A" : "#1A1A1A"} />
+                                              </button>
+                                          </div>
                                       </div>
-                                  </div>
-                              ))}
+                                  );
+                              })}
+
                           </div>
                       </ScrollArea>
                   </div>

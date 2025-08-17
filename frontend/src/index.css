@@ -1721,6 +1721,12 @@ html {
   .active-chat {
     background: var(--sidebar-accent) !important;
     color: var(--bcg-orange) !important;
+    /*border-right: 3px solid var(--bcg-orange);*/
+  }
+
+  .pinned-chat {
+    background: var(--sidebar-accent) !important;
+    color: var(--bcg-orange) !important;
     border-right: 3px solid var(--bcg-orange);
   }
   .active-chat:hover{

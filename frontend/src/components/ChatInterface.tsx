@@ -315,56 +315,73 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
                     {/*  {message.timestamp}*/}
                     {/*</span>*/}
                     </div>
-                    <div className={`message-bubble-enhanced ${
-                        message.sender === 'assistant' ? 'bubble-assistant' : 'bubble-user'
-                    }`}>
-                      {/* <p className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
+                  <div className={`message-bubble-enhanced ${
+                      message.sender === 'assistant' ? 'bubble-assistant' : 'bubble-user'
+                  }`}>
+                    {/* <p className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
                       {message.content}
                     </p> */}
-                    <div className="whitespace-pre-wrap text-adaptive leading-relaxed message-text">
-                    <ReactMarkdown
-                      components={{
-                        h1: ({node, ...props}) => <h1 className="text-2xl font-bold mt-4 mb-2" {...props} />,
-                        h2: ({node, ...props}) => <h2 className="text-xl font-semibold mt-3 mb-2" {...props} />,
-                        h3: ({node, ...props}) => <h3 className="text-lg font-semibold mt-2 mb-1" {...props} />,
-                        li: ({node, ...props}) => <li className="ml-6 list-disc" {...props} />,
-                        ol: ({node, ...props}) => <ol className="ml-6 list-decimal">{props.children}</ol>,
-                        strong: ({node, ...props}) => <strong className="font-bold">{props.children}</strong>,
-                        em: ({node, ...props}) => <em className="italic">{props.children}</em>,
-                        code: ({node, ...props}) => <code className="bg-gray-100 px-1 rounded text-sm font-mono">{props.children}</code>,
-                        blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-bcg-blue pl-4 italic text-adaptive-muted my-2">{props.children}</blockquote>,
-                        a: ({node, ...props}) => <a className="text-bcg-blue underline" target="_blank" rel="noopener noreferrer" {...props} />,
-                      }}
+                    <div className="
+                                    message-text text-adaptive whitespace-normal leading-tight
+                                    [&_*]:leading-tight
+                                    [&_:is(p,ul,ol,li,h1,h2,h3,h4,h5,h6,blockquote,pre,table,hr)]:my-2
+                                    [&_h1]:my-2 [&_h2]:my-2
+                                    [&_ul]:pl-4 [&_ol]:pl-4
+                                    [&_li]:my-0.5 [&_li>p]:my-
+                                    [&_blockquote]:pl-3
+                                    [&_>:first-child]:mt-0 [&_>:last-child]:mb-0
+                                  "
                     >
-                      {message.content}
-                    </ReactMarkdown>
+                      <ReactMarkdown
+                          components={{
+                            p: ({node, ...props}) => <p {...props} />, // margins handled by wrapper
+                            h1: (p) => <h1 className="text-2xl font-bold" {...p} />,
+                            h2: (p) => <h2 className="text-xl font-semibold" {...p} />,
+                            h3: (p) => <h3 className="text-lg font-semibold" {...p} />,
+                            ul: (p) => <ul className="list-disc" {...p} />,
+                            ol: (p) => <ol className="list-decimal" {...p} />,
+                            li: (p) => <li {...p} />,
+                            strong: (p) => <strong className="font-bold" {...p} />,
+                            em: (p) => <em className="italic" {...p} />,
+                            code: (p) => <code
+                                className="bg-gray-100 px-1 rounded text-sm font-mono align-baseline" {...p} />,
+                            blockquote: (p) => <blockquote
+                                className="border-l-4 border-bcg-blue italic text-adaptive-muted" {...p} />,
+                            a: (p) => <a className="text-bcg-blue underline" target="_blank"
+                                         rel="noopener noreferrer" {...p} />,
+                          }}
+                      >
+                        {message.content}
+                      </ReactMarkdown>
                     </div>
+
+
                   </div>
 
 
                   {/* Enhanced Feedback buttons for assistant messages (skip the first welcome message) */}
                   {message.sender === 'assistant' && index > 0 && (
-                    <div className="flex items-center space-x-2 mt-4 feedback-buttons-container">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleThumbsUp(message.id)}
-                        className={`h-8 px-3 text-xs btn-feedback-enhanced ${
-                          messageFeedback[message.id]?.thumbsUp ? 'feedback-active feedback-positive' : 'feedback-inactive'
-                        }`}
-                      >
-                        <ThumbsUp className="h-3 w-3 mr-1" />
-                        This helped
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleThumbsDown(message.id)}
-                        className={`h-8 px-3 text-xs btn-feedback-enhanced ${
-                          messageFeedback[message.id]?.thumbsDown ? 'feedback-active feedback-negative' : 'feedback-inactive'
-                        }`}
-                      >
-                        <ThumbsDown className="h-3 w-3 mr-1" />
+                      <div className="flex items-center space-x-2 mt-4 feedback-buttons-container">
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleThumbsUp(message.id)}
+                            className={`h-8 px-3 text-xs btn-feedback-enhanced ${
+                                messageFeedback[message.id]?.thumbsUp ? 'feedback-active feedback-positive' : 'feedback-inactive'
+                            }`}
+                        >
+                          <ThumbsUp className="h-3 w-3 mr-1"/>
+                          This helped
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleThumbsDown(message.id)}
+                            className={`h-8 px-3 text-xs btn-feedback-enhanced ${
+                                messageFeedback[message.id]?.thumbsDown ? 'feedback-active feedback-negative' : 'feedback-inactive'
+                            }`}
+                        >
+                          <ThumbsDown className="h-3 w-3 mr-1" />
                         This didn't help
                       </Button>
                       <Button
