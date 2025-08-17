@@ -457,7 +457,8 @@ export function ChatInterface({state, userEmail }: ChatInterfaceProps) {
           </div>
 
           <div className="mt-4 !text-[14px] text-center text-adaptive-muted help-text-enhanced">
-            Can’t find what you need? Use the “Need Help”? button to report issues or request assistance.
+            Can’t find what you need? Use the <a href={"/"} className={"!text-underline cursor-pointer"}>“Need Help”?</a> button to report
+            issues or request assistance.
           </div>
         </div>
       </div>

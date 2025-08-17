@@ -505,13 +505,14 @@ export function DocumentManagement() {
                         Upload Document
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="sm:max-w-md !p-0">
-                      <DialogHeader className={"p-6 bg-[#282828] rounded-tl-[10px] rounded-tr-[10px]"}>
-                        <DialogTitle className={"text-[22px] font-bold !text-white"}>Upload Document</DialogTitle>
-                        <DialogDescription className={"text-[14px] font-normal !text-[#E0E0E0]"}>
+                    <DialogContent className="sm:max-w-lg !p-0 max-h-[85vh] overflow-y-auto">
+                      <DialogHeader className="p-6 bg-[#282828] rounded-tl-[10px] rounded-tr-[10px]">
+                        <DialogTitle className="text-[22px] font-bold !text-white">Upload Document</DialogTitle>
+                        <DialogDescription className="text-[14px] font-normal !text-[#E0E0E0]">
                           Upload a new document to the knowledge base.
                         </DialogDescription>
                       </DialogHeader>
+
                       <div className="space-y-4 p-6">
                         <div className="flex items-center justify-between w-full border border-[#E0E0E0] rounded-[10px] p-1.5 overflow-hidden">
                           {/* File input (hidden) */}
@@ -526,18 +527,22 @@ export function DocumentManagement() {
                               className="hidden h-[55px]"
                           />
 
-                          {/* Label to display selected file name */}
+                          {/* Filename (allow shrinking + ellipsis) */}
                           <label
                               htmlFor="document-file"
-                              className="flex-1 px-3 py-2 text-gray-500 truncate cursor-pointer"
+                              className="flex-1 min-w-0 px-3 py-2 text-gray-500 truncate cursor-pointer"
                           >
-                            {selectedFile ? selectedFile.name : "No file selected"}
+                            {selectedFile
+                                ? selectedFile.name.length > 30
+                                    ? `${selectedFile.name.slice(0, 15)}...${selectedFile.name.slice(-10)}`
+                                    : selectedFile.name
+                                : "No file selected"}
                           </label>
 
-                          {/* Custom Browse button on right */}
+                          {/* Browse button (don’t let it shrink) */}
                           <label
                               htmlFor="document-file"
-                              className="flex justify-center h-[47px] items-center px-[34px] pt-[14px] pb-[17px] bg-[#1A1A1A] text-white rounded-[10px] cursor-pointer"
+                              className="shrink-0 flex justify-center h-[47px] items-center px-[34px] pt-[14px] pb-[17px] bg-[#1A1A1A] text-white rounded-[10px] cursor-pointer"
                           >
                             Browse
                           </label>
