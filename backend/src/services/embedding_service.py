@@ -44,7 +44,7 @@ class EmbeddingService(BaseService):
                 response = self.llm.invoke([HumanMessage(content=prompt)])
                 enriched_text = response.content.strip()
 
-                split.page_content = enriched_text
+                split.page_content = f"Context: {enriched_text}\n\nChunk: {chunk_text}"
                 split.metadata["file_path"] = file_path
                 enriched_splits.append(split)
 
