@@ -13,20 +13,39 @@ from static.prompts.prompt import SYSTEM_PROMPT
 load_dotenv()
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+openai.api_key = OPENAI_API_KEY
+
+
 class RAGService(BaseService):
     def __init__(self):
         self.vector_store = self._get_vector_store()
+        # self.keyword_retriever = self._get_keyword_retriever(self.docs)
         self.llm = self._get_openai_llm()
+        self._gemini_llm = self._get_gemini_llm()
+
+    def _get_gemini_llm(self):
+        return init_chat_model(
+            "gemini-2.0-flash",
+            model_provider="google_genai",
+        )
 
     def _get_openai_llm(self):
         return init_chat_model("gpt-4o-mini", model_provider="openai")
 
     def retrieve(self, state: State):
-        retrieved_docs = self.vector_store.similarity_search(state["question"], k=4)
-        if not retrieved_docs:
+        semantic_docs = self.vector_store.similarity_search(state["question"], k=4)
+        
+        # keyword_docs = self.keyword_retriever.get_relevant_documents(state["question"])
+        
+        # all_docs = {doc.page_content: doc for doc in (semantic_docs + keyword_docs)}
+        # merged_docs = list(all_docs.values())
+        
+        if not semantic_docs:
             return {"context": [], "file_path": None}
-        file_path = retrieved_docs[0].metadata.get("file_path")
-        return {"context": retrieved_docs, "file_path": file_path}
+        
+        file_path = semantic_docs[0].metadata.get("file_path")
+        return {"context": semantic_docs, "file_path": file_path}
 
     def _get_prompt(self, question, context, history: List[dict]):
         template = ChatPromptTemplate.from_template(SYSTEM_PROMPT)

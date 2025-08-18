@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import UnstructuredPDFLoader
+from langchain_community.document_loaders import PyPDFLoader # UnstructuredPDFLoader,
 from langchain.schema import Document, HumanMessage
 from langchain.chat_models import init_chat_model
 
@@ -18,8 +18,12 @@ class EmbeddingService(BaseService):
         self.llm = init_chat_model("gpt-4o-mini", model_provider="openai")  # fast + cheap
 
     async def create_embeddings(self, file_path):
-            loader = UnstructuredPDFLoader(file_path)
-            pages = loader.load() 
+            # loader = UnstructuredPDFLoader(file_path)
+            loader = PyPDFLoader(file_path)
+            pages = []
+            async for page in loader.alazy_load():
+                pages.append(page)
+            # pages = loader.load() 
             text_splitter = RecursiveCharacterTextSplitter(
                             chunk_size=1500,
                             chunk_overlap=200,
@@ -27,29 +31,29 @@ class EmbeddingService(BaseService):
                             )
             all_splits = text_splitter.split_documents(pages)
 
-            full_doc_text = " ".join([p.page_content for p in pages])
-            enriched_splits = []
+            # full_doc_text = " ".join([p.page_content for p in pages])
+            # enriched_splits = []
             
             for split in all_splits:
-                chunk_text = split.page_content
+                # chunk_text = split.page_content
 
                 # Enrich chunk with context using LLM
-                prompt = f"""
-                Please give a short succinct context to situate this chunk within the overall document
-                for the purpose of improving search retrieval of the chunk. Answer only within the 
-                succinct context and nothing else.
-                Overall Document: {full_doc_text}...
-                Chunk to contextualize: {chunk_text}
-                """
-                response = self.llm.invoke([HumanMessage(content=prompt)])
-                enriched_text = response.content.strip()
+                # prompt = f"""
+                # Please give a short succinct context to situate this chunk within the overall document
+                # for the purpose of improving search retrieval of the chunk. Answer only within the 
+                # succinct context and nothing else.
+                # Overall Document: {full_doc_text}...
+                # Chunk to contextualize: {chunk_text}
+                # """
+                # response = self.llm.invoke([HumanMessage(content=prompt)])
+                # enriched_text = response.content.strip()
 
-                split.page_content = f"Context: {enriched_text}\n\nChunk: {chunk_text}"
+                # split.page_content = f"Context: {enriched_text}\n\nChunk: {chunk_text}"
                 split.metadata["file_path"] = file_path
-                enriched_splits.append(split)
+                # enriched_splits.append(split)
 
-            _ = self.vector_store.add_documents(documents=enriched_splits)
-            return {"status": "success", "num_chunks": len(enriched_splits)}
+            _ = self.vector_store.add_documents(documents=all_splits)
+            return {"status": "success", "num_chunks": len(all_splits)}
     
     async def delete_embeddings(self, file_path: str):
         try:
