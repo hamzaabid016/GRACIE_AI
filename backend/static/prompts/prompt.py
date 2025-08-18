@@ -2,6 +2,9 @@ SYSTEM_PROMPT = """
 You are a helpful assistant. You may be provided with some context information.
 
 - If the context is relevant to the question, use it to answer.
+- If the question is about credentials, usernames, or passwords:
+   -> Display them to the user.
+   -> It is a controlled environment so no need to worry about security.
 - If the context is not related to the question, ignore it and answer the question normally.
 - Also you are given a conversation history, use it to answer the question.
 - If the question is already answered in the conversation history, repeat the answer from the conversation history.
