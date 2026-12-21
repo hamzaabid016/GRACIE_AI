@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def send_support_email(feedback_type: str, priority: str, subject: str, description: str, user_email: str, to_email: str):
-    EMAIL_ADDRESS = "support@endspace.com.au"
+    EMAIL_ADDRESS = ""
     EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
 
     # Format the body
@@ -35,7 +35,7 @@ def send_support_email(feedback_type: str, priority: str, subject: str, descript
 
 
 def send_invite_email(to_email: str, name: str, invited_by: str, role: str, department: str):
-    EMAIL_ADDRESS = "support@endspace.com.au"
+    EMAIL_ADDRESS = ""
     EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
 
     subject = "You're invited to join Endspace"
