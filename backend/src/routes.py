@@ -300,5 +300,5 @@ async def receive_feedback(feedback: Feedback, background_tasks: BackgroundTasks
                               subject=feedback.subject,
                               description=feedback.description,
                               user_email=feedback.user_email,
-                              to_email="support@endspace.com.au")
+                              to_email="")
     return {"message": "Feedback received successfully"}
